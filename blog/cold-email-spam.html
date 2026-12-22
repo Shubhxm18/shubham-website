@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your cold emails land in spam, and how to fix it | Shubham Naliyapara</title>
+<meta name="description" content="Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM and DMARC, inbox warm-up, list cleaning, plain-text emails and the numbers to watch.">
+<meta name="theme-color" content="#0B0C10">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shubhamnaliyapara.com/blog/cold-email-spam">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why your cold emails land in spam, and how to fix it">
+<meta property="og:description" content="Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM and DMARC, inbox warm-up, list cleaning, plain-text emails and the numbers to watch.">
+<meta property="og:url" content="https://shubhamnaliyapara.com/blog/cold-email-spam">
+<meta property="og:image" content="https://shubhamnaliyapara.com/img/blog/cold-email-spam.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/blog.css">
+<script src="../js/early.js"></script>
+<script src="../ga.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P88CMGHM"></script>
+<script src="../js/track.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why your cold emails land in spam, and how to fix it", "description": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM and DMARC, inbox warm-up, list cleaning, plain-text emails and the numbers to watch.", "image": "https://shubhamnaliyapara.com/img/blog/cold-email-spam.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Shubham Naliyapara", "url": "https://www.linkedin.com/in/shubhamnaliyapara/"}, "publisher": {"@type": "Person", "name": "Shubham Naliyapara", "url": "https://shubhamnaliyapara.com/"}, "mainEntityOfPage": "https://shubhamnaliyapara.com/blog/cold-email-spam"}</script>
+</head>
+<body>
+<header class="bhd">
+  <div class="bar">
+    <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
+    <nav aria-label="Main"><a class="hide-s" href="../index.html">Home</a><a href="index.html" aria-current="page">Blog</a><a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Get in touch</a></nav>
+  </div>
+  <span class="bprog" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="zone dark phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>Deliverability</p>
+    <p class="kicker">Deliverability</p>
+    <h1>Why your cold emails land in spam, and how to fix it</h1>
+    <p class="dek">Great copy is useless if nobody sees it. This is the setup I check first whenever a client tells me their replies have dried up.</p>
+    <div class="pmeta">
+      <div class="pauth"><img class="av" src="../img/shubham-popup.webp" alt="Shubham Naliyapara" width="48" height="48"><div><b>Shubham Naliyapara</b><small>Founder, MULTICHNL</small></div><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      <div class="dot"><span><time datetime="2026-12-22">22 December 2026</time></span><span>7 min read</span></div>
+    </div>
+    <figure class="pcover"><img src="../img/blog/cold-email-spam.webp" alt="Why your cold emails land in spam, and how to fix it" width="1200" height="675" fetchpriority="high"></figure>
+  </div>
+</section>
+<section class="zone light pbody">
+  <div class="wrap pgrid">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#story">The problem usually isn't your copy</a></li>
+        <li><a href="#how-inbox">How inbox providers decide where your email goes</a></li>
+        <li><a href="#domains">Fix 1: Use separate domains for cold email</a></li>
+        <li><a href="#auth">Fix 2: Set up SPF, DKIM and DMARC</a></li>
+        <li><a href="#warmup">Fix 3: Warm up new inboxes and go slow</a></li>
+        <li><a href="#list">Fix 4: Clean your list before you send</a></li>
+        <li><a href="#content">Fix 5: Write emails that look like a person sent them</a></li>
+        <li><a href="#watch">Fix 6: Watch the right numbers</a></li>
+        <li><a href="#checklist">Quick checklist before your next campaign</a></li>
+        <li><a href="#close">Fix the pipes before the message</a></li>
+      </ol>
+      <div class="ptopics"><p>Topics</p><div class="tchips"><a class="tchip" href="index.html?topic=deliverability">Deliverability</a><a class="tchip" href="index.html?topic=cold-email">Cold Email</a><a class="tchip" href="index.html?topic=email-setup">Email Setup</a><a class="tchip" href="index.html?topic=tools">Tools</a></div></div>
+      <div class="share"><p>Share</p><div>
+        <a class="bli" href="https://www.linkedin.com/sharing/share-offsite/?url=https://shubhamnaliyapara.com/blog/cold-email-spam" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
+        <a class="bli" href="https://x.com/intent/post?url=https://shubhamnaliyapara.com/blog/cold-email-spam" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+        <button class="bli" type="button" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      </div></div>
+    </aside>
+    <article class="prose">
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Don't send cold email from your main company domain.</li>
+    <li>Set up SPF, DKIM and DMARC on every domain you send from.</li>
+    <li>Warm up new inboxes and keep daily volume low.</li>
+    <li>Verify your list, keep emails plain, and watch your spam complaints.</li>
+  </ul>
+</div>
+
+<h2 id="story">The problem usually isn't your copy</h2>
+<p>When a client tells me their cold emails stopped getting replies, the first thing they want to do is rewrite the emails. New subject lines, new offer, new everything.</p>
+<p>Most of the time, that's the wrong place to start.</p>
+<p>One of my clients, a healthcare operations company, was in exactly this spot. Their emails were fine. The problem was that most of them were going straight to spam, so nobody ever saw them. We didn't touch the copy at first. We fixed the setup. Once their emails started reaching the inbox, meetings started coming in, and we went on to book more than 90 of them.</p>
+<p>Here's the setup I check, in the order I check it.</p>
+
+<h2 id="how-inbox">How inbox providers decide where your email goes</h2>
+<p>Gmail, Outlook and the others don't publish their exact rules. But the main things they look at are well known:</p>
+<ul>
+  <li><strong>Who you are:</strong> is your domain set up so they can confirm the email really came from you?</li>
+  <li><strong>Your history:</strong> has this domain sent good email before, or is it brand new or known for spam?</li>
+  <li><strong>How people react:</strong> do people open, reply, or mark you as spam?</li>
+  <li><strong>What's in the email:</strong> lots of links, images or spammy phrases raise red flags.</li>
+</ul>
+<p>Every fix below works on one of these.</p>
+
+<h2 id="domains">Fix 1: Use separate domains for cold email</h2>
+<p>Never send cold email from the domain your team uses every day. If something goes wrong, you don't want invoices and client emails landing in spam too.</p>
+<p>Instead, buy a few similar domains just for outreach. If your company is acme.com, you might use getacme.com or tryacme.com. Point each one to your main website so anyone who checks it lands somewhere real.</p>
+<div class="callout tip"><div><b>What I do:</b> two or three inboxes per sending domain, each with a real person's name, a photo and a simple signature. More inboxes spread the volume, so no single one sends too much.</div></div>
+
+<h2 id="auth">Fix 2: Set up SPF, DKIM and DMARC</h2>
+<p>These three are DNS records that prove your emails really come from you. They sound technical, but each one does a simple job.</p>
+
+<figure class="fig">
+  <p class="ft-t">The three records, in plain words</p>
+  <div class="auth3">
+    <div><b>SPF</b><p class="q">"Who is allowed to send for me?"</p><p>A list of the services that can send email from your domain, like Google Workspace or Outlook.</p></div>
+    <div><b>DKIM</b><p class="q">"Was this email changed on the way?"</p><p>A digital signature on every email. The receiver checks it to confirm the email wasn't faked or altered.</p></div>
+    <div><b>DMARC</b><p class="q">"What if a check fails?"</p><p>Tells inbox providers what to do with email that fails SPF or DKIM, and sends you reports.</p></div>
+  </div>
+  <figcaption>You add all three in your domain's DNS settings. Your email provider gives you the exact values.</figcaption>
+</figure>
+
+<p>This isn't optional anymore. Since 2024, Gmail and Yahoo have required senders to authenticate their email, and they hold anyone sending 5,000 or more emails a day to stricter rules, including DMARC and a low spam complaint rate. Microsoft brought in similar rules for Outlook.com addresses in 2025. A cold campaign usually sends far less than that, but these rules are now the baseline every inbox provider expects.</p>
+<p>Here's roughly what the records look like for a domain using Google Workspace:</p>
+<div class="code"><span class="k">SPF   </span> TXT  @       v=spf1 include:_spf.google.com ~all
+<span class="k">DKIM  </span> TXT  google._domainkey   (generated in your Google admin console)
+<span class="k">DMARC </span> TXT  _dmarc  v=DMARC1; p=none; rua=mailto:reports@yourdomain.com</div>
+<p>Start DMARC at <strong>p=none</strong> so nothing gets blocked while you check the reports. Once everything passes, you can tighten it.</p>
+
+<h2 id="warmup">Fix 3: Warm up new inboxes and go slow</h2>
+<p>A brand new inbox that suddenly sends 200 emails a day looks exactly like a spammer. Inbox providers want to see a slow, steady start.</p>
+<p>Warm-up tools send and receive emails between real inboxes, building a good history for your new account. I let new inboxes warm up for at least two weeks before any campaign, and keep warm-up running in the background after that.</p>
+<p>Then I raise volume slowly. Something like this:</p>
+
+<figure class="fig">
+  <p class="ft-t">Example: cold emails per inbox, per day</p>
+  <div class="ramp">
+    <div class="wu" style="height:14%"><span>Warm-up</span></div>
+    <div class="wu" style="height:14%"><span>Warm-up</span></div>
+    <div style="height:30%"><span>10</span></div>
+    <div style="height:50%"><span>20</span></div>
+    <div style="height:70%"><span>30</span></div>
+    <div class="hi" style="height:85%"><span>30–40</span></div>
+  </div>
+  <div class="ramp-x"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>After</span></div>
+  <figcaption>Weeks 1 and 2 are warm-up only. Cold sending starts small and grows. This is the pace I use, not a fixed rule.</figcaption>
+</figure>
+
+<p>Need to send more? Add more inboxes and domains. Don't push one inbox harder.</p>
+
+<h2 id="list">Fix 4: Clean your list before you send</h2>
+<p>Every email that bounces tells the inbox provider you don't know who you're emailing. Too many bounces and your reputation drops fast.</p>
+<ul>
+  <li>Run every list through an email verification tool before it goes into a campaign.</li>
+  <li>Be careful with "catch-all" addresses. They might be real, or they might bounce. Send to them in small batches.</li>
+  <li>Never upload a bought list and send to all of it at once.</li>
+  <li>I aim to keep bounces under 2%. If a campaign goes above that, I pause it and check the list.</li>
+</ul>
+
+<h2 id="content">Fix 5: Write emails that look like a person sent them</h2>
+<p>Spam filters are suspicious of emails that look like marketing. Cold email should look like one person writing to another.</p>
+<ul>
+  <li><strong>Plain text only.</strong> No images, no fancy design, no logos in the signature.</li>
+  <li><strong>One link at most,</strong> and none in the first email if you can avoid it. Never use link shorteners.</li>
+  <li><strong>No attachments.</strong> Offer to send the file if they reply.</li>
+  <li><strong>Turn off open tracking.</strong> The tracking pixel can hurt deliverability, and opens aren't a reliable number anyway. Replies are what matter.</li>
+  <li><strong>Vary your wording.</strong> If you send the exact same text to hundreds of people, filters notice.</li>
+  <li><strong>Make it easy to say no.</strong> A simple line like "If this isn't relevant, just let me know and I won't follow up" keeps people from hitting the spam button.</li>
+</ul>
+<div class="callout"><div><b>Note:</b> rules about cold email differ by country, for example in the US, UK and EU. I'm not a lawyer, so check what applies where your prospects are, and always honor opt-out requests quickly.</div></div>
+
+<h2 id="watch">Fix 6: Watch the right numbers</h2>
+<p>Deliverability isn't a one-time setup. It drifts, so check it every week.</p>
+<ul>
+  <li><strong>Spam complaints:</strong> set up Google Postmaster Tools for each domain. Gmail's line is a 0.3% spam rate. Aim to stay under 0.1%.</li>
+  <li><strong>Bounce rate:</strong> keep it low, and pause if it jumps.</li>
+  <li><strong>Reply rate:</strong> a sudden drop with no other change is often the first sign you're landing in spam.</li>
+  <li><strong>Placement tests:</strong> send to a few test inboxes on Gmail and Outlook now and then to see where you land.</li>
+</ul>
+
+<h2 id="checklist">Quick checklist before your next campaign</h2>
+<ul class="check">
+  <li>Sending from separate domains, not the main company domain</li>
+  <li>SPF, DKIM and DMARC set up and passing on every domain</li>
+  <li>New inboxes warmed up for at least two weeks</li>
+  <li>Daily volume per inbox kept low and raised slowly</li>
+  <li>List verified, bounces expected under 2%</li>
+  <li>Plain text, no images, no attachments, open tracking off</li>
+  <li>Easy opt-out line in every email</li>
+  <li>Postmaster Tools set up and checked weekly</li>
+</ul>
+
+<h2 id="close">Fix the pipes before the message</h2>
+<p>It's tempting to blame the copy when replies dry up. But the best email in the world can't get a reply if it's sitting in a spam folder. Get the setup right first, then work on what you say. In my experience, that order alone fixes more campaigns than any rewrite.</p>
+
+      <div class="ptopics end"><p>Topics</p><div class="tchips"><a class="tchip" href="index.html?topic=deliverability">Deliverability</a><a class="tchip" href="index.html?topic=cold-email">Cold Email</a><a class="tchip" href="index.html?topic=email-setup">Email Setup</a><a class="tchip" href="index.html?topic=tools">Tools</a></div></div>
+      <div class="abox">
+        <img class="av" src="../img/shubham-popup.webp" alt="Shubham Naliyapara" width="72" height="72">
+        <div><p class="k">Written by</p><b>Shubham Naliyapara</b><p class="bio">Shubham is a B2B lead generation specialist and the founder of MULTICHNL. He plans and runs cold email and LinkedIn outreach for B2B companies, end to end, so they get qualified sales meetings without hiring an SDR team.</p><a class="lnk" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg> Connect on LinkedIn</a></div>
+      </div>
+      <div class="pcta">
+        <h2>Want more <em>qualified meetings</em> on your calendar?</h2>
+        <p>Book a 15-minute call. Tell me who you want to reach, and I will tell you how I would do it.</p>
+        <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book my 15-min call <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="zone dark rel">
+  <div class="wrap">
+    <h2>More from the Outbound Playbook</h2>
+    <div class="bgrid two">
+    <article class="bcard" data-tags="linkedin gtm outreach sequences">
+      <div class="bcover img"><img src="../img/blog/linkedin-sequence.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">LinkedIn &middot; GTM</p>
+        <h3><a class="blink" href="linkedin-outreach-sequence.html">A LinkedIn sequence that starts conversations, not pitches</a></h3>
+        <div class="bby"><span>By Jignasa Adhwan<br>21 December 2026 &middot; 6 min read</span><a class="bli" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener" aria-label="Jignasa Adhwan on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
+    <article class="bcard" data-tags="ai cold-email copywriting personalization">
+      <div class="bcover img"><img src="../img/blog/ai-cold-email.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">AI &middot; Cold Email</p>
+        <h3><a class="blink" href="ai-cold-email.html">How I use AI in cold email without sounding like a robot</a></h3>
+        <div class="bby"><span>By Shubham Naliyapara<br>20 December 2026 &middot; 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft">
+<!-- Social icons: Font Awesome Free 6.7.2, CC BY 4.0, https://fontawesome.com/license/free -->
+  <div class="wrap ft-in">
+    <div>
+      <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
+      <p class="ft-tag">Cold email and LinkedIn outreach that books B2B meetings.</p>
+      <p><a class="ft-mail" href="mailto:shubhamnaliyapara@gmail.com"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>shubhamnaliyapara@gmail.com</span></a></p>
+      <a class="ft-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ft-right">
+    <div class="ft-col"><p class="ft-h">Sitemap</p>
+    <nav class="ft-links" aria-label="Footer">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#cases">Case Studies</a>
+      <a href="../index.html#results">Testimonials</a>
+      <a href="../index.html#about">About</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="../index.html#hire">Hire</a>
+    </nav>
+    </div>
+    <div class="ft-col"><p class="ft-h">Socials</p>
+    <nav class="social" aria-label="Social">
+      <a href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg><span>LinkedIn</span></a>
+      <a href="https://x.com/shubham_ai_gtm" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg><span>X</span></a>
+      <a href="https://www.instagram.com/shubham_naliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/shubhamhnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg><span>Facebook</span></a>
+      <a href="https://www.threads.com/@shubham_naliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg><span>Threads</span></a>
+      <a href="https://medium.com/@shubhamnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg><span>Medium</span></a>
+      <a href="https://www.youtube.com/@shubhamhnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg><span>YouTube</span></a>
+    </nav>
+    </div>
+    </div>
+  </div>
+  <p class="copy wrap">© 2026 Shubham Naliyapara · <a href="../privacy.html">Privacy Policy</a></p>
+</footer>
+<script src="../js/blog.js" defer></script>
+</body>
+</html>
