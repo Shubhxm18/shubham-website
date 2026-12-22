@@ -1181,3 +1181,11 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 
 /* footer phone box sits right under the email box */
 .ft-in > div:first-child > p:has(.ft-tel){margin-top:10px}
+/* testimonial photos */
+.say-who{display:flex;align-items:center;gap:12px;min-width:0}
+.say-av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--yellow);background:var(--offwhite)}
+.say-foot .chip{flex:none}
+.say-foot .chip img{height:auto!important;max-height:22px;max-width:72px!important}
+.say-foot{gap:10px}
+.say-who b{white-space:nowrap}
+.say-who > span{min-width:0}
