@@ -73,3 +73,47 @@
     });
   }, true);
 })();
+
+// Non-link actions. Each pushes one "site_action" event; GA event name = click_type
+// (template_copy, link_copy, popup_view, popup_close, faq_open, topic_filter, tools_tab).
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  function slug(t) { return (t || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60); }
+  var page = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  function send(type, detail, loc) {
+    window.dataLayer.push({ event: 'site_action', click_type: type, click_platform: detail || '(none)', click_location: loc || page, link_url: location.origin + location.pathname });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var b;
+    if ((b = t.closest('.tmpl .cpy'))) {
+      var th = b.closest('.th');
+      send('template_copy', slug(th ? th.textContent.replace(/copy|copied/gi, '') : ''));
+    } else if (t.closest('[data-copy]')) {
+      send('link_copy', 'post_link');
+    } else if ((b = t.closest('.tchip'))) {
+      send('topic_filter', b.getAttribute('data-topic') || slug(b.textContent), t.closest('.toc, .ptopics') ? 'post' : 'blog_list');
+    } else if ((b = t.closest('#tools [role=tab]'))) {
+      send('tools_tab', slug(b.textContent), 'tools');
+    } else if ((b = t.closest('details > summary'))) {
+      var d = b.parentNode;
+      setTimeout(function () { if (d.open) send('faq_open', slug(b.textContent), 'faq'); }, 0);
+    } else if ((b = t.closest('#bk .bk-x, #bk .bk-no'))) {
+      send('popup_close', b.classList.contains('bk-x') ? 'x_button' : 'no_thanks', 'popup');
+    } else if (t.id === 'bk') {
+      send('popup_close', 'outside_click', 'popup');
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var bk = document.getElementById('bk');
+    if (e.key === 'Escape' && bk && !bk.hidden && bk.classList.contains('show')) send('popup_close', 'escape_key', 'popup');
+  }, true);
+  var bk = document.getElementById('bk');
+  if (bk && window.MutationObserver) {
+    var seen = false;
+    new MutationObserver(function () {
+      if (!seen && bk.classList.contains('show')) { seen = true; send('popup_view', 'booking_popup', 'popup'); }
+    }).observe(bk, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
