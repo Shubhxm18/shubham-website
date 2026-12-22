@@ -19,6 +19,7 @@
     if (s && s.id) return s.id;
     if (a.closest('.pcta')) return 'post_cta';
     if (a.closest('.abox')) return 'author_box';
+    if (a.closest('.toc .follow')) return 'follow';
     if (a.closest('.toc')) return 'share';
     return 'page';
   }
@@ -40,7 +41,7 @@
         if (!type) type = 'outbound';
       }
     }
-    if (type === 'social' && a.closest('.toc .share')) type = 'share';
+    if (type === 'social' && a.closest('.toc .share') && !a.closest('.follow')) type = 'share';
     window.dataLayer.push({
       event: 'site_click',
       click_type: type,
