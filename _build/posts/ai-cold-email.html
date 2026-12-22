@@ -1,0 +1,143 @@
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Use AI for research and first drafts. Don't use it for the final copy.</li>
+    <li>Give it real facts about each prospect, or it will fill the gaps with fluff.</li>
+    <li>A person reads every email before it goes out. No exceptions.</li>
+    <li>Keep a list of phrases that sound like AI and remove them from every draft.</li>
+  </ul>
+</div>
+
+<h2 id="problem">Every inbox sounds the same now</h2>
+<p>Open any founder's inbox and you'll see it. Ten emails that start with "I hope this finds you well," praise a LinkedIn post the sender clearly didn't read, and end with "Would you be open to a quick chat?"</p>
+<p>Most of them were written by AI. Most of them get deleted in two seconds.</p>
+<p>That's not because AI is bad at writing. It's because people hand it the whole job: find the leads, write the email, send it. The result reads like it was written by nobody, for nobody.</p>
+<p>I use AI every day in my outbound work. It saves me hours. But I use it in a very specific way, and the split is simple.</p>
+
+<h2 id="rule">My rule: AI does the legwork, I make the calls</h2>
+<p>AI is great at the slow, boring parts: reading a company website, pulling out what changed recently, writing a rough first version. It's bad at judgment. It doesn't know whether a line will land with a VP of Operations in Ohio, or whether a compliment sounds creepy.</p>
+<p>So I split every campaign into four steps and decide who owns each one.</p>
+
+<figure class="fig">
+  <p class="ft-t">How I split the work</p>
+  <div class="flow">
+    <div><span class="n">01</span><b>Research</b><p>Find a real, recent reason to reach out.</p><span class="who">AI</span></div>
+    <div><span class="n">02</span><b>Angle</b><p>Pick the one problem worth talking about.</p><span class="who me">Me</span></div>
+    <div><span class="n">03</span><b>Draft</b><p>Write a short first version with strict rules.</p><span class="who">AI</span></div>
+    <div><span class="n">04</span><b>Edit and send</b><p>Read it, fix it, cut it, then send.</p><span class="who me">Me</span></div>
+  </div>
+  <figcaption>AI does steps 1 and 3. I own steps 2 and 4, because those are the ones that decide whether someone replies.</figcaption>
+</figure>
+
+<h2 id="research">Step 1: Find a real reason to reach out</h2>
+<p>A cold email works when the first line could only have been written to that person. That means you need a fact, not a guess.</p>
+<p>These are the signals I look for, roughly in order of how well they work:</p>
+<ul>
+  <li><strong>Hiring.</strong> A company hiring three SDRs has a pipeline problem. A clinic hiring billing staff has a billing problem.</li>
+  <li><strong>Growth moments.</strong> A new location, a new product, a funding round, a new market.</li>
+  <li><strong>Something they wrote.</strong> A LinkedIn post, a podcast, a blog. Only if you actually read it.</li>
+  <li><strong>A tool change.</strong> They just moved CRMs or added a new platform.</li>
+</ul>
+<p>This is where AI earns its keep. I give it a company website, the person's LinkedIn summary and recent posts, and ask it to pull out facts only. Here's the kind of prompt I use:</p>
+<div class="tmpl">
+  <div class="th">Research prompt <button type="button" class="cpy">Copy</button></div>
+  <div class="tb">Here is a company's website text and a person's LinkedIn profile.
+List up to 3 recent, specific facts about this company or person that could explain why they might need help with [your service].
+Only use facts that are written in the text. If you can't find any, say "none found". Do not guess.</div>
+</div>
+<p>That last line matters most. Without it, AI will happily invent a "recent expansion" that never happened, and you'll send an embarrassing email to a real person.</p>
+
+<h2 id="angle">Step 2: Pick one angle, not five</h2>
+<p>This is the step I never hand over. Once I have the facts, I decide which single problem the email is about.</p>
+<p>A good angle connects the signal to a pain and a result. For example:</p>
+<ul>
+  <li>Signal: they opened a second clinic.</li>
+  <li>Pain: more patients means more prior authorizations, and the same small team handling them.</li>
+  <li>Result: fewer hours lost to paperwork, faster approvals.</li>
+</ul>
+<p>Notice what's not in there: a list of every feature you offer. One email, one problem. If they care about that problem, they'll ask about the rest.</p>
+<div class="callout tip"><div><b>Tip:</b> I usually write the angle per segment, not per person. All "clinics that just added a location" get the same angle, and the first line changes for each one. That keeps quality high without spending ten minutes per email.</div></div>
+
+<h2 id="draft">Step 3: Let AI write a rough draft, with rules</h2>
+<p>Now AI writes. But I give it tight limits, because left alone it writes long, polite and empty.</p>
+<div class="tmpl">
+  <div class="th">Draft prompt <button type="button" class="cpy">Copy</button></div>
+  <div class="tb">Write a cold email using the fact and angle below.
+Rules:
+- Under 90 words.
+- First line is about them, using the fact.
+- One problem, one question at the end.
+- Plain words. Write how a busy person talks.
+- No "I hope this finds you well", no "I came across your profile", no exclamation marks.
+- No links and no attachments.
+Fact: [fact]
+Angle: [angle]</div>
+</div>
+<p>The output is never ready to send. It's a starting point, and that's fine. Getting from a blank page to a decent draft is the part AI is actually good at.</p>
+
+<h2 id="edit">Step 4: The human edit (the step I never skip)</h2>
+<p>Every email gets a read from a person before it goes out. Here's what I check:</p>
+<ol>
+  <li><strong>Is the first line true?</strong> I check the fact myself. One wrong detail kills trust.</li>
+  <li><strong>Is it about them?</strong> Count how many times the email says "I" or "we". Cut most of them.</li>
+  <li><strong>Is there one clear ask?</strong> Not "let me know your thoughts". A real question they can answer.</li>
+  <li><strong>Does it read well on a phone?</strong> Most people read cold email on mobile. Short lines win.</li>
+  <li><strong>Would I send this to someone I respect?</strong> If not, rewrite it.</li>
+</ol>
+<p>Here's what that looks like in practice.</p>
+<div class="pair">
+  <div class="tmpl bad">
+    <div class="th">AI draft <span>Before</span></div>
+    <div class="tb">Hi Sarah,
+
+I hope this email finds you well! I came across your impressive profile and wanted to reach out. Our cutting-edge platform leverages AI to streamline healthcare operations and drive efficiency.
+
+Would you be open to a quick 15-minute call to explore synergies?</div>
+  </div>
+  <div class="tmpl">
+    <div class="th">After my edit <span>After</span></div>
+    <div class="tb">Hi Sarah,
+
+Saw you opened a second clinic in Austin. Congrats.
+
+More patients usually means more prior auths landing on the same small team. We help clinics like yours get those approved faster, without adding staff.
+
+How are you handling the extra volume right now?</div>
+  </div>
+</div>
+<p>Same offer. The second one is shorter, specific, and ends with a question Sarah can answer in one line.</p>
+
+<h2 id="phrases">Phrases that give AI away</h2>
+<p>I keep a running list and search every draft for these. If one shows up, it goes.</p>
+<ul>
+  <li>"I hope this email finds you well"</li>
+  <li>"I came across your profile and was impressed"</li>
+  <li>"In today's fast-paced world"</li>
+  <li>"Leverage", "synergy", "cutting-edge", "game-changer"</li>
+  <li>"I'd love to pick your brain"</li>
+  <li>"Just following up" with nothing new to say</li>
+</ul>
+<p>None of these are wrong on their own. The problem is that buyers have seen them a thousand times, and now they read as "this was mass-produced."</p>
+
+<h2 id="beyond">Where AI helps beyond writing</h2>
+<p>Honestly, writing isn't even where AI saves me the most time. These are:</p>
+<ul>
+  <li><strong>Cleaning lists.</strong> Fixing company names ("ACME CORP. LLC" becomes "Acme"), sorting job titles into groups, removing obvious bad fits.</li>
+  <li><strong>Sorting replies.</strong> Interested, not now, wrong person, unsubscribe. I still answer each one myself, but sorting is instant.</li>
+  <li><strong>Finding lookalikes.</strong> Give it your five best clients and ask what they have in common. It often spots a pattern you missed.</li>
+  <li><strong>Call prep.</strong> A one-paragraph summary of the company before a booked meeting.</li>
+</ul>
+
+<h2 id="scale">How much personalization is enough?</h2>
+<p>Not every account deserves the same effort. I split lists into three tiers:</p>
+<ul>
+  <li><strong>Tier 1, dream accounts:</strong> written fully by hand. AI only helps with research.</li>
+  <li><strong>Tier 2, good fits:</strong> AI draft from real facts, then my edit. This is most of the list.</li>
+  <li><strong>Tier 3, broad segments:</strong> a strong segment-level email with a personal first line.</li>
+</ul>
+<p>This keeps volume realistic without sending lazy emails to the people who matter most.</p>
+
+<h2 id="close">The bottom line</h2>
+<p>AI won't fix a weak offer or a bad list. It also won't get you replies on its own. What it will do is give you back the hours you used to spend on research and blank pages, so you can spend them on the parts that need a human: choosing the right problem, and making sure every email sounds like it came from a person.</p>
+<p>That's the whole trick. Let the machine do the legwork. Keep the judgment for yourself.</p>
+<p>One more thing: even a perfect email won't get read if it lands in spam. If your replies have dropped, start with <a href="cold-email-spam.html">why cold emails land in spam, and how to fix it</a>. And if you want to run LinkedIn next to email, this is <a href="linkedin-outreach-sequence.html">the LinkedIn sequence that starts conversations, not pitches</a>.</p>

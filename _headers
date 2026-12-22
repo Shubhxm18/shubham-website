@@ -23,3 +23,6 @@ https://:project.pages.dev/*
 
 /js/*
   Cache-Control: public, max-age=3600
+
+/_build/*
+  X-Robots-Tag: noindex, nofollow

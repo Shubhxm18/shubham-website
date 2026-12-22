@@ -176,3 +176,19 @@ button.bli.ok{background:var(--yellow);border-color:var(--yellow);color:var(--in
 @media (min-width:1001px){.ptopics.end{display:none}}
 .bcard[hidden]{display:none!important}
 .tempty{opacity:.75;margin:0 0 24px}
+
+/* tables, FAQ, tool logos (daily posts) */
+.tbl{overflow-x:auto;margin-top:24px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;min-width:560px}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--night);color:var(--offwhite)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:700}
+.tbl img{height:22px;width:auto;vertical-align:middle;margin-right:8px}
+.faq{margin-top:20px;border-top:1px solid var(--line)}
+.faq h3.q{font-size:18px;margin:0;padding-top:20px}
+.faq h3.q+p{margin-top:8px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.logos span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;font-size:14px;font-weight:600}
+.logos img{height:20px;width:auto}
+.follow > div{flex-wrap:wrap}

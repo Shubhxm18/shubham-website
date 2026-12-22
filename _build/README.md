@@ -1,0 +1,50 @@
+# Blog build (The Outbound Playbook)
+
+Everything the daily blog needs lives here. The writing rules live in the
+"Blogs General" tab of the Content Calender sheet. This file covers the files and HTML.
+
+## Add a post
+
+1. Write the body to `_build/posts/<slug>.html` (HTML only, no <html>/<head>; see "Building blocks").
+2. Add an entry to `_build/posts.json`:
+   ```json
+   {"slug": "cold-email-setup-checklist", "tags": ["Email Setup", "Deliverability"],
+    "date": "2026-12-23", "author": "jignasa", "img": "cold-email-setup-checklist",
+    "title": "...", "dek": "1-2 line intro under the title",
+    "desc": "meta description, 140-155 characters", "keyword": "main keyword",
+    "alt": "cover alt text with the keyword"}
+   ```
+   - `author`: `shubham` or `jignasa`. `tags`: 1-2 from TAG_ORDER in build.py.
+   - `read` is worked out from the word count (230 words/min). Don't set it.
+   - Add `"updated": "YYYY-MM-DD"` when an old post is refreshed.
+3. Make the cover: copy an existing file in `_build/covers/` to `_build/covers/<img>.html`, change it,
+   then `python3 _build/cover.py <img> --preview /tmp/cover.png` and look at the preview.
+   This writes `img/blog/<img>.webp` and `.jpg` with no metadata (no EXIF/XMP/C2PA).
+   Tool logos: `<img src="../../img/tools/<name>.png">` (all logos are in `img/tools/`).
+4. `python3 _build/build.py` builds every post whose time has passed (date + 6:30 PM IST),
+   the blog list, the newest 3 cards on the home page and `sitemap.xml`.
+   Use `--all` or `--include <slug>` to preview a post before its time. Never push a `--all` build.
+5. Check on phone (390px), tablet (820px) and desktop (1440px), then commit and push to `main`.
+
+## What build.py does for you
+- Links the first mention of every tool in `tools.json` to its official site (add new tools there
+  after checking the official URL).
+- Turns internal links to posts that aren't live yet into plain text, so nothing 404s.
+- Adds BlogPosting schema, and FAQPage schema when the post has a `.faq` block.
+- Topic chips, "More from the Outbound Playbook" (3 posts, same topic first), Follow icons
+  (all socials, from the home footer), author box, booking CTA, sitemap, home top 3.
+
+## Building blocks for the body
+- Quick answer box (top, for Google snippets):
+  `<div class="tldr"><p class="t">The short version</p><ul><li>...</li></ul></div>`
+- Sections: `<h2 id="short-id">Heading</h2>` (ids must be unique and must not be `why`, `how`,
+  `services`, `results`, `about`, `blog`, `cases`, `hire`: those clash with home page styles).
+- Callout: `<div class="callout"><div><b>Label:</b> text</div></div>`
+- Template / example message: `<div class="tmpl"><div class="th">Label<button class="cpy" type="button">Copy</button></div><div class="tb">text</div></div>`
+- Checklist: `<ul class="check"><li>...</li></ul>`
+- Table: `<div class="tbl"><table><tr><th>..</th></tr><tr><td>..</td></tr></table></div>`
+- Tool logos row: `<div class="logos"><span><img src="../img/tools/instantly.png" alt="" width="20" height="20">Instantly</span></div>`
+- FAQ: `<h2 id="faq">Questions people ask</h2><div class="faq"><h3 class="q">Question?</h3><p>Answer.</p>...</div>`
+- Internal link: `<a href="cold-email-spam.html">anchor text with keyword</a>` (same folder).
+- External source: `<a href="https://..." target="_blank" rel="noopener">source name</a>`.
+- Figures: reuse the figure markup and classes from the existing posts (`.fig`, `.flow`, `.tline`, `.auth3`, `.ramp`).

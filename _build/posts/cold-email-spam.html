@@ -1,0 +1,117 @@
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Don't send cold email from your main company domain.</li>
+    <li>Set up SPF, DKIM and DMARC on every domain you send from.</li>
+    <li>Warm up new inboxes and keep daily volume low.</li>
+    <li>Verify your list, keep emails plain, and watch your spam complaints.</li>
+  </ul>
+</div>
+
+<h2 id="story">The problem usually isn't your copy</h2>
+<p>When a client tells me their cold emails stopped getting replies, the first thing they want to do is rewrite the emails. New subject lines, new offer, new everything.</p>
+<p>Most of the time, that's the wrong place to start.</p>
+<p>One of my clients, a healthcare operations company, was in exactly this spot. Their emails were fine. The problem was that most of them were going straight to spam, so nobody ever saw them. We didn't touch the copy at first. We fixed the setup. Once their emails started reaching the inbox, meetings started coming in, and we went on to book more than 90 of them.</p>
+<p>Here's the setup I check, in the order I check it.</p>
+
+<h2 id="how-inbox">How inbox providers decide where your email goes</h2>
+<p>Gmail, Outlook and the others don't publish their exact rules. But the main things they look at are well known:</p>
+<ul>
+  <li><strong>Who you are:</strong> is your domain set up so they can confirm the email really came from you?</li>
+  <li><strong>Your history:</strong> has this domain sent good email before, or is it brand new or known for spam?</li>
+  <li><strong>How people react:</strong> do people open, reply, or mark you as spam?</li>
+  <li><strong>What's in the email:</strong> lots of links, images or spammy phrases raise red flags.</li>
+</ul>
+<p>Every fix below works on one of these.</p>
+
+<h2 id="domains">Fix 1: Use separate domains for cold email</h2>
+<p>Never send cold email from the domain your team uses every day. If something goes wrong, you don't want invoices and client emails landing in spam too.</p>
+<p>Instead, buy a few similar domains just for outreach. If your company is acme.com, you might use getacme.com or tryacme.com. Point each one to your main website so anyone who checks it lands somewhere real.</p>
+<div class="callout tip"><div><b>What I do:</b> two or three inboxes per sending domain, each with a real person's name, a photo and a simple signature. More inboxes spread the volume, so no single one sends too much.</div></div>
+
+<h2 id="auth">Fix 2: Set up SPF, DKIM and DMARC</h2>
+<p>These three are DNS records that prove your emails really come from you. They sound technical, but each one does a simple job.</p>
+
+<figure class="fig">
+  <p class="ft-t">The three records, in plain words</p>
+  <div class="auth3">
+    <div><b>SPF</b><p class="q">"Who is allowed to send for me?"</p><p>A list of the services that can send email from your domain, like Google Workspace or Outlook.</p></div>
+    <div><b>DKIM</b><p class="q">"Was this email changed on the way?"</p><p>A digital signature on every email. The receiver checks it to confirm the email wasn't faked or altered.</p></div>
+    <div><b>DMARC</b><p class="q">"What if a check fails?"</p><p>Tells inbox providers what to do with email that fails SPF or DKIM, and sends you reports.</p></div>
+  </div>
+  <figcaption>You add all three in your domain's DNS settings. Your email provider gives you the exact values.</figcaption>
+</figure>
+
+<p>This isn't optional anymore. Since 2024, Gmail and Yahoo have required senders to authenticate their email, and they hold anyone sending 5,000 or more emails a day to stricter rules, including DMARC and a low spam complaint rate. Microsoft brought in similar rules for Outlook.com addresses in 2025. A cold campaign usually sends far less than that, but these rules are now the baseline every inbox provider expects.</p>
+<p>Here's roughly what the records look like for a domain using Google Workspace:</p>
+<div class="code"><span class="k">SPF   </span> TXT  @       v=spf1 include:_spf.google.com ~all
+<span class="k">DKIM  </span> TXT  google._domainkey   (generated in your Google admin console)
+<span class="k">DMARC </span> TXT  _dmarc  v=DMARC1; p=none; rua=mailto:reports@yourdomain.com</div>
+<p>Start DMARC at <strong>p=none</strong> so nothing gets blocked while you check the reports. Once everything passes, you can tighten it.</p>
+
+<h2 id="warmup">Fix 3: Warm up new inboxes and go slow</h2>
+<p>A brand new inbox that suddenly sends 200 emails a day looks exactly like a spammer. Inbox providers want to see a slow, steady start.</p>
+<p>Warm-up tools send and receive emails between real inboxes, building a good history for your new account. I let new inboxes warm up for at least two weeks before any campaign, and keep warm-up running in the background after that.</p>
+<p>Then I raise volume slowly. Something like this:</p>
+
+<figure class="fig">
+  <p class="ft-t">Example: cold emails per inbox, per day</p>
+  <div class="ramp">
+    <div class="wu" style="height:14%"><span>Warm-up</span></div>
+    <div class="wu" style="height:14%"><span>Warm-up</span></div>
+    <div style="height:30%"><span>10</span></div>
+    <div style="height:50%"><span>20</span></div>
+    <div style="height:70%"><span>30</span></div>
+    <div class="hi" style="height:85%"><span>30–40</span></div>
+  </div>
+  <div class="ramp-x"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>After</span></div>
+  <figcaption>Weeks 1 and 2 are warm-up only. Cold sending starts small and grows. This is the pace I use, not a fixed rule.</figcaption>
+</figure>
+
+<p>Need to send more? Add more inboxes and domains. Don't push one inbox harder.</p>
+
+<h2 id="list">Fix 4: Clean your list before you send</h2>
+<p>Every email that bounces tells the inbox provider you don't know who you're emailing. Too many bounces and your reputation drops fast.</p>
+<ul>
+  <li>Run every list through an email verification tool before it goes into a campaign.</li>
+  <li>Be careful with "catch-all" addresses. They might be real, or they might bounce. Send to them in small batches.</li>
+  <li>Never upload a bought list and send to all of it at once.</li>
+  <li>I aim to keep bounces under 2%. If a campaign goes above that, I pause it and check the list.</li>
+</ul>
+
+<h2 id="content">Fix 5: Write emails that look like a person sent them</h2>
+<p>Spam filters are suspicious of emails that look like marketing. Cold email should look like one person writing to another.</p>
+<ul>
+  <li><strong>Plain text only.</strong> No images, no fancy design, no logos in the signature.</li>
+  <li><strong>One link at most,</strong> and none in the first email if you can avoid it. Never use link shorteners.</li>
+  <li><strong>No attachments.</strong> Offer to send the file if they reply.</li>
+  <li><strong>Turn off open tracking.</strong> The tracking pixel can hurt deliverability, and opens aren't a reliable number anyway. Replies are what matter.</li>
+  <li><strong>Vary your wording.</strong> If you send the exact same text to hundreds of people, filters notice.</li>
+  <li><strong>Make it easy to say no.</strong> A simple line like "If this isn't relevant, just let me know and I won't follow up" keeps people from hitting the spam button.</li>
+</ul>
+<div class="callout"><div><b>Note:</b> rules about cold email differ by country, for example in the US, UK and EU. I'm not a lawyer, so check what applies where your prospects are, and always honor opt-out requests quickly.</div></div>
+
+<h2 id="watch">Fix 6: Watch the right numbers</h2>
+<p>Deliverability isn't a one-time setup. It drifts, so check it every week.</p>
+<ul>
+  <li><strong>Spam complaints:</strong> set up Google Postmaster Tools for each domain. Gmail's line is a 0.3% spam rate. Aim to stay under 0.1%.</li>
+  <li><strong>Bounce rate:</strong> keep it low, and pause if it jumps.</li>
+  <li><strong>Reply rate:</strong> a sudden drop with no other change is often the first sign you're landing in spam.</li>
+  <li><strong>Placement tests:</strong> send to a few test inboxes on Gmail and Outlook now and then to see where you land.</li>
+</ul>
+
+<h2 id="checklist">Quick checklist before your next campaign</h2>
+<ul class="check">
+  <li>Sending from separate domains, not the main company domain</li>
+  <li>SPF, DKIM and DMARC set up and passing on every domain</li>
+  <li>New inboxes warmed up for at least two weeks</li>
+  <li>Daily volume per inbox kept low and raised slowly</li>
+  <li>List verified, bounces expected under 2%</li>
+  <li>Plain text, no images, no attachments, open tracking off</li>
+  <li>Easy opt-out line in every email</li>
+  <li>Postmaster Tools set up and checked weekly</li>
+</ul>
+
+<h2 id="close">Fix the pipes before the message</h2>
+<p>It's tempting to blame the copy when replies dry up. But the best email in the world can't get a reply if it's sitting in a spam folder. Get the setup right first, then work on what you say. In my experience, that order alone fixes more campaigns than any rewrite.</p>
+<p>Once the setup is solid, the next step is the copy itself. Here is <a href="ai-cold-email.html">how I use AI in cold email without sounding like a robot</a>.</p>

@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "ai-cold-email",
+  "tags": [
+   "AI",
+   "Cold Email"
+  ],
+  "date": "2026-12-20",
+  "author": "shubham",
+  "read": 7,
+  "img": "ai-cold-email",
+  "title": "How I use AI in cold email without sounding like a robot",
+  "dek": "AI can do the slow parts of outbound in minutes. It can also make every email sound the same. Here is how I split the work: what I hand to AI, and what I never let it touch.",
+  "desc": "How to use AI for cold email research and drafts while keeping every email human. A simple 4-step workflow, prompts, a before and after example and phrases to avoid.",
+  "keyword": "ai cold email"
+ },
+ {
+  "slug": "linkedin-outreach-sequence",
+  "tags": [
+   "LinkedIn",
+   "GTM"
+  ],
+  "date": "2026-12-21",
+  "author": "jignasa",
+  "read": 6,
+  "img": "linkedin-sequence",
+  "title": "A LinkedIn sequence that starts conversations, not pitches",
+  "dek": "Most LinkedIn outreach fails in the first message, because it asks for a meeting before there is any reason to say yes. This is the four-touch rhythm we use instead.",
+  "desc": "A simple 4-touch LinkedIn outreach sequence for B2B: profile fixes, who to target, message examples for each step, when to stop and what to measure.",
+  "keyword": "linkedin outreach sequence"
+ },
+ {
+  "slug": "cold-email-spam",
+  "tags": [
+   "Deliverability",
+   "Cold Email"
+  ],
+  "date": "2026-12-22",
+  "author": "shubham",
+  "read": 7,
+  "img": "cold-email-spam",
+  "title": "Why your cold emails land in spam, and how to fix it",
+  "dek": "Great copy is useless if nobody sees it. This is the setup I check first whenever a client tells me their replies have dried up.",
+  "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM and DMARC, inbox warm-up, list cleaning, plain-text emails and the numbers to watch.",
+  "keyword": "cold emails going to spam"
+ }
+]
