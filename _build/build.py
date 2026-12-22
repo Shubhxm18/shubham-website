@@ -73,7 +73,7 @@ def link_tools(body, tools):
                 continue
             mm = re.search(r'(?<![\w./-])' + re.escape(n) + r'(?![\w-])', part)
             if mm:
-                a = f'<a href="{url}" target="_blank" rel="noopener">{mm.group(0)}</a>'
+                a = f'<a class="tl" href="{url}" target="_blank" rel="noopener">{mm.group(0)}</a>'
                 part = part[:mm.start()] + a + part[mm.end():]
                 done.add(url)
         parts[i] = part

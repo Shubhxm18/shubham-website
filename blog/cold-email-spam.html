@@ -122,7 +122,7 @@
 </figure>
 
 <p>This isn't optional anymore. Since 2024, Gmail and Yahoo have required senders to authenticate their email, and they hold anyone sending 5,000 or more emails a day to stricter rules, including DMARC and a low spam complaint rate. Microsoft brought in similar rules for Outlook.com addresses in 2025. A cold campaign usually sends far less than that, but these rules are now the baseline every inbox provider expects.</p>
-<p>Here's roughly what the records look like for a domain using <a href="https://workspace.google.com/" target="_blank" rel="noopener">Google Workspace</a>:</p>
+<p>Here's roughly what the records look like for a domain using <a class="tl" href="https://workspace.google.com/" target="_blank" rel="noopener">Google Workspace</a>:</p>
 <div class="code"><span class="k">SPF   </span> TXT  @       v=spf1 include:_spf.google.com ~all
 <span class="k">DKIM  </span> TXT  google._domainkey   (generated in your Google admin console)
 <span class="k">DMARC </span> TXT  _dmarc  v=DMARC1; p=none; rua=mailto:reports@yourdomain.com</div>
@@ -173,7 +173,7 @@
 <h2 id="watch">Fix 6: Watch the right numbers</h2>
 <p>Deliverability isn't a one-time setup. It drifts, so check it every week.</p>
 <ul>
-  <li><strong>Spam complaints:</strong> set up <a href="https://postmaster.google.com/" target="_blank" rel="noopener">Google Postmaster Tools</a> for each domain. Gmail's line is a 0.3% spam rate. Aim to stay under 0.1%.</li>
+  <li><strong>Spam complaints:</strong> set up <a class="tl" href="https://postmaster.google.com/" target="_blank" rel="noopener">Google Postmaster Tools</a> for each domain. Gmail's line is a 0.3% spam rate. Aim to stay under 0.1%.</li>
   <li><strong>Bounce rate:</strong> keep it low, and pause if it jumps.</li>
   <li><strong>Reply rate:</strong> a sudden drop with no other change is often the first sign you're landing in spam.</li>
   <li><strong>Placement tests:</strong> send to a few test inboxes on Gmail and Outlook now and then to see where you land.</li>
