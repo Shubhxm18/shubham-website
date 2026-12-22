@@ -29,7 +29,7 @@ LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style=
 
 AUTH = {
     'shubham': dict(name='Shubham Naliyapara', role='Founder, MULTICHNL', li='https://www.linkedin.com/in/shubhamnaliyapara/',
-                    img='shubham-author-v2.webp',
+                    img='shubham-author-v3.webp',
                     bio='Shubham is a B2B lead generation specialist and the founder of MULTICHNL. He plans and runs cold email and LinkedIn outreach for B2B companies, end to end, so they get qualified sales meetings without hiring an SDR team.'),
     'jignasa': dict(name='Jignasa Adhwan', role='Co-founder, MULTICHNL', li='https://www.linkedin.com/in/jignashaadhwan/',
                     img='jignasa.webp',
