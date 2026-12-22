@@ -22,7 +22,9 @@ Everything the daily blog needs lives here. The writing rules live in the
    This writes `img/blog/<img>.webp` and `.jpg` with no metadata (no EXIF/XMP/C2PA).
    Tool logos: `<img src="../../img/tools/<name>.png">` (all logos are in `img/tools/`).
 4. `python3 _build/build.py` builds every post whose time has passed (date + 6:30 PM IST),
-   the blog list, the newest 3 cards on the home page and `sitemap.xml`.
+   the blog list, the newest 3 cards on the home page and `sitemap.xml`, and stamps every css/js link
+   with ?v=<file hash> so visitors get new CSS/JS right after a push (Cloudflare caches files for hours).
+   Always run it after changing any css/js file, even without a new post.
    Use `--all` or `--include <slug>` to preview a post before its time. Never push a `--all` build.
 5. Check on phone (390px), tablet (820px) and desktop (1440px), then commit and push to `main`.
 

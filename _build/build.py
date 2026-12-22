@@ -309,5 +309,24 @@ def main():
     print(f'{len(posts)} live posts; home shows {", ".join(p["slug"] for p in posts[:3])}')
 
 
+def stamp_assets():
+    """Add ?v=<file hash> to every css/js link so browsers and Cloudflare load the new file right after a push."""
+    import hashlib, glob
+    files = {}
+    for f in glob.glob(os.path.join(ROOT, 'css', '*.css')) + glob.glob(os.path.join(ROOT, 'js', '*.js')) + [os.path.join(ROOT, 'ga.js')]:
+        if os.path.exists(f):
+            rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
+            files[rel] = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+    pages = glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'blog', '*.html'))
+    for page in pages:
+        h = open(page).read()
+        new = h
+        for rel, v in files.items():
+            new = re.sub(r'((?:\.\./)?' + re.escape(rel) + r')(\?v=[0-9a-f]+)?(")', lambda m: m.group(1) + '?v=' + v + m.group(3), new)
+        if new != h:
+            open(page, 'w').write(new)
+
+
 if __name__ == '__main__':
     main()
+    stamp_assets()
