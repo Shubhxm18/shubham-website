@@ -1178,3 +1178,6 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .ft .ft-book,.ft .ft-mail{translate:var(--bx,0) var(--by,0);transition:translate .25s ease-out,background .2s,color .2s,border-color .2s}
 .ft .ft-book:hover{background:var(--yellow);color:var(--ink)}
 .ft .ft-book:hover span{color:var(--ink)}
+
+/* footer phone box sits right under the email box */
+.ft-in > div:first-child > p:has(.ft-tel){margin-top:10px}

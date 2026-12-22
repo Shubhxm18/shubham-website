@@ -1,6 +1,6 @@
 // Click tracking for Google Analytics (sent through Google Tag Manager).
 // Every tracked click pushes one "site_click" event to the dataLayer with:
-//   click_type     book_call | email | social | share | upwork | upwork_consultation | fiverr |
+//   click_type     book_call | email | phone | social | share | upwork | upwork_consultation | fiverr |
 //                  tool | client | outbound | blog_post | nav | button  (GA event = <click_type>_click)
 //   click_platform linkedin, x, instagram, ... (for social clicks)
 //   click_location the page section the link sits in (hero, footer, about ...)
@@ -33,6 +33,7 @@
     var href = a.href || '', host = '', type = '', platform = '', path = '';
     var loc = where(a);
     if (href.indexOf('mailto:') === 0) type = 'email';
+    else if (href.indexOf('tel:') === 0) { type = 'phone'; platform = 'call'; }
     else {
       try { var u = new URL(href); host = u.hostname.replace(/^www\./, ''); path = u.pathname; } catch (err) { return; }
       if (host === location.hostname.replace(/^www\./, '')) {

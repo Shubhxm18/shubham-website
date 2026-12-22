@@ -23,3 +23,14 @@
   chips.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();var t=c.getAttribute('data-topic');show(t);try{history.replaceState(null,'',t==='all'?location.pathname:'?topic='+t)}catch(x){}})});
   var m=location.search.match(/topic=([a-z0-9-]+)/);show(m&&bar.querySelector('[data-topic="'+m[1]+'"]')?m[1]:'all');
 })();
+
+/* buttons follow the cursor a little (same as the home page) */
+(function(){
+  if(!window.matchMedia('(pointer: fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book, .ft-mail'),function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();
+      b.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*0.18).toFixed(1)+'px');
+      b.style.setProperty('--by',((e.clientY-r.top-r.height/2)*0.3).toFixed(1)+'px');});
+    b.addEventListener('pointerleave',function(){b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px');});
+  });
+})();
