@@ -1174,3 +1174,7 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .diff li{padding-top:6px!important;font-size:12px!important}
   .diff li > p{font-size:12px!important;margin-top:2px!important}
 }
+/* footer booking button: readable on hover + same magnetic move as other buttons */
+.ft .ft-book{translate:var(--bx,0) var(--by,0);transition:translate .25s ease-out,background .2s,color .2s}
+.ft .ft-book:hover{background:var(--yellow);color:var(--ink)}
+.ft .ft-book:hover span{color:var(--ink)}

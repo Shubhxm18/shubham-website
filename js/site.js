@@ -211,7 +211,7 @@
 
 
   if (fine && !still) {
-    [].forEach.call(document.querySelectorAll('.cta, .ghost'), function (b) {
+    [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book'), function (b) {
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
         b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
