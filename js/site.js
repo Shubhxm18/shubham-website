@@ -211,7 +211,7 @@
 
 
   if (fine && !still) {
-    [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book'), function (b) {
+    [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book, .ft-mail'), function (b) {
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
         b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
@@ -384,6 +384,15 @@
     var y = id === 'top' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - hd.offsetHeight;
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 });
     else window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    // keep the address bar clean: no #section at the end
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   });
+  // arriving from another page with #section (e.g. from a blog post): scroll there, then clean the address
+  if (location.hash && history.replaceState) {
+    var id0 = location.hash.slice(1), t0 = id0 === 'top' ? document.body : document.getElementById(id0);
+    window.addEventListener('load', function () {
+      if (t0 && id0 !== 'top') window.scrollTo(0, t0.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0));
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
 })();
