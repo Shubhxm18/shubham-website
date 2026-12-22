@@ -1117,3 +1117,39 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 @media (min-width:1101px){.card:has(.geo) h3{padding-right:62px}}
 @media (min-width:1101px) and (max-width:1280px){.says{grid-template-columns:repeat(2,minmax(0,1fr))!important}#results{min-height:0!important}}
 @media (max-width:520px){.fx-kick{font-size:11px;letter-spacing:.1em;white-space:nowrap}}
+/* short laptop screens (e.g. 1536x640 at 125% Windows scaling) */
+@media (min-width:1101px) and (max-height:670px){
+  .sec{padding-top:18px!important;padding-bottom:18px!important}
+  #cases .case{padding:12px 18px!important}
+  #cases .case-facts li{padding:4px 0!important;font-size:12px!important}
+  #cases .case-quote{padding-top:8px!important}
+  #cases .case-quote p{font-size:12px!important;line-height:1.4!important}
+  #blog .bbody{padding-top:12px!important;padding-bottom:12px!important}
+  #blog .bbody h3{font-size:17px!important;margin-bottom:8px!important}
+  #blog .bcat{margin-bottom:4px!important}
+  .final-box.fx{padding:28px 40px!important;gap:40px}
+  .final-box.fx h2{font-size:30px!important}
+  .final-box.fx .fx-sub{margin:10px 0 12px!important;font-size:15px}
+  .fx-kick{margin-bottom:10px}
+  .fx-pts{margin-bottom:16px;gap:6px}
+  .fx-pts li{font-size:14px}
+  .fx-cal{padding:14px;max-width:320px}
+  .fx-days,.fx-slots{margin-top:10px;gap:6px}
+  .fx-days span,.fx-slots span{padding:5px 0;font-size:12px}
+  .fx-who{margin-top:10px;padding-top:10px}
+  .fx-go{margin-top:10px;padding:8px 0}
+}
+
+@media (min-width:1101px) and (max-height:760px){
+  .final-box.fx{padding:28px 40px!important;gap:40px}
+  .final-box.fx h2{font-size:30px!important}
+  .final-box.fx .fx-sub{margin:10px 0 12px!important;font-size:15px}
+  .fx-kick{margin-bottom:10px}
+  .fx-pts{margin-bottom:16px;gap:6px}
+  .fx-pts li{font-size:14px}
+  .fx-cal{padding:14px;max-width:320px}
+  .fx-days,.fx-slots{margin-top:10px;gap:6px}
+  .fx-days span,.fx-slots span{padding:5px 0;font-size:12px}
+  .fx-who{margin-top:10px;padding-top:10px}
+  .fx-go{margin-top:10px;padding:8px 0}
+}
