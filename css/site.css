@@ -1331,3 +1331,4 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .dark .about-photo figcaption b{color:var(--offwhite)}
 .dark .about-photo figcaption .fc-line{justify-content:flex-start}
 #cofounder .about-text p,#cofounder .about-lead{max-width:none!important}
+@media (max-width:1100px){#cofounder .about-photo{max-width:340px;width:100%}}
