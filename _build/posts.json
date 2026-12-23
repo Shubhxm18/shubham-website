@@ -43,5 +43,20 @@
   "dek": "Great copy is useless if nobody sees it. This is the setup I check first whenever a client tells me their replies have dried up.",
   "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM and DMARC, inbox warm-up, list cleaning, plain-text emails and the numbers to watch.",
   "keyword": "cold emails going to spam"
+ },
+ {
+  "slug": "cold-email-setup-checklist",
+  "tags": [
+   "Email Setup",
+   "Deliverability"
+  ],
+  "date": "2026-12-23",
+  "author": "jignasa",
+  "img": "cold-email-setup-checklist",
+  "title": "Cold email setup checklist for 2027: Gmail, Yahoo, Outlook",
+  "dek": "Most cold email problems start with one skipped step on setup day. This is every step we go through before a first send, in order, with the Gmail, Yahoo and Outlook rules side by side.",
+  "desc": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.",
+  "keyword": "cold email setup checklist",
+  "alt": "Cold email setup checklist for 2027 cover showing SPF, DKIM and DMARC passing for Gmail, Yahoo and Outlook"
  }
 ]

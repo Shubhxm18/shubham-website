@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold email setup checklist for 2027: Gmail, Yahoo, Outlook | Shubham Naliyapara</title>
+<meta name="description" content="A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.">
+<meta name="theme-color" content="#0B0C10">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shubhamnaliyapara.com/blog/cold-email-setup-checklist">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shubham Naliyapara">
+<meta property="og:title" content="Cold email setup checklist for 2027: Gmail, Yahoo, Outlook">
+<meta property="og:description" content="A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.">
+<meta property="og:url" content="https://shubhamnaliyapara.com/blog/cold-email-setup-checklist">
+<meta property="og:image" content="https://shubhamnaliyapara.com/img/blog/cold-email-setup-checklist.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shubham_ai_gtm">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css?v=178c868e">
+<link rel="stylesheet" href="../css/blog.css?v=b39a30e8">
+<script src="../js/early.js?v=de8ec58e"></script>
+<script src="../ga.js?v=37ef28fd"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P88CMGHM"></script>
+<script src="../js/track.js?v=d8566d01" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cold email setup checklist for 2027: Gmail, Yahoo, Outlook", "description": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.", "image": "https://shubhamnaliyapara.com/img/blog/cold-email-setup-checklist.jpg", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Jignasa Adhwan", "url": "https://www.linkedin.com/in/jignashaadhwan/"}, "publisher": {"@type": "Person", "name": "Shubham Naliyapara", "url": "https://shubhamnaliyapara.com/"}, "mainEntityOfPage": "https://shubhamnaliyapara.com/blog/cold-email-setup-checklist", "keywords": "cold email setup checklist"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do the Gmail and Yahoo rules apply if I send fewer than 5,000 emails a day?", "acceptedAnswer": {"@type": "Answer", "text": "The strictest rules are for bulk senders, but every sender must have SPF or DKIM and keep spam complaints under 0.3%. Google also counts all mail from your primary domain together, so it's safest to meet the bulk rules from the start."}}, {"@type": "Question", "name": "How long does cold email setup take?", "acceptedAnswer": {"@type": "Answer", "text": "The DNS records take about an hour, and changes can take up to a day or two to show everywhere. Warm-up takes longer, usually a couple of weeks before the first campaign."}}, {"@type": "Question", "name": "Should I use p=none or p=reject for DMARC?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none. It meets the Gmail, Yahoo and Outlook rules and won't block your own emails while you check the reports. Move to quarantine, then reject, once everything passes."}}, {"@type": "Question", "name": "Do I need one-click unsubscribe for cold email?", "acceptedAnswer": {"@type": "Answer", "text": "Google and Yahoo require one-click unsubscribe for marketing and subscribed messages from bulk senders. For one-to-one cold outreach, a clear opt-out line that you honor within two days is the minimum. Many cold email tools can add an unsubscribe link too."}}]}</script>
+</head>
+<body>
+<header class="bhd">
+  <div class="bar">
+    <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
+    <nav aria-label="Main"><a class="hide-s" href="../index.html">Home</a><a href="index.html" aria-current="page">Blog</a><a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Get in touch</a></nav>
+  </div>
+  <span class="bprog" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="zone dark phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>Email Setup &middot; Deliverability</p>
+    <p class="kicker">Email Setup &middot; Deliverability</p>
+    <h1>Cold email setup checklist for 2027: Gmail, Yahoo, Outlook</h1>
+    <p class="dek">Most cold email problems start with one skipped step on setup day. This is every step we go through before a first send, in order, with the Gmail, Yahoo and Outlook rules side by side.</p>
+    <div class="pmeta">
+      <div class="pauth"><img class="av" src="../img/jignasa.webp" alt="Jignasa Adhwan" width="48" height="48"><div><b>Jignasa Adhwan</b><small>Co-founder, MULTICHNL</small></div><a class="bli" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener" aria-label="Jignasa Adhwan on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      <div class="dot"><span><time datetime="2026-12-23">23 December 2026</time></span><span>8 min read</span></div>
+    </div>
+    <figure class="pcover"><img src="../img/blog/cold-email-setup-checklist.webp" alt="Cold email setup checklist for 2027 cover showing SPF, DKIM and DMARC passing for Gmail, Yahoo and Outlook" width="1200" height="675" fetchpriority="high"></figure>
+  </div>
+</section>
+<section class="zone light pbody">
+  <div class="wrap pgrid">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#setup-gap">Most cold email problems start on setup day</a></li>
+        <li><a href="#rules-2027">What Gmail, Yahoo and Outlook require now</a></li>
+        <li><a href="#phase-domains">Phase 1: Domains and inboxes</a></li>
+        <li><a href="#phase-dns">Phase 2: DNS records</a></li>
+        <li><a href="#phase-inbox">Phase 3: Make each inbox look like a person</a></li>
+        <li><a href="#phase-test">Phase 4: Warm up and test</a></li>
+        <li><a href="#phase-list">Phase 5: Before the first campaign</a></li>
+        <li><a href="#mistakes">Common setup mistakes</a></li>
+        <li><a href="#checklist">The full checklist</a></li>
+        <li><a href="#faq">Questions people ask</a></li>
+        <li><a href="#close">Set it up once, check it often</a></li>
+      </ol>
+      <div class="ptopics"><p>Topics</p><div class="tchips"><a class="tchip" href="index.html?topic=email-setup">Email Setup</a><a class="tchip" href="index.html?topic=deliverability">Deliverability</a></div></div>
+      <div class="share"><p>Share</p><div>
+        <a class="bli" href="https://www.linkedin.com/sharing/share-offsite/?url=https://shubhamnaliyapara.com/blog/cold-email-setup-checklist" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
+        <a class="bli" href="https://x.com/intent/post?url=https://shubhamnaliyapara.com/blog/cold-email-setup-checklist" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+        <button class="bli" type="button" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      </div></div>
+      <div class="share follow"><p>Follow</p><div><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a><a class="bli" href="https://x.com/shubham_ai_gtm" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a><a class="bli" href="https://www.instagram.com/shubham_naliyapara" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a class="bli" href="https://www.facebook.com/shubhamhnaliyapara" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a><a class="bli" href="https://www.threads.com/@shubham_naliyapara" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg></a><a class="bli" href="https://medium.com/@shubhamnaliyapara" target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg></a><a class="bli" href="https://www.youtube.com/@shubhamhnaliyapara" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></div></div>
+    </aside>
+    <article class="prose">
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Send cold email from separate domains, never your main company domain.</li>
+    <li>Set up SPF, DKIM and DMARC on every sending domain, and check that all three pass.</li>
+    <li>Follow the Gmail, Yahoo and Outlook bulk sender rules even if you send far less than 5,000 emails a day.</li>
+    <li>Warm up, test, verify your list, and only then start your first campaign.</li>
+  </ul>
+</div>
+
+<h2 id="setup-gap">Most cold email problems start on setup day</h2>
+<p>Here's a story I hear a lot. A founder buys a domain, creates two inboxes, writes a careful first email and loads 500 contacts. A week later there are no replies, and nobody can say why.</p>
+<p>When we look closer, one small step was skipped. A DKIM key was created but never switched on. Or there are two SPF records fighting each other. The email was fine. The setup wasn't.</p>
+<p>So I wrote down every step we go through before a first send, in the order we do it. Work through it top to bottom, tick each box, and you'll start your first campaign on solid ground.</p>
+
+<h2 id="rules-2027">What Gmail, Yahoo and Outlook require now</h2>
+<p>Before the steps, it helps to know the rules you're setting up for. All three big inbox providers now publish sender requirements. Here they are side by side.</p>
+
+<div class="tbl"><table>
+  <tr><th>Rule</th><th>Gmail</th><th>Yahoo</th><th>Outlook.com</th></tr>
+  <tr><td>Who the strict rules apply to</td><td>5,000+ messages a day to personal Gmail accounts</td><td>Bulk senders (no number given)</td><td>Domains sending 5,000+ emails a day to Outlook, Hotmail and Live addresses</td></tr>
+  <tr><td>SPF and DKIM</td><td>Both required for bulk; one of them for everyone</td><td>Both required for bulk; one of them for everyone</td><td>Both must pass</td></tr>
+  <tr><td>DMARC</td><td>Required for bulk, p=none is allowed</td><td>Required for bulk, at least p=none, must pass</td><td>At least p=none, aligned with SPF or DKIM</td></tr>
+  <tr><td>Spam complaints</td><td>Under 0.3%, aim for under 0.1%</td><td>Under 0.3%</td><td>No number given</td></tr>
+  <tr><td>Unsubscribe</td><td>One-click for marketing mail, handled within 48 hours (recommended)</td><td>One-click for marketing mail, honored within 2 days</td><td>Clear, working opt-out recommended</td></tr>
+  <tr><td>What happens if you fail</td><td>Temporary and permanent rejections, ramping up since November 2025</td><td>Not spelled out on the page</td><td>Rejected with error 550 5.7.515 since May 2025</td></tr>
+</table></div>
+
+<p>Sources: <a href="https://support.google.com/mail/answer/81126?hl=en" target="_blank" rel="noopener">Google's email sender guidelines</a>, <a href="https://senders.yahooinc.com/best-practices" target="_blank" rel="noopener">Yahoo Sender Hub best practices</a> and <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730" target="_blank" rel="noopener">Microsoft's announcement for high-volume senders</a>.</p>
+
+<h3>"But I only send 200 emails a day"</h3>
+<p>That's the question I get most. There are two good reasons to follow the bulk rules anyway.</p>
+<p>First, Google counts all mail from the same primary domain. Its <a href="https://support.google.com/mail/answer/14229414?hl=en" target="_blank" rel="noopener">sender guidelines FAQ</a> says that messages from a domain and its subdomains are added together, and that once you cross the line, you're treated as a bulk sender for good. Your newsletter, your product emails and your outreach can push one domain over without anyone noticing.</p>
+<p>Second, these rules describe what a trustworthy sender looks like.</p>
+<div class="callout tip"><div><b>My rule of thumb:</b> set up every cold email domain as if it were a bulk sender. Then you never have to wonder which list you're on.</div></div>
+
+<h2 id="phase-domains">Phase 1: Domains and inboxes</h2>
+<h3>Step 1: Buy separate sending domains</h3>
+<p>Keep your main domain for your team, your clients and your invoices. Buy one to three similar domains just for outreach, like trycompany.com or getcompany.com.</p>
+<h3>Step 2: Point each domain to your real website</h3>
+<p>Prospects will click your domain to see who you are. Set up a redirect so each sending domain lands on your main site. A blank page or a parked "for sale" page looks suspicious to people and to filters.</p>
+<h3>Step 3: Create inboxes on a real email provider</h3>
+<p>Use <a class="tl" href="https://workspace.google.com/" target="_blank" rel="noopener">Google Workspace</a> or <a class="tl" href="https://www.microsoft.com/microsoft-365" target="_blank" rel="noopener">Microsoft 365</a>, ideally the one your prospects use most. Create a small number of inboxes on each domain, each with a real person's name. If you send through a person's name, that person should be able to read and answer the replies.</p>
+
+<h2 id="phase-dns">Phase 2: DNS records</h2>
+<p>DNS is the settings page for your domain. You'll find it where you bought the domain. Every record below is a short line of text you copy from your email provider and paste there.</p>
+<h3>Step 4: Add the MX records</h3>
+<p>MX records tell the internet where to deliver email sent to your domain. Without them, replies bounce. Your provider shows the exact values during setup.</p>
+<h3>Step 5: Add one SPF record</h3>
+<p>SPF lists the services allowed to send email for your domain. Two rules matter most:</p>
+<ul>
+  <li><strong>Only one SPF record per domain.</strong> If you add a second tool, edit the existing record. Never create a second one.</li>
+  <li><strong>Stay under 10 DNS lookups.</strong> Each "include" in your record counts. Microsoft notes that going over 10 can make SPF fail.</li>
+</ul>
+<h3>Step 6: Create DKIM and switch it on</h3>
+<p>DKIM adds a hidden signature to each email so the receiver can confirm nobody changed it. Generate the key in your provider's admin area, add it to DNS, then go back and turn it on. In Google Workspace that last part is a button called "Start authentication", and it's the step people forget most often. Gmail requires a key of at least 1024 bits and recommends 2048 where your DNS host supports it.</p>
+<h3>Step 7: Add DMARC at p=none</h3>
+<p>DMARC tells inbox providers what to do when SPF or DKIM fails, and sends you reports. Start with a policy of p=none, which means "watch, don't block", and add a "rua" email address so the reports reach you. Every provider in the table accepts p=none. Once reports show everything passing for a few weeks, you can move to quarantine and later to reject.</p>
+<h3>Step 8: Check alignment</h3>
+<p>Alignment means the domain in your "From" address matches the domain that passed SPF or DKIM. If you send as anna@trycompany.com, the DKIM signature should say trycompany.com too, not your sending tool's domain. Most cold email tools let you connect your own domain for this. Check it once before you send.</p>
+
+<h2 id="phase-inbox">Phase 3: Make each inbox look like a person</h2>
+<ul class="check">
+  <li><strong>Profile photo and full name</strong> on every inbox, so you look real in the prospect's inbox list.</li>
+  <li><strong>A short plain signature</strong> with name, role and company. No images or banners.</li>
+  <li><strong>A From address that can receive replies.</strong> Microsoft asks for a valid From or Reply-To address that reflects the real sending domain.</li>
+  <li><strong>A simple opt-out line</strong> in every email, and a habit of removing people who ask within two days. That matches Yahoo's rule and Google's recommendation.</li>
+</ul>
+<div class="callout"><div><b>Note:</b> cold email laws differ in the US, UK, EU and Australia. I'm not a lawyer, so check the rules for the countries your prospects are in.</div></div>
+
+<h2 id="phase-test">Phase 4: Warm up and test</h2>
+<h3>Step 9: Warm up every new inbox</h3>
+<p>A new inbox has no history, so providers watch it closely. Use a warm-up tool to exchange normal emails for a couple of weeks before any campaign. Our full approach to warm-up and daily volume is in <a href="cold-email-spam.html">why cold emails land in spam</a>.</p>
+<h3>Step 10: Set up Google Postmaster Tools</h3>
+<p>Add each sending domain to <a class="tl" href="https://postmaster.google.com/" target="_blank" rel="noopener">Google Postmaster Tools</a>. It's where Gmail shows your spam rate and authentication results. It may show little data while your volume is low, and that's normal.</p>
+<h3>Step 11: Run a test and read the headers</h3>
+<p>Send a test email to a tool like <a class="tl" href="https://www.mail-tester.com/" target="_blank" rel="noopener">Mail-tester</a>, or check your domain with <a class="tl" href="https://mxtoolbox.com/" target="_blank" rel="noopener">MXToolbox</a>. Then send one to a personal Gmail address, open it, and choose "Show original". You want to see three words: SPF PASS, DKIM PASS and DMARC PASS. If one of them fails, fix it now, not after 500 emails.</p>
+
+<h2 id="phase-list">Phase 5: Before the first campaign</h2>
+<h3>Step 12: Verify your list</h3>
+<p>Run every contact through an email verification tool. Bounces are one of the fastest ways to hurt a new domain. Remove invalid addresses, and treat "catch-all" or "unknown" results with care.</p>
+<h3>Step 13: Start small</h3>
+<p>Your first week of sending should feel almost too slow. Add volume only after replies come back and your spam rate stays low. When you're ready to write the emails themselves, here's <a href="ai-cold-email.html">how to use AI in cold email</a> without losing the human touch.</p>
+
+<h2 id="mistakes">Common setup mistakes</h2>
+<ul>
+  <li><strong>Two SPF records.</strong> This is the most common one we find. Merge them into one.</li>
+  <li><strong>DKIM created but never turned on.</strong> The record sits in DNS, but emails go out unsigned.</li>
+  <li><strong>DMARC at p=reject on day one.</strong> If one setting is wrong, your own emails get blocked. Start at p=none.</li>
+  <li><strong>Sending from the main company domain.</strong> One bad campaign can hurt every email your team sends.</li>
+  <li><strong>A reply address nobody reads.</strong> Replies are the whole point. Make sure someone sees them.</li>
+</ul>
+
+<h2 id="checklist">The full checklist</h2>
+<ul class="check">
+  <li>Separate sending domains bought, redirecting to the main website</li>
+  <li>Inboxes created on Google Workspace or Microsoft 365, with real names</li>
+  <li>MX records added</li>
+  <li>One SPF record, under 10 lookups</li>
+  <li>DKIM key added to DNS and switched on (2048-bit if possible)</li>
+  <li>DMARC at p=none with a rua address for reports</li>
+  <li>From domain aligned with SPF or DKIM</li>
+  <li>Photo, plain signature and a working reply address on every inbox</li>
+  <li>Opt-out line in every email, removals handled within two days</li>
+  <li>Inboxes warmed up before the first campaign</li>
+  <li>Postmaster Tools set up for each domain</li>
+  <li>Test email shows SPF, DKIM and DMARC all PASS</li>
+  <li>List verified, first week's volume kept low</li>
+</ul>
+
+<h2 id="faq">Questions people ask</h2>
+<div class="faq">
+  <h3 class="q">Do the Gmail and Yahoo rules apply if I send fewer than 5,000 emails a day?</h3>
+  <p>The strictest rules are for bulk senders, but every sender must have SPF or DKIM and keep spam complaints under 0.3%. Google also counts all mail from your primary domain together, so it's safest to meet the bulk rules from the start.</p>
+  <h3 class="q">How long does cold email setup take?</h3>
+  <p>The DNS records take about an hour, and changes can take up to a day or two to show everywhere. Warm-up takes longer, usually a couple of weeks before the first campaign.</p>
+  <h3 class="q">Should I use p=none or p=reject for DMARC?</h3>
+  <p>Start with p=none. It meets the Gmail, Yahoo and Outlook rules and won't block your own emails while you check the reports. Move to quarantine, then reject, once everything passes.</p>
+  <h3 class="q">Do I need one-click unsubscribe for cold email?</h3>
+  <p>Google and Yahoo require one-click unsubscribe for marketing and subscribed messages from bulk senders. For one-to-one cold outreach, a clear opt-out line that you honor within two days is the minimum. Many cold email tools can add an unsubscribe link too.</p>
+</div>
+
+<h2 id="close">Set it up once, check it often</h2>
+<p>Keep this checklist next to you the next time you add a domain, and re-check your records whenever you add a new tool. If you also reach prospects on LinkedIn, pair your emails with <a href="linkedin-outreach-sequence.html">a LinkedIn outreach sequence</a> that starts real conversations.</p>
+
+      <div class="ptopics end"><p>Topics</p><div class="tchips"><a class="tchip" href="index.html?topic=email-setup">Email Setup</a><a class="tchip" href="index.html?topic=deliverability">Deliverability</a></div></div>
+      <div class="abox">
+        <img class="av" src="../img/jignasa.webp" alt="Jignasa Adhwan" width="72" height="72">
+        <div><p class="k">Written by</p><b>Jignasa Adhwan</b><p class="bio">Jignasa is a B2B lead generation specialist and the co-founder of MULTICHNL. She plans and runs cold email and LinkedIn outreach for B2B companies, end to end, so they get qualified sales meetings without hiring an SDR team.</p><a class="lnk" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg> Connect on LinkedIn</a></div>
+      </div>
+      <div class="pcta">
+        <h2>Want this set up for <em>your business</em>?</h2>
+        <p>Book a 15-minute call. Tell me who you want to reach, and I will tell you how I would do it.</p>
+        <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="zone dark rel">
+  <div class="wrap">
+    <h2>More from the Outbound Playbook</h2>
+    <div class="bgrid">
+    <article class="bcard" data-tags="deliverability cold-email">
+      <div class="bcover img"><img src="../img/blog/cold-email-spam.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">Deliverability &middot; Cold Email</p>
+        <h3><a class="blink" href="cold-email-spam.html">Why your cold emails land in spam, and how to fix it</a></h3>
+        <div class="bby"><span>By Shubham Naliyapara<br>22 December 2026 &middot; 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
+    <article class="bcard" data-tags="linkedin gtm">
+      <div class="bcover img"><img src="../img/blog/linkedin-sequence.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">LinkedIn &middot; GTM</p>
+        <h3><a class="blink" href="linkedin-outreach-sequence.html">A LinkedIn sequence that starts conversations, not pitches</a></h3>
+        <div class="bby"><span>By Jignasa Adhwan<br>21 December 2026 &middot; 6 min read</span><a class="bli" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener" aria-label="Jignasa Adhwan on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
+    <article class="bcard" data-tags="ai cold-email">
+      <div class="bcover img"><img src="../img/blog/ai-cold-email.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">AI &middot; Cold Email</p>
+        <h3><a class="blink" href="ai-cold-email.html">How I use AI in cold email without sounding like a robot</a></h3>
+        <div class="bby"><span>By Shubham Naliyapara<br>20 December 2026 &middot; 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft">
+<!-- Social icons: Font Awesome Free 6.7.2, CC BY 4.0, https://fontawesome.com/license/free -->
+  <div class="wrap ft-in">
+    <div>
+      <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
+      <p class="ft-tag">Cold email and LinkedIn outreach that books B2B meetings.</p>
+      <p><a class="ft-mail" href="mailto:shubhamnaliyapara@gmail.com"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>shubhamnaliyapara@gmail.com</span></a></p>
+      <p><a class="ft-mail ft-tel" href="tel:+919016206100"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 90162 06100</span></a></p>
+      <a class="ft-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="ft-right">
+    <div class="ft-col"><p class="ft-h">Sitemap</p>
+    <nav class="ft-links" aria-label="Footer">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#cases">Case Studies</a>
+      <a href="../index.html#results">Testimonials</a>
+      <a href="../index.html#about">About</a>
+      <a href="index.html">Blog</a>
+      <a href="../index.html#hire">Hire</a>
+    </nav>
+    </div>
+    <div class="ft-col"><p class="ft-h">Socials</p>
+    <nav class="social" aria-label="Social">
+      <a href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg><span>LinkedIn</span></a>
+      <a href="https://x.com/shubham_ai_gtm" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg><span>X</span></a>
+      <a href="https://www.instagram.com/shubham_naliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg><span>Instagram</span></a>
+      <a href="https://www.facebook.com/shubhamhnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg><span>Facebook</span></a>
+      <a href="https://www.threads.com/@shubham_naliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"/></svg><span>Threads</span></a>
+      <a href="https://medium.com/@shubhamnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg><span>Medium</span></a>
+      <a href="https://www.youtube.com/@shubhamhnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg><span>YouTube</span></a>
+    </nav>
+    </div>
+    </div>
+  </div>
+  <p class="copy wrap">© 2026 Shubham Naliyapara · <a href="../privacy.html">Privacy Policy</a></p>
+</footer>
+<script src="../js/blog.js?v=a907d771" defer></script>
+</body>
+</html>
