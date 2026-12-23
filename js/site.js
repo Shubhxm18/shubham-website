@@ -396,3 +396,40 @@
     });
   }
 })();
+
+/* Booking box: animated demo booking (Option D). Runs only while visible; off for reduced motion. */
+(function () {
+  var cal = document.querySelector('.fx-cal');
+  if (!cal || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var days = [].slice.call(cal.querySelectorAll('.fx-days span'));
+  var slots = [].slice.call(cal.querySelectorAll('.fx-slots span'));
+  var go = cal.querySelector('.fx-go'), ok = cal.querySelector('.fx-ok');
+  if (!days.length || !slots.length || !go || !ok) return;
+  var p = document.createElement('span'); p.className = 'fx-ptr'; p.setAttribute('aria-hidden', 'true');
+  cal.classList.add('live'); cal.appendChild(p);
+  function at(el) {
+    var a = el.getBoundingClientRect(), c = cal.getBoundingClientRect();
+    p.style.transform = 'translate(' + (a.left - c.left + a.width / 2 - 9) + 'px,' + (a.top - c.top + a.height / 2 - 9) + 'px)';
+  }
+  function sel(list, i) { list.forEach(function (e, k) { e.classList.toggle('on', k === i); }); }
+  var steps = [
+    function () { ok.classList.add('hide'); sel(days, -1); sel(slots, -1); at(days[0]); },
+    function () { at(days[1]); sel(days, 1); },
+    function () { at(days[2]); sel(days, 2); },
+    function () { at(slots[0]); sel(slots, 0); },
+    function () { at(slots[1]); sel(slots, 1); },
+    function () { at(go); },
+    function () { go.classList.add('press'); },
+    function () { go.classList.remove('press'); ok.classList.remove('hide'); },
+    function () {}, function () {}, function () {}
+  ];
+  var i = 0, timer = null;
+  function tick() { steps[i % steps.length](); i++; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && !timer) { tick(); timer = setInterval(tick, 650); }
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    });
+  }, { threshold: 0.3 }).observe(cal);
+})();

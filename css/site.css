@@ -1211,12 +1211,23 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .say,.says > *{min-width:0}
 @media (max-width:360px){.says.hairline > .say,.say{padding:26px 18px}.say-foot{flex-wrap:wrap;gap:10px}}
 @media (max-width:340px){.bar .cta{display:none}}
-/* Final booking box: keep text and calendar close together on wide screens (Dec 23) */
+/* Final booking box: both sides hug their content and sit centred together (Dec 23) */
 @media (min-width:1101px){
-  .final-box.fx{grid-template-columns:minmax(0,600px) minmax(0,380px);justify-content:center;column-gap:clamp(56px,7vw,120px)}
-  .final-box.fx .fx-cal{margin-left:0;margin-right:auto}
+  .final-box.fx{grid-template-columns:auto auto;justify-content:center;column-gap:clamp(64px,6vw,104px)}
+  .final-box.fx .fx-l{max-width:540px}
+  .final-box.fx .fx-cal{margin:0;max-width:none;width:clamp(360px,30vw,420px)}
   .fx-dots{inset:0 0 0 50%}
 }
+/* Option D: the calendar books a slot by itself (pointer picks day, time, presses, stamp pops) */
+.fx-cal.live{animation:none}
+.fx-cal.live .fx-days span,.fx-cal.live .fx-slots span{transition:background .25s,color .25s,border-color .25s,transform .25s}
+.fx-cal.live .fx-days span.on,.fx-cal.live .fx-slots span.on{transform:scale(1.06)}
+.fx-cal.live .fx-slots span.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.fx-cal.live .fx-go{transition:transform .15s,background .2s,color .2s}
+.fx-cal.live .fx-go.press{transform:scale(.96);background:var(--yellow);color:var(--ink)}
+.fx-cal.live .fx-ok{transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+.fx-cal.live .fx-ok.hide{opacity:0;transform:scale(.4) rotate(-8deg)}
+.fx-ptr{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--yellow);box-shadow:0 0 0 6px rgba(255,201,40,.25);pointer-events:none;transition:transform .5s ease;z-index:5}
 /* Big screens and TVs: keep the top bar and hero inside a centred frame (Dec 23) */
 @media (min-width:1921px){
   .hero.wrap{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:64px;padding-right:64px}
