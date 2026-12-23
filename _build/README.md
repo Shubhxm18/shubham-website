@@ -50,3 +50,6 @@ Everything the daily blog needs lives here. The writing rules live in the
 - Internal link: `<a href="cold-email-spam.html">anchor text with keyword</a>` (same folder).
 - External source: `<a href="https://..." target="_blank" rel="noopener">source name</a>`.
 - Figures: reuse the figure markup and classes from the existing posts (`.fig`, `.flow`, `.tline`, `.auth3`, `.ramp`).
+
+## Cover and card colours (alternate every day)
+Jignasa's posts use the light theme: add class="light" to <body> in the cover HTML (base.css has the rules; keep inner cards dark with off-white text) and name the cover file <name>-light. Shubham's posts keep the dark theme. build.py makes Jignasa's cards light automatically, so the blog list alternates white / black because the authors alternate daily.

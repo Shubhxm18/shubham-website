@@ -1292,3 +1292,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   #why,#services,#cases,#results,#tools,#industries,#about,#blog,#hire,#faq,#book{min-height:0}
   .sec{padding-top:112px;padding-bottom:112px}
 }
+/* Blog cards: Jignasa's posts are light, Shubham's dark, so the list alternates (Dec 23) */
+.bcard.lt{--bg:var(--offwhite);--fg:var(--ink);--line:rgba(22,23,27,.18);color:var(--ink)}
+.bcard.lt .bli{color:var(--ink);border-color:rgba(22,23,27,.25)}
+.bcard.lt .bli:hover,.bcard.lt .bli:focus-visible{background:var(--yellow);border-color:var(--yellow)}
+.light .bcard.lt{--line:var(--ink)}

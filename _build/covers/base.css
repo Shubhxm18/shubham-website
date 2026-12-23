@@ -16,3 +16,12 @@ h1 em{font-style:normal;color:#FFC928}
 .by b{color:#F2F4F1;font-weight:700}
 .site{position:absolute;right:72px;bottom:64px;font-size:17px;font-weight:600;color:#FFC928}
 .r{position:absolute;right:72px;top:96px;width:440px}
+/* Light theme (Jignasa's posts): add class="light" to <body>. Off-white page, ink text, dark cards keep contrast. */
+body.light{background:#F2F4F1;color:#16171B}
+body.light::before{background-image:radial-gradient(rgba(22,23,27,.16) 1.2px,transparent 1.6px)}
+body.light .top{background:#16171B}
+body.light .tag{background:#16171B;color:#FFC928}
+body.light h1 em{color:#16171B;background:#FFC928;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.light .by{color:rgba(22,23,27,.65)}
+body.light .by b{color:#16171B}
+body.light .site{color:#16171B;text-decoration:underline;text-decoration-color:#FFC928;text-decoration-thickness:3px;text-underline-offset:5px}

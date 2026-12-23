@@ -136,7 +136,7 @@ def main():
 
     def card(p, prefix=''):
         A = AUTH[p['author']]
-        return f'''    <article class="bcard" data-tags="{' '.join(tslug(t) for t in p['tags'])}">
+        return f'''    <article class="bcard{' lt' if p['author'] == 'jignasa' else ''}" data-tags="{' '.join(tslug(t) for t in p['tags'])}">
       <div class="bcover img"><img src="{prefix}../img/blog/{p['img']}.webp" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
         <p class="bcat">{cat(p)}</p>
