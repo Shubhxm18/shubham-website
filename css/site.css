@@ -1300,3 +1300,5 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 /* Same corner dots on every card, light or dark */
 .dark .bcard.lt::before,.bcard.lt::before{background-image:radial-gradient(var(--graphite) 1px,transparent 1.2px)}
 .light .bcard:not(.lt)::before{background-image:radial-gradient(var(--ink) 1px,transparent 1.2px)}
+/* Card corner: each card's corner matches the card (dark card = dark corner + grey dots, light card = white corner + light grey dots) */
+.bcard.lt::before,.dark .bcard.lt::before{background-color:var(--offwhite);background-image:radial-gradient(rgba(22,23,27,.22) 1px,transparent 1.2px)}
