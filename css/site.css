@@ -1277,3 +1277,18 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .fx-who b{font-size:12px;white-space:nowrap}.fx-who small{white-space:nowrap}
 }
 @media (max-width:380px){.final-box.fx{padding:32px 18px!important}.final-box.fx .fx-cal{width:calc(100% - 10px)}}
+
+/* Booking box: M1 headline, yellow block wipes behind "calendar." (Dec 23) */
+.bx-h .bx-mark{position:relative;display:inline-block;z-index:0;color:var(--ink);white-space:nowrap}
+.bx-h .bx-mark::before{content:"";position:absolute;left:-.08em;right:-.08em;top:.1em;bottom:.02em;background:var(--yellow);z-index:-1}
+.bx.anim .bx-h .bx-mark{color:var(--offwhite);transition:color .3s .55s}
+.bx.anim .bx-h .bx-mark::before{transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.2,1) .25s}
+.bx.anim.in .bx-h .bx-mark{color:var(--ink)}
+.bx.anim.in .bx-h .bx-mark::before{transform:scaleX(1)}
+.bx.anim .bx-meta,.bx.anim .bx-btn{transition-delay:.7s}
+/* Big screens and TVs: About photo stays a sensible size, sections no longer stretch to one tall screen each (Dec 23) */
+@media (min-width:1101px){.about-img{max-width:min(42vw,560px)}}
+@media (min-width:1101px) and (min-height:1201px){
+  #why,#services,#cases,#results,#tools,#industries,#about,#blog,#hire,#faq,#book{min-height:0}
+  .sec{padding-top:112px;padding-bottom:112px}
+}
