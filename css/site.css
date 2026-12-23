@@ -1305,14 +1305,14 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 
 /* About: Jignasa, co-founder, as a mirrored second row (Dec 23) */
 #about{flex-direction:column;justify-content:center}
-.about-2{padding-top:0!important;border-top:0}
+.about-2{border-top:0}
 .about-h2{font-size:clamp(28px,3vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
 @media (min-width:1101px){
   .about-2{grid-template-columns:minmax(0,1fr) auto}
   .about-2 .about-photo{justify-self:end}
   .about-2 .about-img{width:min(calc((100svh - 81px - 140px) * .8),42vw,560px)}
 }
-@media (max-width:1100px){.about-2{padding-top:24px!important}.about-2 .about-photo{order:-1}}
+@media (max-width:1100px){.about-2 .about-photo{order:-1}}
 /* Blog cards keep their own colours in any section: Shubham's dark, Jignasa's light (Dec 23) */
 .bcard:not(.lt){--bg:var(--night);--fg:var(--offwhite);--line:var(--graphite);color:var(--offwhite)}
 .light .bcard:not(.lt){--line:var(--ink)}
@@ -1323,3 +1323,10 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .zone.light + .zone.light{border-top:1px solid rgba(22,23,27,.14)}
 #book.zone.dark + footer.ft,#book.zone.dark ~ footer.ft{border-top:1px solid #23252A}
 .ft{border-top:1px solid #23252A}
+
+/* Jignasa's row as its own black section (Dec 23) */
+@media (min-width:1101px){#cofounder{min-height:calc(100svh - 81px);display:flex;align-items:center}#cofounder > .wrap{width:100%}}
+@media (min-width:1101px) and (min-height:1201px){#cofounder{min-height:0}}
+.dark .about-photo figcaption{color:rgba(242,244,241,.72)}
+.dark .about-photo figcaption b{color:var(--offwhite)}
+.dark .about-photo figcaption .fc-line{justify-content:flex-start}
