@@ -12,7 +12,8 @@
     "dek": "AI can do the slow parts of outbound in minutes. It can also make every email sound the same. Here is how I split the work: what I hand to AI, and what I never let it touch.",
     "desc": "How to use AI for cold email research and drafts while keeping every email human: a 4-step workflow, prompts, a before-and-after example and what to avoid.",
     "keyword": "ai cold email",
-    "alt": "AI cold email workflow cover: research, angle, draft and human edit"
+    "alt": "AI cold email workflow cover: research, angle, draft and human edit",
+    "updated": "2026-12-23"
   },
   {
     "slug": "linkedin-outreach-sequence",
@@ -27,7 +28,8 @@
     "dek": "Most LinkedIn outreach fails in the first message, because it asks for a meeting before there is any reason to say yes. This is the four-touch rhythm we use instead.",
     "desc": "A simple 4-touch LinkedIn outreach sequence for B2B: profile fixes, who to target, message examples for each step, when to stop and what to measure.",
     "keyword": "linkedin outreach sequence",
-    "alt": "LinkedIn outreach sequence cover: four touches over two weeks"
+    "alt": "LinkedIn outreach sequence cover: four touches over two weeks",
+    "updated": "2026-12-23"
   },
   {
     "slug": "cold-email-spam",
@@ -42,7 +44,8 @@
     "dek": "Great copy is useless if nobody sees it. This is the setup I check first whenever a client tells me their replies have dried up.",
     "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM, DMARC, inbox warm-up, list cleaning, plain-text emails and numbers to watch.",
     "keyword": "cold emails going to spam",
-    "alt": "Cold emails going to spam cover: domains, SPF, DKIM, DMARC and warm-up fixes"
+    "alt": "Cold emails going to spam cover: domains, SPF, DKIM, DMARC and warm-up fixes",
+    "updated": "2026-12-23"
   },
   {
     "slug": "cold-email-setup-checklist",
