@@ -1313,3 +1313,13 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .about-2 .about-img{width:min(calc((100svh - 81px - 140px) * .8),42vw,560px)}
 }
 @media (max-width:1100px){.about-2{padding-top:24px!important}.about-2 .about-photo{order:-1}}
+/* Blog cards keep their own colours in any section: Shubham's dark, Jignasa's light (Dec 23) */
+.bcard:not(.lt){--bg:var(--night);--fg:var(--offwhite);--line:var(--graphite);color:var(--offwhite)}
+.light .bcard:not(.lt){--line:var(--ink)}
+.light .bcard:not(.lt)::before{background-color:var(--night);background-image:radial-gradient(var(--graphite) 1px,transparent 1.2px)}
+.light .bcard.lt::before{background-color:var(--offwhite);background-image:radial-gradient(rgba(22,23,27,.22) 1px,transparent 1.2px)}
+/* Thin divider where two same-colour sections touch (Tools > About, booking > footer) */
+.zone.dark + .zone.dark{border-top:1px solid #23252A}
+.zone.light + .zone.light{border-top:1px solid rgba(22,23,27,.14)}
+#book.zone.dark + footer.ft,#book.zone.dark ~ footer.ft{border-top:1px solid #23252A}
+.ft{border-top:1px solid #23252A}
