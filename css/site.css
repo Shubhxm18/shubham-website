@@ -1211,3 +1211,9 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .say,.says > *{min-width:0}
 @media (max-width:360px){.says.hairline > .say,.say{padding:26px 18px}.say-foot{flex-wrap:wrap;gap:10px}}
 @media (max-width:340px){.bar .cta{display:none}}
+/* Final booking box: keep text and calendar close together on wide screens (Dec 23) */
+@media (min-width:1101px){
+  .final-box.fx{grid-template-columns:minmax(0,600px) minmax(0,380px);justify-content:center;column-gap:clamp(56px,7vw,120px)}
+  .final-box.fx .fx-cal{margin-left:0;margin-right:auto}
+  .fx-dots{inset:0 0 0 50%}
+}
