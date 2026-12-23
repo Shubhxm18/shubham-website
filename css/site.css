@@ -1217,3 +1217,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .final-box.fx .fx-cal{margin-left:0;margin-right:auto}
   .fx-dots{inset:0 0 0 50%}
 }
+/* Big screens and TVs: keep the top bar and hero inside a centred frame (Dec 23) */
+@media (min-width:1921px){
+  .hero.wrap{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:64px;padding-right:64px}
+  #hd .bar{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:64px;padding-right:64px}
+}
