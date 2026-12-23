@@ -11,7 +11,7 @@
 <h2 id="story">The problem usually isn't your copy</h2>
 <p>When a client tells me their cold emails stopped getting replies, the first thing they want to do is rewrite the emails. New subject lines, new offer, new everything.</p>
 <p>Most of the time, that's the wrong place to start.</p>
-<p>One of my clients, a healthcare operations company, was in exactly this spot. Their emails were fine. The problem was that most of them were going straight to spam, so nobody ever saw them. We didn't touch the copy at first. We fixed the setup. Once their emails started reaching the inbox, meetings started coming in, and we went on to book more than 90 of them.</p>
+<p>Often the emails are fine. The problem is that most of them go straight to spam, so nobody ever sees them. In that case a rewrite changes nothing. Fixing the setup is what gets emails back in front of people, and replies only come after that.</p>
 <p>Here's the setup I check, in the order I check it.</p>
 
 <h2 id="how-inbox">How inbox providers decide where your email goes</h2>
@@ -42,7 +42,7 @@
   <figcaption>You add all three in your domain's DNS settings. Your email provider gives you the exact values.</figcaption>
 </figure>
 
-<p>This isn't optional anymore. Since 2024, Gmail and Yahoo have required senders to authenticate their email, and they hold anyone sending 5,000 or more emails a day to stricter rules, including DMARC and a low spam complaint rate. Microsoft brought in similar rules for Outlook.com addresses in 2025. A cold campaign usually sends far less than that, but these rules are now the baseline every inbox provider expects.</p>
+<p>This isn't optional anymore. Since 2024, <a href="https://support.google.com/mail/answer/81126?hl=en" target="_blank" rel="noopener">Gmail</a> and Yahoo have required senders to authenticate their email, and they hold anyone sending 5,000 or more emails a day to stricter rules, including DMARC and a low spam complaint rate. Microsoft brought in <a href="https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730" target="_blank" rel="noopener">similar rules for Outlook.com addresses</a> in 2025. A cold campaign usually sends far less than that, but these rules are now the baseline every inbox provider expects.</p>
 <p>Here's roughly what the records look like for a domain using Google Workspace:</p>
 <div class="code"><span class="k">SPF   </span> TXT  @       v=spf1 include:_spf.google.com ~all
 <span class="k">DKIM  </span> TXT  google._domainkey   (generated in your Google admin console)
