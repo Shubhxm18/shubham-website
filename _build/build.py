@@ -80,6 +80,15 @@ def link_tools(body, tools):
     return ''.join(parts)
 
 
+
+def cv(img, ext='webp'):
+    """Cover path with a version stamp so a changed cover shows at once (images are cached 30 days)."""
+    import hashlib
+    f = os.path.join(ROOT, 'img', 'blog', img + '.' + ext)
+    h = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8] if os.path.exists(f) else '0'
+    return img + '.' + ext + '?v=' + h
+
+
 def main():
     args = sys.argv[1:]
     now = datetime.datetime.now(IST)
@@ -137,7 +146,7 @@ def main():
     def card(p, prefix=''):
         A = AUTH[p['author']]
         return f'''    <article class="bcard{' lt' if p['author'] == 'jignasa' else ''}" data-tags="{' '.join(tslug(t) for t in p['tags'])}">
-      <div class="bcover img"><img src="{prefix}../img/blog/{p['img']}.webp" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bcover img"><img src="{prefix}../img/blog/{cv(p['img'])}" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
         <p class="bcat">{cat(p)}</p>
         <h3><a class="blink" href="{p['slug']}.html">{esc(p['title'])}</a></h3>
@@ -192,7 +201,7 @@ def main():
         if not 140 <= len(p['desc']) <= 155:
             print(f"WARNING {p['slug']}: meta description is {len(p['desc'])} characters (should be 140-155)")
         out = head(t=esc(st), d=esc(p['desc']), can=can, ogt='article',
-                   ogtitle=esc(p['title']), ogi=f'{SITE}/img/blog/{p["img"]}.jpg', ld=lds,
+                   ogtitle=esc(p['title']), ogi=f'{SITE}/img/blog/{cv(p["img"], "jpg")}', ld=lds,
                    cur=' aria-current="page"', prog='<span class="bprog" aria-hidden="true"></span>')
         rel = ''
         if others:
@@ -215,7 +224,7 @@ def main():
       <div class="pauth">{av.replace('width="72" height="72"', 'width="48" height="48"')}<div><b>{A['name']}</b><small>{A['role']}</small></div><a class="bli" href="{A['li']}" target="_blank" rel="noopener" aria-label="{A['name']} on LinkedIn">{LI_SVG}</a></div>
       <div class="dot"><span><time datetime="{p['date']}">{dh(p)}</time></span><span>{p['read']} min read</span></div>
     </div>
-    <figure class="pcover"><img src="../img/blog/{p['img']}.webp" alt="{esc(p.get('alt', p['title']))}" width="1200" height="675" fetchpriority="high"></figure>
+    <figure class="pcover"><img src="../img/blog/{cv(p['img'])}" alt="{esc(p.get('alt', p['title']))}" width="1200" height="675" fetchpriority="high"></figure>
   </div>
 </section>
 <section class="zone light pbody">

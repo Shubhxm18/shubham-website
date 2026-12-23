@@ -19,7 +19,7 @@ h1 em{font-style:normal;color:#FFC928}
 /* Light theme (Jignasa's posts): add class="light" to <body>. Off-white page, ink text, dark cards keep contrast. */
 body.light{background:#F2F4F1;color:#16171B}
 body.light::before{background-image:radial-gradient(rgba(22,23,27,.16) 1.2px,transparent 1.6px)}
-body.light .top{background:#16171B}
+body.light .top{background:#FFC928}
 body.light .tag{background:#16171B;color:#FFC928}
 body.light h1 em{color:#16171B;background:#FFC928;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 body.light .by{color:rgba(22,23,27,.65)}
