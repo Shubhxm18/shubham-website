@@ -119,7 +119,8 @@ def main():
         f'<a class="bli" href="{h}" target="_blank" rel="noopener" aria-label="{lab}">{svg.replace(" class=\"si\"", "")}</a>'
         for h, svg, lab in re.findall(r'<a href="([^"]+)"[^>]*>(<svg.*?</svg>)<span>([^<]+)</span></a>', soc, re.S))
 
-    topics = [t for t in TAG_ORDER if any(t in p['tags'] for p in posts)]
+    # All 11 topics always show on the blog page (same order as launch); empty ones show the 'No posts yet' note
+    topics = ['Deliverability', 'Cold Email', 'Email Setup', 'Tools', 'LinkedIn', 'GTM', 'Outreach', 'Sequences', 'AI', 'Copywriting', 'Personalization']
 
     HEAD = open(os.path.join(HERE, 'head.html')).read()
 
