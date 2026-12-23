@@ -1206,3 +1206,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 }
 @media (max-width:520px){.bar .cta{height:36px;padding:0 10px;font-size:11px}}
 @media (max-width:359px){.hero .btns .big{flex:1 1 100%}}
+/* Laptop and very small phone fixes (Dec 23) */
+@media (min-width:1101px){.wm-step:last-child .wm-txt{left:auto;right:calc(var(--s) / -2 + 10px)}}
+.say,.says > *{min-width:0}
+@media (max-width:360px){.says.hairline > .say,.say{padding:26px 18px}.say-foot{flex-wrap:wrap;gap:10px}}
+@media (max-width:340px){.bar .cta{display:none}}
