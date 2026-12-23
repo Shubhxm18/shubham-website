@@ -1297,3 +1297,6 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .bcard.lt .bli{color:var(--ink);border-color:rgba(22,23,27,.25)}
 .bcard.lt .bli:hover,.bcard.lt .bli:focus-visible{background:var(--yellow);border-color:var(--yellow)}
 .light .bcard.lt{--line:var(--ink)}
+/* Same corner dots on every card, light or dark */
+.dark .bcard.lt::before,.bcard.lt::before{background-image:radial-gradient(var(--graphite) 1px,transparent 1.2px)}
+.light .bcard:not(.lt)::before{background-image:radial-gradient(var(--ink) 1px,transparent 1.2px)}
