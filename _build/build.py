@@ -183,7 +183,15 @@ def main():
         others.sort(key=lambda q: (-len(set(q['tags']) & set(p['tags'])), q['date']), reverse=False)
         others = sorted(others[:3], key=lambda q: q['date'], reverse=True) if others else []
         av = f'<img class="av" src="../img/{A["img"]}" alt="{A["name"]}" width="72" height="72">'
-        out = head(t=esc(f"{p['title']} | Shubham Naliyapara"), d=esc(p['desc']), can=can, ogt='article',
+        # SEO title: the post title (or its 'seo' field), plus the name only if it still fits in 60 characters
+        st = p.get('seo') or p['title']
+        if len(st) + len(' | Shubham Naliyapara') <= 60:
+            st += ' | Shubham Naliyapara'
+        if len(st) > 60:
+            print(f"WARNING {p['slug']}: SEO title is {len(st)} characters (max 60)")
+        if not 140 <= len(p['desc']) <= 155:
+            print(f"WARNING {p['slug']}: meta description is {len(p['desc'])} characters (should be 140-155)")
+        out = head(t=esc(st), d=esc(p['desc']), can=can, ogt='article',
                    ogtitle=esc(p['title']), ogi=f'{SITE}/img/blog/{p["img"]}.jpg', ld=lds,
                    cur=' aria-current="page"', prog='<span class="bprog" aria-hidden="true"></span>')
         rel = ''
@@ -262,7 +270,7 @@ def main():
     chips = '<a class="tchip on" href="index.html" data-topic="all">All</a>' + ''.join(
         f'<a class="tchip" href="index.html?topic={tslug(t)}" data-topic="{tslug(t)}">{esc(t)}</a>' for t in topics)
     out = head(t='The Outbound Playbook | Blog | Shubham Naliyapara',
-               d='Practical lessons on AI, GTM and B2B lead generation to help your business book more meetings.', can=can,
+               d='Step-by-step guides on cold email, LinkedIn outreach, deliverability, AI and GTM that help B2B teams book more meetings. A new post every day.', can=can,
                ogt='website', ogtitle='The Outbound Playbook', ogi=f'{SITE}/img/og.jpg', ld='', cur=' aria-current="page"', prog='')
     out += f'''<main id="main">
 <section class="zone dark blist-hero">

@@ -100,6 +100,15 @@
   <li><strong>Placement tests:</strong> send to a few test inboxes on Gmail and Outlook now and then to see where you land.</li>
 </ul>
 
+<h2 id="mistakes">Common deliverability mistakes</h2>
+<ul>
+  <li><strong>Sending cold email from your main domain.</strong> If it gets a bad reputation, your normal business email suffers too.</li>
+  <li><strong>Skipping warm-up to "save time".</strong> New inboxes that start at full volume look like spammers from day one.</li>
+  <li><strong>Raising volume too fast.</strong> Doubling sends overnight undoes weeks of careful warm-up.</li>
+  <li><strong>Sending to an old, unverified list.</strong> High bounce rates tell inbox providers you don't know who you're emailing.</li>
+  <li><strong>Leaving open tracking and images on.</strong> They add tracking pixels and links that make cold emails look like marketing.</li>
+</ul>
+
 <h2 id="checklist">Quick checklist before your next campaign</h2>
 <ul class="check">
   <li>Sending from separate domains, not the main company domain</li>
@@ -111,6 +120,18 @@
   <li>Easy opt-out line in every email</li>
   <li>Postmaster Tools set up and checked weekly</li>
 </ul>
+
+<h2 id="faq">Questions people ask</h2>
+<div class="faq">
+  <h3 class="q">How long should I warm up a new inbox?</h3>
+  <p>At least two weeks before your first real campaign, and keep the volume low for a while after that. Slow and steady beats fast and burned.</p>
+  <h3 class="q">Do I really need DMARC for cold email?</h3>
+  <p>Yes. Google and Yahoo require DMARC for bulk senders, and it helps every sender look trustworthy. Starting with a p=none policy is fine while you check the reports.</p>
+  <h3 class="q">Can I just send from my main company domain?</h3>
+  <p>You can, but I don't. If your cold emails get flagged, the damage hits the domain your clients, invoices and team emails depend on. Separate domains keep that risk away from your main one.</p>
+  <h3 class="q">My emails were landing fine and suddenly went to spam. What changed?</h3>
+  <p>Usually volume went up too fast, the list got worse, or complaints rose. Check your bounce rate and Postmaster Tools first, slow down, and clean the list before you send again.</p>
+</div>
 
 <h2 id="close">Fix the pipes before the message</h2>
 <p>It's tempting to blame the copy when replies dry up. But the best email in the world can't get a reply if it's sitting in a spam folder. Get the setup right first, then work on what you say. In my experience, that order alone fixes more campaigns than any rewrite.</p>
