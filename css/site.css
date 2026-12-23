@@ -1189,3 +1189,20 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .say-foot{gap:10px}
 .say-who b{white-space:nowrap}
 .say-who > span{min-width:0}
+/* Mobile sizing: smaller buttons and hero (Dec 23) */
+@media (max-width:640px){
+  .cta,.ghost{font-size:13px;padding:12px 18px}
+  .big{font-size:13px;padding:14px 20px}
+  .ghost.big{padding:13px 19px}
+  .hero{padding-top:36px;padding-bottom:48px;gap:28px}
+  .hero h1{font-size:clamp(30px,9vw,40px);line-height:1.02}
+  .hero .sub{font-size:15px;line-height:1.6}
+  .hero .btns{margin-top:22px;gap:10px}
+  .hero .btns .big{flex:1 1 0;min-width:0;font-size:12px;letter-spacing:.04em;padding:14px 10px}
+  .hero .btns .ghost.big{padding:13px 9px}
+  .hero-fig{max-width:none;justify-self:center;place-items:center}
+  .hero-frame{width:min(250px,68vw)}
+  .final-box .big,.final-box.fx .big{width:auto}
+}
+@media (max-width:520px){.bar .cta{height:36px;padding:0 10px;font-size:11px}}
+@media (max-width:359px){.hero .btns .big{flex:1 1 100%}}
