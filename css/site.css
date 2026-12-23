@@ -1233,3 +1233,47 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .hero.wrap{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:64px;padding-right:64px}
   #hd .bar{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:64px;padding-right:64px}
 }
+
+/* Booking box left side: M2 big bold headline, lines slide up (Dec 23) */
+.final-box.fx .fx-l.bx{max-width:620px}
+.bx-kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin:0 0 22px}
+.bx-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--yellow);animation:fxPulse 1.8s infinite}
+.final-box.fx .bx-h{font-size:clamp(44px,5.6vw,84px)!important;line-height:.98;font-weight:800;letter-spacing:-.03em;margin:0;max-width:none;text-align:left}
+.bx-h .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.bx-h .ln > span{display:block}
+.bx-h .ln:nth-child(3) > span{color:var(--yellow)}
+.bx-meta{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 30px;font-size:14px;color:rgba(242,244,241,.72)}
+.bx-meta li{display:inline-flex;align-items:center;gap:9px}
+.bx-meta li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+.bx-btn{display:inline-flex;align-items:center;gap:14px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:20px 30px;text-decoration:none;transition:box-shadow .2s}
+.bx-btn b{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--ink);color:var(--yellow);transition:transform .3s}
+.bx-btn:hover{box-shadow:6px 6px 0 var(--offwhite)}
+.bx-btn:hover b{transform:translateX(4px)}
+.bx-btn:focus-visible{outline:3px solid var(--offwhite);outline-offset:4px}
+/* reveal: only when JS is on and motion is allowed */
+.bx.anim .bx-h .ln > span{transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bx.anim .bx-h .ln:nth-child(2) > span{transition-delay:.15s}
+.bx.anim .bx-h .ln:nth-child(3) > span{transition-delay:.3s}
+.bx.anim .bx-meta,.bx.anim .bx-btn{opacity:0;transform:translateY(10px);transition:opacity .5s .6s,transform .5s .6s,box-shadow .2s}
+.bx.anim.in .bx-h .ln > span,.bx.anim.in .bx-meta,.bx.anim.in .bx-btn{transform:none;opacity:1}
+@media (max-width:1100px){.final-box.fx .bx-h{font-size:clamp(40px,8vw,64px)!important}}
+@media (max-width:520px){.final-box.fx .bx-h{font-size:40px!important}.bx-meta{flex-direction:column;gap:8px}.bx-btn{width:100%;justify-content:space-between;padding:18px 20px}}
+@media (prefers-reduced-motion:reduce){.bx-dot{animation:none}}
+@media (max-width:1100px){.final-box.fx .fx-cal{margin:10px auto 0;width:min(100% - 12px,400px);max-width:none}}
+@media (max-width:400px){
+  .bx-kick{letter-spacing:.1em;font-size:11px}
+  .final-box.fx .fx-cal{padding:12px}
+  .fx-days{gap:4px}.fx-slots{gap:6px}
+  .fx-days span{font-size:11px;padding:7px 0}
+  .fx-slots span{font-size:12px}
+  .fx-who b{font-size:13px}.fx-who small{font-size:11px}
+  .fx-who img{width:36px;height:36px}
+  .fx-ok{left:-8px}
+}
+@media (max-width:380px){
+  .bx-kick{letter-spacing:.06em;font-size:10.5px;white-space:nowrap}
+  .bx-btn{font-size:13px;letter-spacing:.05em;white-space:nowrap}
+  .bx-meta{font-size:13px}
+  .fx-who b{font-size:12px;white-space:nowrap}.fx-who small{white-space:nowrap}
+}
+@media (max-width:380px){.final-box.fx{padding:32px 18px!important}.final-box.fx .fx-cal{width:calc(100% - 10px)}}

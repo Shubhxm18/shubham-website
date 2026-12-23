@@ -211,7 +211,7 @@
 
 
   if (fine && !still) {
-    [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book, .ft-mail'), function (b) {
+    [].forEach.call(document.querySelectorAll('.cta, .ghost, .ft-book, .ft-mail, .bx-btn'), function (b) {
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
         b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
@@ -432,4 +432,16 @@
       else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     });
   }, { threshold: 0.3 }).observe(cal);
+})();
+
+/* Booking box left side: lines slide up once when the box comes into view */
+(function () {
+  var bx = document.querySelector('.fx-l.bx');
+  if (!bx || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  bx.classList.add('anim');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { bx.classList.add('in'); io.disconnect(); } });
+  }, { threshold: 0.35 });
+  io.observe(bx);
 })();
