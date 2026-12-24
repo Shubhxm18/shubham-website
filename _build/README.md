@@ -57,8 +57,7 @@ Jignasa's posts use the light theme: add class="light" to <body> in the cover HT
 ## Tracking links (short links)
 Every link we share on socials uses a short link from `_redirects`, so Google Analytics names the source:
 - Home: shubhamnaliyapara.com/li (LinkedIn), /x, /ig (Instagram), /fb (Facebook), /th (Threads), /md (Medium), /n (Notion guides)
-- A blog post: add the blog name, e.g. shubhamnaliyapara.com/li/ai-cold-email
-They forward to the page with utm_source=<platform>&utm_medium=social&utm_campaign=<bio or blog name>.
+They forward to the page with utm_source=<platform>&utm_medium=social&utm_campaign=bio (always the home page).
 Never use these short links inside the site itself (internal links stay plain).
 
 ## Not counting our own visits
