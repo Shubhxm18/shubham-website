@@ -1428,3 +1428,110 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .case-num b{font-family:var(--cond)!important;font-weight:400!important;font-size:clamp(64px,6vw,92px)!important;line-height:.9!important;letter-spacing:.01em}
 .case-num span{font-family:var(--hand);font-size:22px!important;letter-spacing:0!important;text-transform:none!important}
 .light .card,.light .say{background-color:var(--offwhite)}
+
+/* ---------- Fun layer: section by section ---------- */
+/* handwritten side notes */
+.side-note{font-size:clamp(22px,2vw,28px);color:var(--yellow);rotate:-3deg;margin:6px 0 10px;display:flex;align-items:flex-start;gap:6px;width:max-content;max-width:100%}
+.light .side-note{color:var(--ink)}
+.side-note .arr,.bx-note .arr{width:44px;flex:none;fill:none;stroke:var(--yellow);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-top:6px}
+.side-note.r{margin-left:auto;rotate:2deg}
+@media (max-width:767px){.side-note.r{margin-left:0}}
+
+/* why: the problem gets crossed out by hand, the fix is handwritten */
+#why .card h3{position:relative;display:inline-block}
+#why .card h3::after{content:"";position:absolute;left:-4px;right:-6px;top:55%;height:3px;background:var(--yellow);border-radius:3px;transform:rotate(-2deg);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.js #why .card h3::after{animation:mkdraw .6s ease-out .5s both}}
+#why .fix b{font-family:var(--hand);font-size:24px!important;letter-spacing:0!important;text-transform:none!important;color:var(--yellow)}
+
+/* services: paper notes with a strip of tape */
+#services .grid6 > .card{position:relative;overflow:visible}
+#services .grid6 > .card::after,#results .say::after{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;translate:-50% 0;rotate:-3deg;background:rgba(255,201,40,.78);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none;z-index:2}
+#services .grid6 > .card:nth-child(even)::after{rotate:4deg;left:44%}
+#services .grid6 > .card:nth-child(3n+1){rotate:-.5deg}
+#services .grid6 > .card:nth-child(3n+2){rotate:.4deg}
+#services .grid6 > .card:nth-child(3n){rotate:-.3deg}
+#services .grid6.hairline{gap:22px!important;background:none!important}
+#services .grid6.hairline > .card{border:1.5px solid var(--ink)!important}
+/* what makes this different: hand ticks */
+.diff li{position:relative}
+.diff li b{display:flex;align-items:center;gap:8px}
+.diff li b::before{content:"\2713";font-family:var(--hand);font-size:20px;line-height:1;width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--yellow);color:var(--ink);rotate:-8deg}
+
+/* cases: a stamp on every win */
+#cases .case{position:relative}
+#cases .case::after{content:"BOOKED";position:absolute;top:18px;right:18px;font-family:var(--cond);font-size:26px;letter-spacing:.12em;line-height:1;color:var(--yellow);border:3px solid var(--yellow);border-radius:6px;padding:6px 10px 3px;rotate:-12deg;opacity:.9;pointer-events:none;mix-blend-mode:normal}
+
+/* testimonials: taped notes with a big quote mark */
+#results .says.hairline{gap:22px!important;background:none!important}
+#results .say{position:relative;overflow:visible!important;border:1.5px solid var(--ink)!important}
+#results .say:nth-child(odd){rotate:-.6deg}#results .say:nth-child(even){rotate:.5deg}
+#results .say blockquote{position:relative}
+#results .say blockquote::before{content:"\201C";position:absolute;left:-6px;top:-34px;font-family:Georgia,serif;font-size:72px;line-height:1;color:var(--yellow)}
+#results .say:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+
+/* industries: radar rings and yellow icon stickers */
+#industries{position:relative;overflow:hidden}
+#industries::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(255,201,40,.16) 46px 47px);pointer-events:none}
+#industries::after{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:conic-gradient(from 200deg,rgba(255,201,40,.22),transparent 60deg);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){#industries::after{animation:sweep 6s linear infinite}}
+@keyframes sweep{to{rotate:360deg}}
+#industries .wrap{position:relative;z-index:1}
+.ind-ic{background:var(--yellow);stroke:var(--ink)!important;color:var(--ink);border-radius:10px;padding:8px;rotate:-6deg;box-shadow:3px 3px 0 rgba(242,244,241,.85)}
+.ind:nth-child(even) .ind-ic{rotate:5deg}
+
+/* how: notebook feel */
+#how .wm-step b,#how .wm-step strong{font-family:inherit}
+
+/* tools: logos as app tiles, tabs as stickers */
+.tabs button{border-radius:999px!important;border:1.5px solid rgba(242,244,241,.35)!important;padding:8px 16px!important;margin:4px!important}
+.tabs button[aria-selected="true"]{background:var(--yellow)!important;color:var(--ink)!important;border-color:var(--yellow)!important;box-shadow:3px 3px 0 var(--offwhite);rotate:-2deg}
+.tool-panel li a img{background:#fff;border-radius:14px;padding:8px;width:60px!important;height:60px!important;box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 -3px 0 rgba(22,23,27,.12);transition:transform .25s ease}
+.tool-panel li:nth-child(odd) a img{rotate:-5deg}.tool-panel li:nth-child(even) a img{rotate:4deg}
+.tool-panel li a:hover img{transform:translateY(-6px) rotate(6deg)}
+
+/* about: cutout popping out of a yellow card */
+.about-photo.pop .about-img{background:var(--yellow);border:0!important;border-radius:18px;overflow:visible}
+.about-photo.pop .about-img::after{display:none}
+.about-photo.pop .about-img img{position:absolute;left:0;right:0;bottom:0;width:100%;height:112%!important;object-fit:contain!important;object-position:50% 100%!important;border-radius:0 0 18px 18px}
+.about-photo.pop .about-img::before{content:"";position:absolute;inset:0;border-radius:18px;background:radial-gradient(rgba(22,23,27,.18) 1.2px,transparent 1.5px) 0 0/14px 14px;pointer-events:none}
+.about-photo.pop .spark.s1{width:34px;right:-16px;top:-6%}
+.about-photo.pop .spark.s2{width:20px;left:-12px;top:18%;fill:var(--ink)}
+.about-photo.pop .note{position:absolute;right:-8px;bottom:14px;background:var(--offwhite);color:var(--ink);font-size:26px;padding:4px 14px 6px;rotate:-5deg;box-shadow:4px 4px 0 var(--ink);border:1.5px solid var(--ink)}
+/* jignasa: polaroid with tape */
+.about-photo.polaroid .about-img{background:#fff;padding:14px 14px 58px;border:1.5px solid var(--ink)!important;rotate:2deg;box-shadow:8px 8px 0 var(--ink);aspect-ratio:auto;height:auto}
+.about-photo.polaroid .about-img::after{display:none}
+.about-photo.polaroid .about-img img{aspect-ratio:4/5;height:auto!important}
+.about-photo.polaroid .tape{position:absolute;top:-14px;left:50%;width:110px;height:28px;translate:-50% 0;rotate:-4deg;background:rgba(255,201,40,.8);z-index:2}
+.about-photo.polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:26px;color:var(--ink)}
+.about-facts b{font-family:var(--cond);font-weight:400!important;font-size:clamp(30px,2.6vw,40px)!important;letter-spacing:.02em;line-height:1}
+
+/* blog */
+#blog .has-spark{position:relative;display:inline-block;padding-right:40px}
+#blog .has-spark::after{content:"";position:absolute;right:0;top:-8px;width:28px;height:28px;background:var(--yellow);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.bcat{display:inline-block;background:var(--yellow);color:var(--ink)!important;padding:4px 8px 3px;border-radius:3px;rotate:-2deg;font-size:11px!important}
+.bcard{transition:transform .25s ease,box-shadow .25s ease}
+.bcard:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:7px 7px 0 var(--yellow)}
+
+/* faq: Q numbers in hand writing */
+.qa{counter-reset:q}
+.qa details{counter-increment:q}
+.qa summary{position:relative;padding-left:50px!important}
+.qa summary::before{content:"Q" counter(q);position:absolute;left:0;top:50%;translate:0 -50%;font-family:var(--hand);font-size:24px;font-weight:600;width:38px;height:38px;display:grid;place-items:center;border:2.5px solid var(--yellow);border-radius:52% 48% 55% 45%/50% 55% 45% 50%;rotate:-6deg;color:var(--ink)}
+.qa details[open] summary::before{background:var(--yellow)}
+
+/* hire: ticket cards */
+.hire-card{position:relative;border-style:dashed!important}
+.hire-card::before,.hire-card::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--night);translate:0 -50%;border:1px dashed rgba(242,244,241,.3)}
+.hire-card::before{left:-10px}.hire-card::after{right:-10px}
+.hire-card:hover{box-shadow:6px 6px 0 var(--yellow);transform:translate(-3px,-3px)}
+
+/* final call */
+.final-box.fx{position:relative;overflow:visible}
+.final-box.fx .spark{position:absolute;z-index:3}
+.final-box.fx .spark.s1{width:44px;left:-18px;top:-22px}
+.final-box.fx .spark.s2{width:22px;left:46%;top:24px;fill:var(--offwhite)}
+.final-box.fx .spark.s3{width:30px;right:-12px;bottom:-14px}
+.bx-note{font-size:clamp(22px,2vw,28px);color:var(--yellow);rotate:-3deg;margin:14px 0 6px;display:flex;align-items:flex-start;gap:6px}
+.bx-mark{font-family:var(--hand);font-weight:600;letter-spacing:0!important;font-size:1.12em}
+#why .card h3{display:block;width:fit-content;max-width:100%}
+#blog .has-spark{display:block;width:fit-content}
