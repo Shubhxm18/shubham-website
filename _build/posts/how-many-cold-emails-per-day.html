@@ -1,0 +1,128 @@
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Send 30 to 40 cold emails per inbox per day once the inbox is warmed up. Start at 10.</li>
+    <li>Warm up every new inbox for at least two weeks before any cold email goes out.</li>
+    <li>Follow-ups count. Your daily number is first emails plus follow-ups, not first emails only.</li>
+    <li>Need more volume? Add inboxes and domains. Don't push one inbox harder.</li>
+  </ul>
+</div>
+
+<h2 id="question">The limit Google gives you is not the number to use</h2>
+<p>Every week someone asks me the same thing: "Google lets me send 2,000 emails a day. Why are you telling me 30?"</p>
+<p>Because 2,000 is the point where Google stops you. It's not the point where your emails stop landing. A new inbox can hit spam long before it hits any sending limit.</p>
+<p>This post is the exact math I use: the provider limits, the safe daily number, the warm-up schedule week by week, and how to work out how many inboxes you need.</p>
+
+<h2 id="caps">Provider limits vs safe limits</h2>
+<p>There are two kinds of limits, and people mix them up all the time.</p>
+<ul>
+  <li><strong>Provider limits</strong> are hard caps. Go over them and your provider blocks sending for a while.</li>
+  <li><strong>Safe limits</strong> are what keeps you out of spam. Nobody publishes them. You find them by watching replies, bounces and spam complaints.</li>
+</ul>
+
+<div class="tbl"><table>
+  <tr><th>Limit</th><th>Google Workspace</th><th>Microsoft 365</th></tr>
+  <tr><td>Hard daily cap</td><td>2,000 messages per user per day</td><td>10,000 recipients per user per day</td></tr>
+  <tr><td>Counting window</td><td>Rolling 24 hours</td><td>Rolling 24 hours</td></tr>
+  <tr><td>What happens if you go over</td><td>You can't send for up to 24 hours</td><td>Messages are rejected, and the user can be restricted</td></tr>
+  <tr><td>Safe cold email volume</td><td>30 to 40 per inbox, after warm-up</td><td>30 to 40 per inbox, after warm-up</td></tr>
+</table></div>
+
+<p>Sources: <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace?hl=en" target="_blank" rel="noopener">Gmail sending limits in Google Workspace</a> and <a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-sending-limits-troubleshoot" target="_blank" rel="noopener">Microsoft's outbound sending limits page</a>. Microsoft also caps each user at 30 messages per minute. The last row is my own number, not a provider rule.</p>
+<p>Look at the gap. The hard cap is 50 to 250 times higher than what I'd send. That gap is where most new senders get burned. They see "2,000" and think 200 a day is careful.</p>
+
+<h3>Why the safe number is so low</h3>
+<p>Inbox providers judge you on how people react. If you send 200 cold emails and nobody replies, a few people mark you as spam and some addresses bounce, that's a lot of bad signals in one day from one inbox. Google's <a href="https://support.google.com/mail/answer/81126?hl=en" target="_blank" rel="noopener">sender guidelines</a> ask senders to keep spam complaints under 0.3%. With cold email, people who never asked to hear from you are the ones deciding.</p>
+<p>At 30 a day, one bad day is small. At 200 a day, one bad day can follow that inbox for weeks.</p>
+
+<h2 id="number">How many cold emails per day, per inbox</h2>
+<p>Here's what I use for a warmed-up inbox on Google Workspace or Microsoft 365:</p>
+<ul>
+  <li><strong>New inbox, first cold week:</strong> 10 a day.</li>
+  <li><strong>Normal working range:</strong> 30 a day.</li>
+  <li><strong>Upper end, healthy inbox with good replies:</strong> 40 a day.</li>
+  <li><strong>Above 50:</strong> I don't go there on a single inbox.</li>
+</ul>
+<p>I'm not alone in keeping it low. Smartlead's own <a href="https://www.smartlead.ai/faq/daily-sending-limits" target="_blank" rel="noopener">daily sending limits FAQ</a> says to send 25 to 30 cold emails per mailbox at most once it's warmed up, and to keep cold plus warm-up under about 50 a day. Some guides online still say 100 per inbox. I've never seen a good reason to take that risk when inboxes are cheap.</p>
+<div class="callout tip"><div><b>What I do:</b> I treat 30 as the default and only move a specific inbox toward 40 when its replies are steady and its bounces are low. Volume is earned per inbox, not set once for all of them.</div></div>
+
+<h2 id="warmup">The warm-up schedule, week by week</h2>
+<p>Warm-up means sending and receiving normal emails from a new inbox before you send cold email. A warm-up tool does this for you with a network of real inboxes, so the new account builds a history of emails that get opened and answered.</p>
+<p>This is the schedule I follow for every new inbox:</p>
+
+<figure class="fig">
+  <p class="ft-t">Warm-up and ramp for one new inbox</p>
+  <div class="tline">
+    <div><div class="d"><small>WEEK</small>1</div><div class="c"><b>Warm-up only</b><span>No cold email. Warm-up tool on, starting with a few emails a day and rising slowly.</span></div></div>
+    <div><div class="d"><small>WEEK</small>2</div><div class="c"><b>Warm-up only</b><span>Still no cold email. Check SPF, DKIM and DMARC pass on a test email.</span></div></div>
+    <div><div class="d"><small>WEEK</small>3</div><div class="c"><b>10 cold a day</b><span>Your best-fit contacts first. Watch bounces closely.</span></div></div>
+    <div><div class="d"><small>WEEK</small>4</div><div class="c"><b>20 cold a day</b><span>Only if bounces stayed low and nobody complained.</span></div></div>
+    <div><div class="d"><small>WEEK</small>5</div><div class="c"><b>30 cold a day</b><span>Your normal working level.</span></div></div>
+    <div class="on"><div class="d"><small>WEEK</small>6+</div><div class="c"><b>30 to 40 cold a day</b><span>Keep warm-up running in the background at a low level.</span></div></div>
+  </div>
+  <figcaption>This is the pace I use, not a provider rule. If a week looks bad, stay at that level for another week instead of moving up.</figcaption>
+</figure>
+
+<p>Two weeks is my minimum. If the domain is brand new too, not only the inbox, I'm happy to give it longer. A rushed warm-up costs you more time later than it saves now. For the full reason warm-up matters, see <a href="cold-email-spam.html">why cold emails land in spam</a>.</p>
+
+<h3>Do warm-up emails count toward the limit?</h3>
+<p>For the provider's hard cap, yes, they are emails your inbox sends. For your safe number, I count them separately but keep the total in check. If an inbox sends 30 cold emails and 10 warm-up emails a day, that's 40 in total, which sits under the "cold plus warm-up under about 50" line Smartlead suggests.</p>
+
+<h2 id="math">How many inboxes do you need? The math</h2>
+<p>This is the part most guides skip. Start from how many new people you want to reach, not from a daily number you saw online.</p>
+<p>Here's a worked example with a three-email sequence:</p>
+<ol>
+  <li><strong>New prospects per week:</strong> 300.</li>
+  <li><strong>Emails per prospect:</strong> 3 (first email plus two follow-ups).</li>
+  <li><strong>Emails per week:</strong> 300 × 3 = 900.</li>
+  <li><strong>Emails per sending day:</strong> 900 ÷ 5 weekdays = 180.</li>
+  <li><strong>Inboxes needed at 30 a day:</strong> 180 ÷ 30 = 6 inboxes.</li>
+  <li><strong>Domains needed at 2 to 3 inboxes each:</strong> 2 to 3 domains.</li>
+</ol>
+
+<div class="tbl"><table>
+  <tr><th>New prospects per week</th><th>Emails per day (3-step sequence)</th><th>Inboxes at 30/day</th><th>Domains (2-3 inboxes each)</th></tr>
+  <tr><td>100</td><td>60</td><td>2</td><td>1</td></tr>
+  <tr><td>300</td><td>180</td><td>6</td><td>2-3</td></tr>
+  <tr><td>500</td><td>300</td><td>10</td><td>4-5</td></tr>
+  <tr><td>1,000</td><td>600</td><td>20</td><td>7-10</td></tr>
+</table></div>
+
+<p>Notice what happens with follow-ups. Most people plan for "100 new people a day" and forget that each one gets two or three more emails later. By week three, your daily volume is triple what you planned. Build the follow-ups into the math from day one.</p>
+<div class="callout"><div><b>Note:</b> I add one spare inbox for every five or so. If one inbox has a bad week, I can rest it without the whole campaign slowing down.</div></div>
+
+<h2 id="signs">Signs you're sending too much</h2>
+<p>You won't get a warning email from Gmail. You have to watch for these yourself:</p>
+<ul class="check">
+  <li><strong>Replies drop and nothing else changed.</strong> Same list quality, same copy, fewer replies. This is often the first sign of spam placement.</li>
+  <li><strong>Bounces go above 2%.</strong> Pause, check the list, and verify before you send again.</li>
+  <li><strong>Spam rate climbs in Google Postmaster Tools.</strong> It shows data once your volume to Gmail is high enough.</li>
+  <li><strong>Test emails land in spam or Promotions.</strong> Send a few to your own Gmail and Outlook test inboxes every week.</li>
+  <li><strong>"Sending limit" errors.</strong> If you see these, something in your setup is sending far more than you think.</li>
+</ul>
+<p>When I see one of these, I cut that inbox back to the level of the week before and leave it there for a week. Don't stop warm-up while you do this.</p>
+
+<h2 id="mistakes">Common cold email volume mistakes</h2>
+<ul>
+  <li><strong>Using the provider cap as a target.</strong> 2,000 a day is a ceiling for normal email, not a goal for cold email.</li>
+  <li><strong>Forgetting follow-ups in the daily count.</strong> Volume triples by week three if you only planned for first emails.</li>
+  <li><strong>Skipping warm-up on "aged" inboxes.</strong> An old inbox that never sent cold email still needs a slow start.</li>
+  <li><strong>Sending everything at 9 AM.</strong> Spread sends across the working day with gaps between them. Most cold email tools do this for you.</li>
+  <li><strong>Scaling up the same inboxes.</strong> When you need more volume, add inboxes on new domains. Set them up properly with this <a href="cold-email-setup-checklist.html">cold email setup checklist</a> first.</li>
+  <li><strong>Turning off warm-up once campaigns start.</strong> Keep a small amount running in the background.</li>
+</ul>
+
+<h2 id="faq">Questions people ask</h2>
+<div class="faq">
+  <h3 class="q">How many cold emails can I send per day from Gmail?</h3>
+  <p>Google Workspace allows 2,000 messages per user per day, but that's the hard cap. For cold email, I send 30 to 40 per inbox per day after at least two weeks of warm-up, and start at 10.</p>
+  <h3 class="q">How long should I warm up a new inbox before cold email?</h3>
+  <p>At least two weeks with warm-up only, then start at 10 cold emails a day and add about 10 a week. Give a brand-new domain more time if you can.</p>
+  <h3 class="q">Can I send 1,000 cold emails a day?</h3>
+  <p>Yes, but not from one inbox. At 30 per inbox you'd need about 34 inboxes across 11 to 17 domains, all warmed up. It's a setup project, not a setting you change.</p>
+  <h3 class="q">Should I send cold emails on weekends?</h3>
+  <p>I don't. B2B buyers mostly read work email on weekdays, and the math above assumes five sending days. Keep warm-up running every day, though.</p>
+</div>
+
+<h2 id="close">Small numbers, many inboxes</h2>
+<p>The safest way to send more cold email is boring: low volume per inbox, more inboxes, slow ramps, and a weekly look at the numbers. Get that right and you can focus on what you actually say. When you're ready for that part, here's <a href="ai-cold-email.html">how I use AI in cold email</a> without sounding like a robot.</p>

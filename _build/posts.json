@@ -45,7 +45,7 @@
     "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM, DMARC, inbox warm-up, list cleaning, plain-text emails and numbers to watch.",
     "keyword": "cold emails going to spam",
     "alt": "Cold emails going to spam cover: domains, SPF, DKIM, DMARC and warm-up fixes",
-    "updated": "2026-12-23"
+    "updated": "2026-12-24"
   },
   {
     "slug": "cold-email-setup-checklist",
@@ -61,5 +61,20 @@
     "desc": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.",
     "keyword": "cold email setup checklist",
     "alt": "Cold email setup checklist for 2027 cover showing SPF, DKIM and DMARC passing for Gmail, Yahoo and Outlook"
+  },
+  {
+    "slug": "how-many-cold-emails-per-day",
+    "tags": [
+      "Deliverability",
+      "Cold Email"
+    ],
+    "date": "2026-12-24",
+    "author": "shubham",
+    "img": "how-many-cold-emails-per-day",
+    "title": "How many cold emails per day? Limits and warm-up for 2027",
+    "dek": "Google lets one inbox send 2,000 emails a day. I send 30. Here are the real provider limits, the safe number, my week-by-week warm-up and the math for how many inboxes you need.",
+    "desc": "How many cold emails per day is safe: Gmail and Outlook limits, a week-by-week email warm-up schedule, and the math to work out how many inboxes you need.",
+    "keyword": "how many cold emails per day",
+    "alt": "How many cold emails per day cover: warm-up weeks then 10, 20, 30 and 30-40 cold emails per inbox"
   }
 ]
