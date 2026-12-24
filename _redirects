@@ -1,0 +1,22 @@
+# Short tracking links (see _build/README.md). Bio link: /li  Blog link: /li/<blog-name>
+/li /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
+/li/ /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
+/li/* /blog/:splat?utm_source=linkedin&utm_medium=social&utm_campaign=:splat 302
+/x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
+/x/ /?utm_source=x&utm_medium=social&utm_campaign=bio 302
+/x/* /blog/:splat?utm_source=x&utm_medium=social&utm_campaign=:splat 302
+/ig /?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
+/ig/ /?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
+/ig/* /blog/:splat?utm_source=instagram&utm_medium=social&utm_campaign=:splat 302
+/fb /?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
+/fb/ /?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
+/fb/* /blog/:splat?utm_source=facebook&utm_medium=social&utm_campaign=:splat 302
+/th /?utm_source=threads&utm_medium=social&utm_campaign=bio 302
+/th/ /?utm_source=threads&utm_medium=social&utm_campaign=bio 302
+/th/* /blog/:splat?utm_source=threads&utm_medium=social&utm_campaign=:splat 302
+/md /?utm_source=medium&utm_medium=social&utm_campaign=bio 302
+/md/ /?utm_source=medium&utm_medium=social&utm_campaign=bio 302
+/md/* /blog/:splat?utm_source=medium&utm_medium=social&utm_campaign=:splat 302
+/n /?utm_source=notion&utm_medium=social&utm_campaign=bio 302
+/n/ /?utm_source=notion&utm_medium=social&utm_campaign=bio 302
+/n/* /blog/:splat?utm_source=notion&utm_medium=social&utm_campaign=:splat 302

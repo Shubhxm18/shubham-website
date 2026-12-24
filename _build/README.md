@@ -53,3 +53,10 @@ Everything the daily blog needs lives here. The writing rules live in the
 
 ## Cover and card colours (alternate every day)
 Jignasa's posts use the light theme: add class="light" to <body> in the cover HTML (base.css has the rules; keep inner cards dark with off-white text) and name the cover file <name>-light. Shubham's posts keep the dark theme. build.py makes Jignasa's cards light automatically, so the blog list alternates white / black because the authors alternate daily.
+
+## Tracking links (short links)
+Every link we share on socials uses a short link from `_redirects`, so Google Analytics names the source:
+- Home: shubhamnaliyapara.com/li (LinkedIn), /x, /ig (Instagram), /fb (Facebook), /th (Threads), /md (Medium), /n (Notion guides)
+- A blog post: add the blog name, e.g. shubhamnaliyapara.com/li/ai-cold-email
+They forward to the page with utm_source=<platform>&utm_medium=social&utm_campaign=<bio or blog name>.
+Never use these short links inside the site itself (internal links stay plain).
