@@ -192,3 +192,63 @@ button.bli.ok{background:var(--yellow);border-color:var(--yellow);color:var(--in
 .logos span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;font-size:14px;font-weight:600}
 .logos img{height:20px;width:auto}
 .follow > div{flex-wrap:wrap}
+
+/* ===================== Fun layer for the blog (Dec 2026) ===================== */
+.blist-hero .wrap,.phero .wrap{position:relative}
+.blist-hero .spark,.phero .spark{position:absolute;fill:var(--yellow);pointer-events:none}
+.blist-hero .spark.s1{width:40px;right:12%;top:30%}
+.blist-hero .spark.s2{width:20px;right:22%;top:62%;fill:var(--offwhite)}
+.phero .spark.s1{width:34px;right:4%;top:8%}
+.phero .spark.s2{width:18px;right:12%;top:22%;fill:var(--offwhite)}
+@media (max-width:767px){.blist-hero .spark,.phero .spark{display:none}}
+@media (prefers-reduced-motion:no-preference){.blist-hero .spark,.phero .spark,.pcta .spark{animation:twinkle 2.8s ease-in-out infinite}.blist-hero .spark.s2,.phero .spark.s2{animation-delay:-1.2s}}
+
+/* topic chips as stickers */
+.tchip{border-radius:999px!important;transition:transform .2s ease,background .2s ease,color .2s ease}
+.tchip:hover{transform:translateY(-2px) rotate(-2deg)}
+.tchip.on{rotate:-3deg;box-shadow:3px 3px 0 var(--offwhite)}
+.light .tchip.on{box-shadow:3px 3px 0 var(--ink)}
+
+/* cover image as a tilted print */
+.pcover{rotate:-.6deg;box-shadow:10px 10px 0 var(--yellow);transition:rotate .4s ease}
+.pcover:hover{rotate:0deg}
+
+/* article headings get a hand-drawn yellow underline */
+.prose h2{position:relative;padding-bottom:12px}
+.prose h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:6px;border-radius:6px;background:var(--yellow);transform:rotate(-2deg)}
+
+/* short version = taped sticky note */
+.tldr{position:relative;background:var(--offwhite)!important;border:1.5px solid var(--ink)!important;rotate:-.5deg;box-shadow:7px 7px 0 var(--ink)}
+.tldr::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(255,201,40,.82)}
+.tldr p.t{font-family:var(--hand);font-size:26px!important;font-weight:600;letter-spacing:0!important;text-transform:none!important;margin-bottom:8px!important}
+
+/* callouts: tilted, with a yellow offset */
+.callout{rotate:.4deg;box-shadow:6px 6px 0 var(--yellow);border-radius:4px}
+.callout::before{border-radius:50%;rotate:-8deg}
+.callout:nth-of-type(even){rotate:-.4deg}
+
+/* figures and code blocks */
+.prose .fig{box-shadow:7px 7px 0 var(--ink)}
+.prose .code{box-shadow:6px 6px 0 var(--yellow)}
+
+/* checklist ticks in circles */
+ul.check li::before{border-radius:50%!important;rotate:-8deg}
+
+/* faq: Q numbers like the home page */
+.prose .faq{counter-reset:q}
+.prose .faq h3.q{counter-increment:q;position:relative;padding-left:50px}
+.prose .faq h3.q::before{content:"Q" counter(q);position:absolute;left:0;top:16px;font-family:var(--hand);font-size:24px;font-weight:600;width:38px;height:38px;display:grid;place-items:center;border:2.5px solid var(--yellow);border-radius:52% 48% 55% 45%/50% 55% 45% 50%;rotate:-6deg}
+
+/* table of contents: current item gets the marker */
+.toc > p,.ptopics > p,.share > p{font-family:var(--hand);font-size:22px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.toc a.on{background:linear-gradient(transparent 55%,var(--yellow) 55%);font-weight:600}
+
+/* author box and closing call */
+.abox{position:relative;border:1.5px solid var(--ink)!important;box-shadow:7px 7px 0 var(--yellow);rotate:-.3deg}
+.abox p.k{font-family:var(--hand);font-size:24px!important;letter-spacing:0!important;text-transform:none!important}
+.pcta{position:relative;overflow:visible}
+.pcta .spark{position:absolute;width:38px;right:-12px;top:-16px;fill:var(--yellow)}
+.pcta h2 em{font-family:var(--hand);font-style:normal;color:var(--yellow);font-size:1.15em}
+.pcta h2::after{display:none}
+.prose .faq{display:block!important}
+.prose h2{min-height:0!important;display:block!important}

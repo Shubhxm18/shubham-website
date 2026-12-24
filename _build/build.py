@@ -216,6 +216,7 @@ def main():
         out += f'''<main id="main">
 <section class="zone dark phero">
   <div class="wrap">
+    <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></svg>
     <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>{cat(p)}</p>
     <p class="kicker">{cat(p)}</p>
     <h1>{esc(p['title'])}</h1>
@@ -247,9 +248,10 @@ def main():
       <div class="ptopics end"><p>Topics</p><div class="tchips">{chips_for(p['tags'])}</div></div>
       <div class="abox">
         {av}
-        <div><p class="k">Written by</p><b>{A['name']}</b><p class="bio">{A['bio']}</p><a class="lnk" href="{A['li']}" target="_blank" rel="noopener">{LI_SVG} Connect on LinkedIn</a></div>
+        <div><p class="k hand">written by</p><b>{A['name']}</b><p class="bio">{A['bio']}</p><a class="lnk" href="{A['li']}" target="_blank" rel="noopener">{LI_SVG} Connect on LinkedIn</a></div>
       </div>
       <div class="pcta">
+        <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></svg>
         <h2>Want this set up for <em>your business</em>?</h2>
         <p>Book a 15-minute call. Tell me who you want to reach, and I will tell you how I would do it.</p>
         <a class="cta" href="{BK}" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
@@ -286,8 +288,10 @@ def main():
   <div class="wrap">
     <p class="crumbs"><a href="../index.html">Home</a><span>/</span>Blog</p>
     <p class="kicker">Blog</p>
-    <h1>The Outbound Playbook</h1>
+    <h1>The Outbound <span class="mk">Playbook</span></h1>
     <p>Practical lessons on AI, GTM and B2B lead generation to help your business book more meetings.</p>
+    <p class="hand side-note" aria-hidden="true">a new post every day<svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 44 28M48 34l-12-2M48 34l2-12"/></svg></p>
+    <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></svg>
   </div>
 </section>
 <section class="zone dark blist">
