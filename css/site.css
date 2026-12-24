@@ -1333,3 +1333,7 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 #cofounder .about-text p,#cofounder .about-lead{max-width:none!important}
 @media (max-width:1100px){#cofounder .about-photo{max-width:340px;width:100%}}
 #about + #cofounder{border-top:0}
+
+/* FAQ questions are h3 for search engines; keep the old look */
+.qa summary h3{font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+.qa p a{text-decoration:underline;text-underline-offset:3px}
