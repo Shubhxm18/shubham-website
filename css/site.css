@@ -1535,3 +1535,6 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .bx-mark{font-family:var(--hand);font-weight:600;letter-spacing:0!important;font-size:1.12em}
 #why .card h3{display:block;width:fit-content;max-width:100%}
 #blog .has-spark{display:block;width:fit-content}
+.ind:hover .ind-ic{background:var(--ink)!important;stroke:var(--yellow)!important;box-shadow:3px 3px 0 var(--offwhite);rotate:6deg}
+.ind:nth-child(even):hover .ind-ic{rotate:-6deg}
+.ind-ic{transition:rotate .25s ease,background .2s ease}
