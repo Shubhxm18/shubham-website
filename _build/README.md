@@ -60,3 +60,8 @@ Every link we share on socials uses a short link from `_redirects`, so Google An
 - A blog post: add the blog name, e.g. shubhamnaliyapara.com/li/ai-cold-email
 They forward to the page with utm_source=<platform>&utm_medium=social&utm_campaign=<bio or blog name>.
 Never use these short links inside the site itself (internal links stay plain).
+
+## Not counting our own visits
+ga.js loads Google Tag Manager itself. Opening any page with ?me=on stores a flag in that browser
+and GTM is not loaded there any more (so nothing is sent to Google Analytics). ?me=off undoes it.
+Never add the gtm.js script tag back into the pages; ga.js handles it.
