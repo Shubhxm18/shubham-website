@@ -58,6 +58,7 @@ Jignasa's posts use the light theme: add class="light" to <body> in the cover HT
 Every link we share on socials uses a short link from `_redirects`, so Google Analytics names the source:
 - Home: shubhamnaliyapara.com/li (LinkedIn), /x, /ig (Instagram), /fb (Facebook), /th (Threads), /md (Medium), /n (Notion guides)
 They forward to the page with utm_source=<platform>&utm_medium=social&utm_campaign=bio (always the home page).
+- Chrome extensions: /chromeext (general) and /chromeext/todo (To-Do & Follow-Ups). They use utm_source=chrome-extension&utm_medium=referral, with utm_campaign naming the extension.
 Never use these short links inside the site itself (internal links stay plain).
 
 ## Not counting our own visits
