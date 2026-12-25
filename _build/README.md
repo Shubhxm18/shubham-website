@@ -64,3 +64,9 @@ Never use these short links inside the site itself (internal links stay plain).
 ga.js loads Google Tag Manager itself. Opening any page with ?me=on stores a flag in that browser
 and GTM is not loaded there any more (so nothing is sent to Google Analytics). ?me=off undoes it.
 Never add the gtm.js script tag back into the pages; ga.js handles it.
+
+
+## CSS files and the inline script (speed)
+- Edit `css/site.css` and `css/blog.css` only. `python3 _build/build.py` writes the minified `css/site.min.css` and `css/blog.min.css`, which the pages load. Never edit the .min files by hand.
+- The tiny head script `document.documentElement.classList.add('js');` is inline in index.html, privacy.html, 404.html and _build/head.html. `_headers` allows it with its sha256 hash in `script-src`. If that script text ever changes, the hash in `_headers` must change too, or the script will be blocked.
+- Email links in the footer and privacy page are wrapped in `<!--email_off-->` so Cloudflare doesn't add its email-decode script.

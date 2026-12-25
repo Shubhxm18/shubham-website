@@ -331,6 +331,25 @@ def main():
     print(f'{len(posts)} live posts; home shows {", ".join(p["slug"] for p in posts[:3])}')
 
 
+def minify_css():
+    """Write css/site.min.css and css/blog.min.css (the pages load these). Edit site.css / blog.css, never the .min files."""
+    parts_re = re.compile(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')')
+    for name in ('site', 'blog'):
+        src = open(os.path.join(ROOT, 'css', name + '.css')).read()
+        src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
+        out = []
+        for i, chunk in enumerate(parts_re.split(src)):
+            if i % 2:  # a quoted string: keep as is
+                out.append(chunk)
+                continue
+            c = re.sub(r'\s+', ' ', chunk)
+            c = re.sub(r'\s*([{};,>])\s*', r'\1', c)
+            c = c.replace(';}', '}')
+            out.append(c)
+        css = ''.join(out).strip()
+        open(os.path.join(ROOT, 'css', name + '.min.css'), 'w').write(css + '\n')
+
+
 def stamp_assets():
     """Add ?v=<file hash> to every css/js link so browsers and Cloudflare load the new file right after a push."""
     import hashlib, glob
@@ -351,4 +370,5 @@ def stamp_assets():
 
 if __name__ == '__main__':
     main()
+    minify_css()
     stamp_assets()
