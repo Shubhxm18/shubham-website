@@ -29,7 +29,7 @@
     "desc": "A simple 4-touch LinkedIn outreach sequence for B2B: profile fixes, who to target, message examples for each step, when to stop and what to measure.",
     "keyword": "linkedin outreach sequence",
     "alt": "LinkedIn outreach sequence cover: four touches over two weeks",
-    "updated": "2026-12-23"
+    "updated": "2026-12-25"
   },
   {
     "slug": "cold-email-spam",
@@ -76,5 +76,20 @@
     "desc": "How many cold emails per day is safe: Gmail and Outlook limits, a week-by-week email warm-up schedule, and the math to work out how many inboxes you need.",
     "keyword": "how many cold emails per day",
     "alt": "How many cold emails per day cover: warm-up weeks then 10, 20, 30 and 30-40 cold emails per inbox"
+  },
+  {
+    "slug": "linkedin-outreach-holidays",
+    "tags": [
+      "LinkedIn",
+      "Outreach"
+    ],
+    "date": "2026-12-25",
+    "author": "jignasa",
+    "img": "linkedin-outreach-holidays-light",
+    "title": "LinkedIn outreach over the holidays: what to send",
+    "dek": "Going silent for three weeks costs you the warm conversations you built all year. Pitching on 27 December costs you more. Here is what to send instead, with six messages you can copy.",
+    "desc": "LinkedIn outreach over the holidays: a simple calendar, 6 message templates to copy, what not to send in the dead week, and how to restart in January.",
+    "keyword": "linkedin outreach holidays",
+    "alt": "LinkedIn outreach over the holidays cover: thank-you notes in December, quiet dead week, restart messages in January"
   }
 ]
