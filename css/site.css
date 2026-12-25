@@ -1538,3 +1538,7 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .ind:hover .ind-ic{background:var(--ink)!important;stroke:var(--yellow)!important;box-shadow:3px 3px 0 var(--offwhite);rotate:6deg}
 .ind:nth-child(even):hover .ind-ic{rotate:-6deg}
 .ind-ic{transition:rotate .25s ease,background .2s ease}
+/* phone/tablet: About photo was shrinking to its caption width (absolute cutout has no width of its own) */
+@media (max-width:1100px){.about-photo.pop{width:100%;max-width:340px}.about-photo.pop .about-img{width:100%}}
+@media (max-width:420px){.proofbar{padding:8px;gap:6px!important}.proofbar li{padding:12px 4px 10px!important;font-size:11px!important}.proofbar b{font-size:clamp(26px,8.6vw,36px)!important}}
+@media (max-width:520px){#cases .case::after{font-size:16px;top:12px;right:12px;padding:4px 7px 2px;border-width:2px}#cases .case-num span{max-width:7em}}
