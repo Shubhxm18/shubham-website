@@ -75,7 +75,8 @@
     "dek": "Google lets one inbox send 2,000 emails a day. I send 30. Here are the real provider limits, the safe number, my week-by-week warm-up and the math for how many inboxes you need.",
     "desc": "How many cold emails per day is safe: Gmail and Outlook limits, a week-by-week email warm-up schedule, and the math to work out how many inboxes you need.",
     "keyword": "how many cold emails per day",
-    "alt": "How many cold emails per day cover: warm-up weeks then 10, 20, 30 and 30-40 cold emails per inbox"
+    "alt": "How many cold emails per day cover: warm-up weeks then 10, 20, 30 and 30-40 cold emails per inbox",
+    "updated": "2026-12-26"
   },
   {
     "slug": "linkedin-outreach-holidays",
@@ -91,5 +92,20 @@
     "desc": "LinkedIn outreach over the holidays: a simple calendar, 6 message templates to copy, what not to send in the dead week, and how to restart in January.",
     "keyword": "linkedin outreach holidays",
     "alt": "LinkedIn outreach over the holidays cover: thank-you notes in December, quiet dead week, restart messages in January"
+  },
+  {
+    "slug": "instantly-vs-smartlead",
+    "tags": [
+      "Tools",
+      "Cold Email"
+    ],
+    "date": "2026-12-26",
+    "author": "shubham",
+    "img": "instantly-vs-smartlead",
+    "title": "Instantly vs Smartlead vs SalesHandy: honest 2027 review",
+    "dek": "Prices, limits, warm-up and who each cold email tool fits, checked on each pricing page, plus a 10-minute way to choose.",
+    "desc": "Instantly vs Smartlead vs SalesHandy: prices, contact and email limits, warm-up, lead credits, real pros and cons, and which cold email software fits you.",
+    "keyword": "instantly vs smartlead",
+    "alt": "Instantly vs Smartlead vs SalesHandy cold email software comparison cover"
   }
 ]
