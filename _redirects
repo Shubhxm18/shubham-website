@@ -24,3 +24,12 @@
 /chromeext/replies/ /?utm_source=chrome-extension&utm_medium=referral&utm_campaign=quick-replies 302
 /chromeext/utm /?utm_source=chrome-extension&utm_medium=referral&utm_campaign=utm-links 302
 /chromeext/utm/ /?utm_source=chrome-extension&utm_medium=referral&utm_campaign=utm-links 302
+# Tools page links for articles and guides: /tools/md /tools/n /tools/x /tools/li open /tools tagged with the platform.
+/tools/md /tools?utm_source=medium&utm_medium=social&utm_campaign=tools 302
+/tools/md/ /tools?utm_source=medium&utm_medium=social&utm_campaign=tools 302
+/tools/n /tools?utm_source=notion&utm_medium=social&utm_campaign=tools 302
+/tools/n/ /tools?utm_source=notion&utm_medium=social&utm_campaign=tools 302
+/tools/x /tools?utm_source=x&utm_medium=social&utm_campaign=tools 302
+/tools/x/ /tools?utm_source=x&utm_medium=social&utm_campaign=tools 302
+/tools/li /tools?utm_source=linkedin&utm_medium=social&utm_campaign=tools 302
+/tools/li/ /tools?utm_source=linkedin&utm_medium=social&utm_campaign=tools 302
