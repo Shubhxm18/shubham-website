@@ -1563,3 +1563,10 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 @keyframes mkdraw{from{scale:0 1}to{scale:1 1}}
 /* "calendar." appears as the yellow bar wipes in (no colour animation) */
 .bx.anim .bx-h .bx-mark,.bx.anim.in .bx-h .bx-mark{color:var(--ink);transition:none}
+
+/* Home tools: link to the full /tools page */
+.tools-all{margin:clamp(26px,4vh,40px) 0 0;display:flex;justify-content:center;align-items:center;gap:14px 18px;flex-wrap:wrap}
+.tools-all .ghost{border-color:var(--yellow);color:var(--offwhite)}
+.tools-all .ghost:hover{background:var(--yellow);color:var(--ink)}
+.tools-note{color:var(--yellow);font-size:22px;rotate:-3deg}
+.tools-all .ghost span{margin-left:8px}

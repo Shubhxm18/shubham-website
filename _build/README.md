@@ -71,3 +71,10 @@ Never add the gtm.js script tag back into the pages; ga.js handles it.
 - Edit `css/site.css` and `css/blog.css` only. `python3 _build/build.py` writes the minified `css/site.min.css` and `css/blog.min.css`, which the pages load. Never edit the .min files by hand.
 - The tiny head script `document.documentElement.classList.add('js');` is inline in index.html, privacy.html, 404.html and _build/head.html. `_headers` allows it with its sha256 hash in `script-src`. If that script text ever changes, the hash in `_headers` must change too, or the script will be blocked.
 - Email links in the footer and privacy page are wrapped in `<!--email_off-->` so Cloudflare doesn't add its email-decode script.
+
+## Tools page (/tools)
+- `tools.html` is built by `python3 _build/tools_page.py` (then run `python3 _build/build.py`).
+- It takes the tools on the home page "Tools I work with" section, plus the `EXTRA` list in `tools_page.py` (tools that are only on /tools). Logos live in `img/tools/<slug>.webp` (96x96).
+- Affiliate links: add `'Tool name': 'https://link'` to `AFF` in `tools_page.py`. That card then gets `rel="sponsored nofollow noopener"`.
+- It also keeps the tool count on the home page "See all tools" note in sync. build.py adds /tools to the sitemap (date from the `<!-- updated: -->` comment).
+- Links to the page: top menu (home and blog), home "See all tools", the end of every blog post, and the footer of every page.

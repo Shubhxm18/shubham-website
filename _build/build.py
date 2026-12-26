@@ -246,6 +246,7 @@ def main():
     <article class="prose">
 {body}
       <div class="ptopics end"><p>Topics</p><div class="tchips">{chips_for(p['tags'])}</div></div>
+      <a class="ptools" href="/tools"><span class="pt-logos" aria-hidden="true"><img src="../img/tools/instantly.webp" alt="" width="40" height="40" loading="lazy"><img src="../img/tools/heyreach.webp" alt="" width="40" height="40" loading="lazy"><img src="../img/tools/clay.webp" alt="" width="40" height="40" loading="lazy"></span><span class="pt-txt"><b>Tools I work with</b><span>The cold email, LinkedIn and data tools I use, with a short note on each.</span></span><span class="pt-go" aria-hidden="true">&rarr;</span></a>
       <div class="abox">
         {av}
         <div><p class="k hand">written by</p><b>{A['name']}</b><p class="bio">{A['bio']}</p><a class="lnk" href="{A['li']}" target="_blank" rel="noopener">{LI_SVG} Connect on LinkedIn</a></div>
@@ -323,6 +324,10 @@ def main():
     newest = posts[0]['date'] if posts else datetime.date.today().isoformat()
     urls = [(f'{SITE}/', newest), (f'{SITE}/blog/', newest)]
     urls += [(f'{SITE}/blog/{p["slug"]}', p.get('updated', p['date'])) for p in posts]
+    tp = os.path.join(ROOT, 'tools.html')
+    m = re.search(r'<!-- updated: (\d{4}-\d{2}-\d{2}) -->', open(tp).read()) if os.path.exists(tp) else None
+    tools_mod = m.group(1) if m else newest
+    urls += [(f'{SITE}/tools', tools_mod)]
     urls += [(f'{SITE}/privacy', '2026-12-22')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls)
