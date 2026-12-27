@@ -107,6 +107,7 @@ AFF = {
     'make.com': None,
     'refer.cal.com': None,
     'get.reply.io': None,
+    'rb2b.com': ('ref', 'shubham0u'),
 }
 
 
