@@ -1753,3 +1753,12 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 }
 /* about: same clean box as the rest */
 .about-photo.pop .about-img{border-radius:var(--bx-r)!important;overflow:hidden!important}.about-img::after{display:none!important}
+/* FAQ: one clean box per question, text padded inside, no extra outer box or dark line */
+.qa{border:0!important;background:none!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.qa details{margin:0!important;border:1px solid var(--bx-line)!important}
+.qa summary{padding:16px 52px 16px 66px!important;border:0!important;box-shadow:none!important}
+.qa summary::before{left:14px!important}
+.qa summary::after{right:20px!important}
+.qa details[open] summary{border-bottom:0!important}
+.qa details p{padding:0 28px 20px 66px!important;max-width:none!important}
+@media (max-width:520px){.qa summary{padding:14px 44px 14px 58px!important}.qa summary::before{left:10px!important}.qa details p{padding:0 18px 16px 18px!important}}
