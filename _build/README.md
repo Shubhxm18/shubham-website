@@ -76,3 +76,7 @@ Never add the gtm.js script tag back into the pages; ga.js handles it.
 - The separate /tools page, its top-menu and footer links, the home "See all tools" button and the end-of-post tools card were removed.
 - `/tools` and `/tools/md|n|x|li` now redirect to the home page Tools section (`/#tools`), see `_redirects`.
 - `tools_page.py` is kept for later but is NOT run by the build. Don't run it unless the page is being brought back.
+
+## Affiliate links (blog)
+- `_build/tools.json` links the first mention of each tool in a post; live affiliate tools point to Shubham's referral links.
+- `aff_links()` in build.py runs on every post at build time: any link to an affiliate tool's site (home, pricing, docs) gets the referral code added and `rel="sponsored nofollow noopener"`. New posts get this automatically; add new programs to `AFF` and `tools.json`.

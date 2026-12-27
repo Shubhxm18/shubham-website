@@ -81,6 +81,63 @@ def link_tools(body, tools):
 
 
 
+# Affiliate programs: every link to one of these sites (home page, pricing, docs) carries
+# Shubham's referral code and is marked as a paid link for Google (rel="sponsored").
+# Hosts listed with None only track through the exact referral URL, so only that URL counts.
+AFF = {
+    'smartlead.ai': ('via', 'shubham-naliyapara'),
+    'saleshandy.com': ('via', 'shubham'),
+    'woodpecker.co': ('red', 'multic'),
+    'salesforge.ai': ('via', 'shubham'),
+    'mailforge.ai': ('via', 'shubham'),
+    'infraforge.ai': ('via', 'shubham'),
+    'gojiberry.ai': ('ref', 'mvqoo5r'),
+    'theirstack.com': ('aff', 'Wawe19Uw4WQN'),
+    'inboxkit.com': ('aff', 'Xq8CJKHB3nqY'),
+    'skylead.io': ('fpr', 'shubham-137b8b'),
+    'warmy.io': ('fpr', 'shubham-65262e'),
+    'mailreach.co': ('fpr', 'shubham-2e329c'),
+    'glockapps.com': ('fpr', 'shubham-2933aa'),
+    'snov.io': ('fp_ref', 'shubham-16b48a'),
+    'zapmail.ai': ('ref', 'shubham'),
+    'prospeo.io': ('via', '5h9il0o'),
+    'maildoso.ai': ('ref', 'w9mk9za'),
+    'warmbox.ai': ('fpr', 'shubham-062bef'),
+    'zerobounce.net': None,
+    'make.com': None,
+    'refer.cal.com': None,
+    'get.reply.io': None,
+}
+
+
+def aff_links(html):
+    """Add the referral code to every link to an affiliate tool's site and mark it rel="sponsored"."""
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    def host_key(h):
+        h = h.lower()
+        for k in AFF:
+            if h == k or h.endswith('.' + k):
+                return k
+        return None
+    def fix(m):
+        tag, url = m.group(0), m.group(1)
+        u = urlsplit(url)
+        k = host_key(u.hostname or '')
+        if not k:
+            return tag
+        rule = AFF[k]
+        if rule:
+            q = [(a, b) for a, b in parse_qsl(u.query, keep_blank_values=True) if a != rule[0]]
+            q.insert(0, rule)
+            new = urlunsplit((u.scheme, u.netloc, u.path or '/', urlencode(q), u.fragment))
+            tag = tag.replace(url, new.replace('&', '&amp;'), 1)
+        elif 'ref' not in u.query and 'pc=' not in u.query and k not in ('refer.cal.com', 'get.reply.io'):
+            return tag  # deep link on a site that only tracks its referral URL: leave it plain
+        tag = re.sub(r'\srel="[^"]*"', '', tag)
+        return tag[:-1] + ' rel="sponsored nofollow noopener">'
+    return re.sub(r'<a\b[^>]*\bhref="(https?://[^"]+)"[^>]*>', fix, html)
+
+
 def cv(img, ext='webp'):
     """Cover path with a version stamp so a changed cover shows at once (images are cached 30 days)."""
     import hashlib
@@ -166,7 +223,7 @@ def main():
 
     for p in posts:
         A = AUTH[p['author']]
-        body = link_tools(p['_body'], tools)
+        body = aff_links(link_tools(p['_body'], tools))
         # internal links to posts that are not live yet would 404: unlink them
         def _fix(m):
             s = m.group(1)
