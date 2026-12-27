@@ -960,7 +960,7 @@ img.bk-ph{width:84px;height:84px;object-position:50% 50%}
   .tool-panel li span{font-size:13.5px;line-height:1.3}
 }
 @media (min-width:1101px) and (max-width:1200px){.tool-panel li{flex-basis:calc((100% - 60px) / 6)}}
-@media (min-width:1101px){#tools{min-height:0}#tools .sec{padding-top:clamp(56px,9vh,96px);padding-bottom:clamp(56px,9vh,96px)}}
+@media (min-width:1101px){#tools .sec{padding-top:clamp(56px,9vh,96px);padding-bottom:clamp(56px,9vh,96px)}}
 .final-box h2{text-wrap:balance;max-width:18ch;margin-left:auto;margin-right:auto}
 .mc-link{color:inherit;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
 .mc-link:hover{background:var(--yellow)}
@@ -1570,3 +1570,47 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .tools-all .ghost:hover{background:var(--yellow);color:var(--ink)}
 .tools-note{color:var(--yellow);font-size:22px;rotate:-3deg}
 .tools-all .ghost span{margin-left:8px}
+
+/* ===== hero fixes (Dec 27 2026) ===== */
+/* top tile and spark stay inside the hero on short screens */
+.tile.t3{top:-5%}
+.spark.s1{top:-7%}
+/* 768-1100px (tablets, phones in desktop mode): keep text left and photo right instead of stacking */
+@media (min-width:768px) and (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:32px!important;align-items:center!important;min-height:0!important;padding-top:56px!important;padding-bottom:64px!important}
+  .hero h1{font-size:clamp(34px,5.6vw,58px)!important}
+  .hero .sub{font-size:16px!important;max-width:36ch!important}
+  .hero .btns{flex-wrap:wrap}
+  .hero-fig{justify-self:end!important;height:auto!important}
+  .hero-frame.hero-stack{width:min(100%,320px)!important;margin:24px 18px 0 0}
+  .tile{width:44px;border-radius:11px}
+  .hero-stack .hero-tag{left:-4%!important}
+}
+
+/* "that's me, I run it myself": same spot on every screen size, under the photo on the right, arrow pointing up at it */
+.hero-stack .note{display:flex!important;flex-direction:column-reverse;align-items:flex-start;left:auto;right:-10%;top:auto;bottom:-15%;width:auto;white-space:nowrap;text-align:left;rotate:-5deg;font-size:clamp(18px,1.7vw,24px);z-index:5}
+.hero-stack .note svg{width:52px;margin:0 0 2px 4px}
+.hero-stack .note svg path{d:path("M50 36C34 33 18 24 10 6M10 6l-1 12M10 6l11 4")}
+.hero-fig{padding-bottom:clamp(40px,6vh,64px)}
+@media (max-width:767px){.hero-stack .note{right:-6%;bottom:-17%;font-size:18px}.hero-fig{padding-bottom:44px}}
+
+/* Tools section fills the screen and stays centred like the other sections; the icon area keeps its height when tabs change */
+@media (min-width:1101px) and (max-height:1200px){#tools{min-height:calc(100svh - 81px)}}
+
+/* case study boxes always use the full width */
+.case-body > .case-facts,.case-body > .case-top{align-self:stretch;width:100%}
+
+/* 768-1100px (tablets, phones in desktop mode): use the desktop layouts instead of the phone ones */
+@media (min-width:768px) and (max-width:1100px){
+  .about{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:36px!important;align-items:center}
+  .about-2{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}
+  .about-2 .about-photo{order:0!important;justify-self:end}
+  .about-photo,.about-photo.pop,#cofounder .about-photo{max-width:none!important;width:100%!important}
+  .about-img,.about-photo.pop .about-img{width:100%!important;max-height:none}
+  .about-facts{grid-template-columns:1fr 1fr}
+  .case-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ft-in{grid-template-columns:minmax(0,1fr) auto!important;gap:40px!important}
+}
+@media (min-width:900px) and (max-width:1100px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (min-width:768px) and (max-width:1100px){.ft-in > div{grid-column:auto!important}.hero-stack .note{right:-2%}}
+@media (min-width:900px) and (max-width:1100px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
