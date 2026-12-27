@@ -13,7 +13,7 @@
     "desc": "How to use AI for cold email research and drafts while keeping every email human: a 4-step workflow, prompts, a before-and-after example and what to avoid.",
     "keyword": "ai cold email",
     "alt": "AI cold email workflow cover: research, angle, draft and human edit",
-    "updated": "2026-12-23"
+    "updated": "2026-12-27"
   },
   {
     "slug": "linkedin-outreach-sequence",
@@ -29,7 +29,7 @@
     "desc": "A simple 4-touch LinkedIn outreach sequence for B2B: profile fixes, who to target, message examples for each step, when to stop and what to measure.",
     "keyword": "linkedin outreach sequence",
     "alt": "LinkedIn outreach sequence cover: four touches over two weeks",
-    "updated": "2026-12-25"
+    "updated": "2026-12-27"
   },
   {
     "slug": "cold-email-spam",
@@ -107,5 +107,20 @@
     "desc": "Instantly vs Smartlead vs SalesHandy: prices, contact and email limits, warm-up, lead credits, real pros and cons, and which cold email software fits you.",
     "keyword": "instantly vs smartlead",
     "alt": "Instantly vs Smartlead vs SalesHandy cold email software comparison cover"
+  },
+  {
+    "slug": "signal-based-outreach",
+    "tags": [
+      "Personalization",
+      "Outreach"
+    ],
+    "date": "2026-12-27",
+    "author": "jignasa",
+    "img": "signal-based-outreach-light",
+    "title": "Signal-based outreach: hiring, funding and job changes",
+    "dek": "A good list tells you who to contact. A buying signal tells you when, and gives you a real reason to write. Here's how to find three of them and turn each one into a message.",
+    "desc": "Signal-based outreach made simple: how to spot hiring, funding and job change buying signals, where to find them, and how to turn each into a message.",
+    "keyword": "signal based outreach",
+    "alt": "Signal-based outreach cover: hiring, funding and job change buying signals leading to one relevant message"
   }
 ]
