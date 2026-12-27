@@ -1720,3 +1720,36 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .hero-stack .tiles .tile:hover{transform:translateY(-6px) scale(1.08);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 3px var(--yellow)}
 /* sparkle stars removed everywhere */
 .spark,#blog .has-spark::after{display:none!important}
+
+/* ===== One box style everywhere (Dec 28): clean straight boxes, thin border, same radius and gap ===== */
+:root{--bx-r:12px;--bx-gap:20px}
+.light{--bx-line:rgba(22,23,27,.18);--bx-bg:var(--offwhite)}
+.dark{--bx-line:#2A2C31;--bx-bg:var(--graphite)}
+/* grids: no dotted pattern between boxes */
+.hairline,#services .grid6.hairline,#results .says.hairline{background:none!important;background-image:none!important;border:0!important;padding:0!important;gap:var(--bx-gap)!important}
+/* every box */
+.hairline > *,#services .grid6 > .card,#results .say,#cases .case,.bcard,#different .diff li,.about-facts li,.qa details,.tool-panel li a{
+  border:1px solid var(--bx-line)!important;border-radius:var(--bx-r)!important;background:var(--bx-bg)!important;rotate:0deg!important;box-shadow:none!important;overflow:hidden}
+/* no tilt, no tape, no dotted corners */
+#services .grid6 > .card::after,#results .say::after,.bcard::before{display:none!important}
+.ind-ic,.ind:nth-child(even) .ind-ic,.ind:hover .ind-ic,.ind:nth-child(even):hover .ind-ic,.tool-panel li a img,.tool-panel li:nth-child(odd) a img,.tool-panel li:nth-child(even) a img{rotate:0deg!important}
+#different .diff li{border-top:1px solid var(--bx-line)!important}
+/* same hover on every box */
+.hairline > *,#services .grid6 > .card,#results .say,#cases .case,.bcard,#different .diff li,.tool-panel li a{transition:transform .2s ease,border-color .2s ease!important}
+.hairline > *:hover,#services .grid6 > .card:hover,#results .say:hover,#cases .case:hover,.bcard:hover,#different .diff li:hover,.tool-panel li a:hover{transform:translateY(-3px)!important;border-color:var(--yellow)!important;box-shadow:none!important}
+.inds-grid.hairline > .ind:hover,.hire.hairline > .hire-card:hover{background:var(--bx-bg)!important;color:inherit!important}
+.hire.hairline > .hire-card:hover .more{color:inherit!important}
+@media (max-width:1100px){:root{--bx-gap:14px}}
+
+/* hero: photo a little lower, tool tiles on an even arc (left to right = the outbound flow) */
+@media (min-width:1101px){.hero-frame.hero-stack{margin-top:clamp(48px,8vh,90px)}
+.hero-stack .tile.t7{left:calc(-11.9% - 31px)!important;top:calc(58.7% - 31px)!important;right:auto!important}
+.hero-stack .tile.t1{left:calc(-3.7% - 31px)!important;top:calc(30.6% - 31px)!important;right:auto!important}
+.hero-stack .tile.t2{left:calc(20.9% - 31px)!important;top:calc(11.1% - 31px)!important;right:auto!important}
+.hero-stack .tile.t3{left:calc(50.0% - 31px)!important;top:calc(5.2% - 31px)!important;right:auto!important}
+.hero-stack .tile.t4{left:calc(79.1% - 31px)!important;top:calc(11.1% - 31px)!important;right:auto!important}
+.hero-stack .tile.t5{left:calc(103.7% - 31px)!important;top:calc(30.6% - 31px)!important;right:auto!important}
+.hero-stack .tile.t6{left:calc(111.9% - 31px)!important;top:calc(58.7% - 31px)!important;right:auto!important}
+}
+/* about: same clean box as the rest */
+.about-photo.pop .about-img{border-radius:var(--bx-r)!important;overflow:hidden!important}.about-img::after{display:none!important}
