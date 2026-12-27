@@ -1627,3 +1627,28 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   .fx-dots{inset:0!important;-webkit-mask-image:none!important;mask-image:none!important}
   .bx-meta{flex-wrap:wrap}
 }
+
+/* Services and "What makes this different": each fills one screen on desktop, bigger text */
+@media (min-width:1101px){
+  #services,#different{min-height:calc(100svh - 81px);display:flex;align-items:center}
+  #services > .wrap,#different > .wrap{width:100%}
+  #services .grid6{gap:clamp(22px,2.4vw,36px)!important;margin-top:clamp(28px,5vh,56px)!important}
+  #services .grid6 > .card{padding:clamp(26px,4vh,44px) clamp(24px,2.2vw,36px)!important}
+  #services .card h3{font-size:clamp(19px,1.6vw,24px)!important}
+  #services .card p{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.55!important}
+  #different .diff{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(22px,2.4vw,36px)!important;margin-top:clamp(32px,6vh,64px)!important}
+  #different .diff li{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.55!important;padding-top:clamp(18px,3vh,28px)!important;gap:12px}
+  #different .diff li > span,#different .diff li > p{display:block!important}
+  #different .diff b{font-size:clamp(18px,1.5vw,22px)!important;display:block!important}
+  #different .nudge{margin-top:clamp(32px,6vh,56px)!important}
+}
+@media (max-width:1100px){#different .sec{padding-top:var(--sec)}}
+@media (min-width:1101px){
+  #services > .sec,#different > .sec{padding-top:clamp(24px,4vh,48px)!important;padding-bottom:clamp(24px,4vh,48px)!important}
+  #services .grid6{margin-top:clamp(22px,3.6vh,44px)!important;row-gap:clamp(24px,3.6vh,40px)!important}
+  #services .grid6 > .card{padding:clamp(18px,2.8vh,34px) clamp(22px,2vw,34px)!important}
+  #services .num{margin-bottom:clamp(10px,1.8vh,20px)!important}
+  #services .card h3{font-size:clamp(17px,min(1.5vw,2.7vh),24px)!important}
+  #services .card p{font-size:clamp(13.5px,min(1.1vw,1.95vh),17px)!important}
+  #different{border-top:0!important}
+}
