@@ -1652,3 +1652,15 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
   #services .card p{font-size:clamp(13.5px,min(1.1vw,1.95vh),17px)!important}
   #different{border-top:0!important}
 }
+
+/* "What makes this different" on black: numbered cards that fill the screen */
+#different .diff{list-style:none}
+#different .diff li{position:relative;background:var(--graphite);border:1px solid #2A2C31!important;border-top:3px solid var(--yellow)!important;border-radius:4px;padding:clamp(22px,3.4vh,36px) clamp(18px,1.6vw,26px)!important;color:rgba(242,244,241,.78);overflow:hidden;transition:transform .25s,border-color .25s}
+#different .diff li:hover{transform:translateY(-4px);border-color:var(--yellow)!important}
+#different .diff b{color:var(--offwhite)}
+#different .diff b::before{display:none}
+#different .dn{display:block;font-style:normal;font-family:inherit;font-weight:800;font-size:clamp(44px,min(4.4vw,8vh),76px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--yellow);margin-bottom:clamp(14px,3vh,32px)}
+#different .nudge{color:var(--offwhite)}
+@media (min-width:1101px){#different .diff li{min-height:clamp(280px,44vh,440px);display:flex;flex-direction:column}}
+@media (max-width:1100px){#different .diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#different .dn{font-size:44px}}
+@media (max-width:520px){#different .diff{grid-template-columns:1fr}}
