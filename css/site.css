@@ -1762,3 +1762,7 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .qa details[open] summary{border-bottom:0!important}
 .qa details p{padding:0 28px 20px 66px!important;max-width:none!important}
 @media (max-width:520px){.qa summary{padding:14px 44px 14px 58px!important}.qa summary::before{left:10px!important}.qa details p{padding:0 18px 16px 18px!important}}
+/* About photos: both fill their box the same way, no yellow edges */
+.about-photo.pop .about-img{background:none!important;aspect-ratio:4/5}
+.about-photo.pop .about-img::before{display:none!important}
+.about-photo.pop .about-img img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 0!important;border-radius:0!important}
