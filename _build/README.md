@@ -72,9 +72,7 @@ Never add the gtm.js script tag back into the pages; ga.js handles it.
 - The tiny head script `document.documentElement.classList.add('js');` is inline in index.html, privacy.html, 404.html and _build/head.html. `_headers` allows it with its sha256 hash in `script-src`. If that script text ever changes, the hash in `_headers` must change too, or the script will be blocked.
 - Email links in the footer and privacy page are wrapped in `<!--email_off-->` so Cloudflare doesn't add its email-decode script.
 
-## Tools page (/tools)
-- `tools.html` is built by `python3 _build/tools_page.py` (then run `python3 _build/build.py`).
-- It takes the tools on the home page "Tools I work with" section, plus the `EXTRA` list in `tools_page.py` (tools that are only on /tools). Logos live in `img/tools/<slug>.webp` (96x96).
-- Affiliate links: add `'Tool name': 'https://link'` to `AFF` in `tools_page.py`. That card then gets `rel="sponsored nofollow noopener"`.
-- It also keeps the tool count on the home page "See all tools" note in sync. build.py adds /tools to the sitemap (date from the `<!-- updated: -->` comment).
-- Links to the page: top menu (home and blog), home "See all tools", the end of every blog post, and the footer of every page.
+## Tools page (/tools): removed Dec 27 2026
+- The separate /tools page, its top-menu and footer links, the home "See all tools" button and the end-of-post tools card were removed.
+- `/tools` and `/tools/md|n|x|li` now redirect to the home page Tools section (`/#tools`), see `_redirects`.
+- `tools_page.py` is kept for later but is NOT run by the build. Don't run it unless the page is being brought back.
