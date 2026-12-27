@@ -1715,3 +1715,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 @media (min-width:1101px){#tools .tool-panel li a{align-content:center!important;grid-template-rows:auto auto!important;row-gap:3px!important}#tools .tool-panel li a > span,#tools .tool-panel li a > small{align-self:auto!important;margin:0!important}}
 @media (min-width:1101px){#tools .tool-panel li a{padding:0 14px!important;column-gap:12px!important}#tools .tool-panel li a img{width:clamp(38px,5.4vh,48px)!important;height:clamp(38px,5.4vh,48px)!important}#tools .tool-panel li small{font-size:clamp(11.5px,min(.72vw,1.75vh),13px)!important}}
 @media (min-width:1101px){#tools{min-height:0!important}#tools .sec{padding-top:clamp(40px,6vh,72px)!important;padding-bottom:clamp(40px,6vh,72px)!important}#tools .tool-panels{margin-top:clamp(16px,2.6vh,28px)!important}#tools .tool-panel{padding-top:clamp(14px,2.4vh,24px)!important}}
+/* hero tool tiles are links */
+.hero-stack .tiles .tile{pointer-events:auto;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.hero-stack .tiles .tile:hover{transform:translateY(-6px) scale(1.08);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 3px var(--yellow)}
+/* sparkle stars removed everywhere */
+.spark,#blog .has-spark::after{display:none!important}
