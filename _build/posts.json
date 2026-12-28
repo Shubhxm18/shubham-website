@@ -13,7 +13,7 @@
     "desc": "How to use AI for cold email research and drafts while keeping every email human: a 4-step workflow, prompts, a before-and-after example and what to avoid.",
     "keyword": "ai cold email",
     "alt": "AI cold email workflow cover: research, angle, draft and human edit",
-    "updated": "2026-12-27"
+    "updated": "2026-12-28"
   },
   {
     "slug": "linkedin-outreach-sequence",
@@ -106,7 +106,8 @@
     "dek": "Prices, limits, warm-up and who each cold email tool fits, checked on each pricing page, plus a 10-minute way to choose.",
     "desc": "Instantly vs Smartlead vs SalesHandy: prices, contact and email limits, warm-up, lead credits, real pros and cons, and which cold email software fits you.",
     "keyword": "instantly vs smartlead",
-    "alt": "Instantly vs Smartlead vs SalesHandy cold email software comparison cover"
+    "alt": "Instantly vs Smartlead vs SalesHandy cold email software comparison cover",
+    "updated": "2026-12-28"
   },
   {
     "slug": "signal-based-outreach",
@@ -122,5 +123,20 @@
     "desc": "Signal-based outreach made simple: how to spot hiring, funding and job change buying signals, where to find them, and how to turn each into a message.",
     "keyword": "signal based outreach",
     "alt": "Signal-based outreach cover: hiring, funding and job change buying signals leading to one relevant message"
+  },
+  {
+    "slug": "ai-sdr-vs-human-sdr",
+    "tags": [
+      "AI",
+      "GTM"
+    ],
+    "date": "2026-12-28",
+    "author": "shubham",
+    "img": "ai-sdr-vs-human-sdr",
+    "title": "AI SDR vs human SDR: what actually books meetings in 2027",
+    "dek": "AI SDR tools promise thousands of prospects a month. A human SDR costs a salary and months of ramp. Here's what each one is really good at, what they cost, and the setup I'd use.",
+    "desc": "AI SDR vs human SDR: what an AI SDR does, real prices, the risk to your domains, and the hybrid setup that books B2B meetings for small teams.",
+    "keyword": "ai sdr",
+    "alt": "AI SDR vs human SDR cover: AI handles research and drafts, a human handles replies and meetings"
   }
 ]
