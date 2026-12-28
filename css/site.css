@@ -1766,3 +1766,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .about-photo.pop .about-img{background:none!important;aspect-ratio:4/5}
 .about-photo.pop .about-img::before{display:none!important}
 .about-photo.pop .about-img img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 0!important;border-radius:0!important}
+/* full-site check fixes: blog cards and hire cards use the same clean box */
+.hire-card::before,.hire-card::after{display:none!important}
+.bbody{border:0!important;border-radius:0!important}
+.bcard{border-radius:var(--bx-r)!important;overflow:hidden!important}
+@media (min-width:521px) and (max-width:1100px){#different .diff li:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 8px);justify-self:center;width:100%}}
