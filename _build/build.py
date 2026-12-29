@@ -109,6 +109,8 @@ AFF = {
     'get.reply.io': None,
     'rb2b.com': ('ref', 'shubham0u'),
     'expandi.io': ('red', 'multic'),
+    'lagrowthmachine.com': ('ref', 'nmjhntg'),
+    'try.dripify.com': None,
 }
 
 
