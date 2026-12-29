@@ -13,7 +13,7 @@
     "desc": "How to use AI for cold email research and drafts while keeping every email human: a 4-step workflow, prompts, a before-and-after example and what to avoid.",
     "keyword": "ai cold email",
     "alt": "AI cold email workflow cover: research, angle, draft and human edit",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   {
     "slug": "linkedin-outreach-sequence",
@@ -76,7 +76,7 @@
     "desc": "How many cold emails per day is safe: Gmail and Outlook limits, a week-by-week email warm-up schedule, and the math to work out how many inboxes you need.",
     "keyword": "how many cold emails per day",
     "alt": "How many cold emails per day cover: warm-up weeks then 10, 20, 30 and 30-40 cold emails per inbox",
-    "updated": "2026-12-26"
+    "updated": "2026-12-29"
   },
   {
     "slug": "linkedin-outreach-holidays",
@@ -138,5 +138,20 @@
     "desc": "AI SDR vs human SDR: what an AI SDR does, real prices, the risk to your domains, and the hybrid setup that books B2B meetings for small teams.",
     "keyword": "ai sdr",
     "alt": "AI SDR vs human SDR cover: AI handles research and drafts, a human handles replies and meetings"
+  },
+  {
+    "slug": "follow-up-email-after-no-response",
+    "tags": [
+      "Sequences",
+      "Cold Email"
+    ],
+    "date": "2026-12-29",
+    "author": "jignasa",
+    "img": "follow-up-email-after-no-response-light",
+    "title": "Follow up email after no response: when and what to send",
+    "dek": "No reply doesn't mean no. Here's how many follow-ups to send, how long to wait between them, what each one should say, and when it's time to stop.",
+    "desc": "How many follow up emails to send after no response, how long to wait, 4 short templates incl. a break-up email, and when to stop a cold email sequence.",
+    "keyword": "follow up email after no response",
+    "alt": "Follow up email after no response cover: a 4-email cold email follow-up sequence with timing for each step"
   }
 ]
