@@ -1,0 +1,114 @@
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>A catch-all email result means the company's mail server accepts mail for any address on that domain, real or not. The verifier can't tell if the person's inbox exists.</li>
+    <li>Catch-all is not the same as invalid. Many of these addresses are real. They are just unconfirmed.</li>
+    <li>Never mix catch-alls into your main campaign. Put them in their own small batch, send slowly, and stop if bounces climb.</li>
+    <li>Run catch-alls through a second check first (a deeper catch-all check, a confidence score, or a person you can confirm on LinkedIn).</li>
+  </ul>
+</div>
+
+<h2 id="report">The column nobody knows what to do with</h2>
+<p>You upload a list to your email verifier. A few minutes later the report comes back. Valid, invalid, and then a third pile with a yellow label: catch-all.</p>
+<p>That pile is often big, because a lot of B2B companies run their mail this way. So you have a choice. Delete good prospects, or send and hope your bounce rate holds.</p>
+<p>Here is what the label actually means, what each verifier calls it, and the exact way I send to catch-all emails without putting a sending domain at risk.</p>
+
+<div class="logos"><span><img src="../img/tools/zerobounce.png" alt="" width="20" height="20">ZeroBounce</span><span><img src="../img/tools/neverbounce.png" alt="" width="20" height="20">NeverBounce</span><span><img src="../img/tools/hunter.png" alt="" width="20" height="20">Hunter</span></div>
+
+<h2 id="meaning">What a catch-all email is</h2>
+<p>A catch-all domain (also called accept-all) is a domain whose mail server says "yes" to every address. Send to anna@company.com, sales@company.com or xyz123@company.com, and the server accepts all three, even if only Anna exists.</p>
+<p>ZeroBounce's <a href="https://www.zerobounce.net/docs/email-list-validation/status-codes" target="_blank" rel="noopener">status code page</a> puts it simply: these addresses are on domains whose mail server accepts mail for any address, whether or not the mailbox exists.</p>
+
+<h3>Why companies set it up</h3>
+<p>From the company's side, catch-all is a normal setting. Google Workspace has a <a href="https://support.google.com/a/answer/12943537?hl=en" target="_blank" rel="noopener">catch-all routing option</a> that sends mail for unknown or mistyped addresses to one mailbox or group, so nothing gets lost when a customer writes to the wrong address. NeverBounce notes that some companies also use it as a security feature against unwanted email.</p>
+<p>So if you've seen guides about "setting up a catch-all inbox", that's the same thing from the other side. For us as senders, it's the reason verification gets fuzzy.</p>
+
+<h2 id="why-unsure">Why a verifier can't confirm a catch-all address</h2>
+<p>Most verifiers check an address by starting a short conversation with the company's mail server. They ask, in effect, "would you accept mail for this person?" and then hang up before sending anything. A normal server says "no such user" for a fake address. That's how a verifier marks something invalid.</p>
+<p>A catch-all server says "yes" to everything. Many verifiers test this by asking about a made-up address. If the server accepts the made-up one too, the "yes" for your prospect means nothing. ZeroBounce says these are impossible to validate without sending a real email and waiting for a bounce.</p>
+<div class="callout"><div><b>The key point:</b> catch-all describes the company's mail server, not your prospect. The address might be perfect. You just can't prove it with a normal check.</div></div>
+
+<h2 id="labels">What each verifier calls it</h2>
+<p>Different tools use different words for the same thing. This matters when you move a list from one tool to another. I checked each tool's own help page on 30 December 2026.</p>
+
+<div class="tbl"><table>
+  <tr><th>Tool</th><th>Label for catch-all</th><th>Worth knowing</th></tr>
+  <tr><td>ZeroBounce</td><td>catch-all</td><td>Some catch-all domains it has vetted come back as valid with the sub-status accept_all. Its newer catch-all check can turn more catch-alls into valid or invalid.</td></tr>
+  <tr><td>NeverBounce</td><td>Accept all (Unverifiable), code 3</td><td>Marked "use caution" in its result codes, not "do not send".</td></tr>
+  <tr><td>Hunter</td><td>Accept all</td><td>Gives a confidence score based on where the address appears on the web.</td></tr>
+</table></div>
+
+<p>Sources: <a href="https://www.zerobounce.net/docs/email-list-validation/status-codes" target="_blank" rel="noopener">ZeroBounce status codes</a>, <a href="https://neverbounce.com/help/understanding-and-downloading-results/result-codes" target="_blank" rel="noopener">NeverBounce result codes</a> and <a href="https://hunter.io/email-verification-guide/accept-all-catch-all" target="_blank" rel="noopener">Hunter's accept-all guide</a>.</p>
+
+<h3>The ZeroBounce catch-all status, in plain words</h3>
+<p>People search for this one a lot, so here's the short version. In ZeroBounce, "catch-all" means the domain is not on its allow-list and the mailbox can't be confirmed. "Valid" with the sub-status "accept_all" means the domain is catch-all, but ZeroBounce has vetted it and says it historically delivers. Treat the first as risky and the second as valid.</p>
+<p>ZeroBounce also says that in mid-2026 it started resolving many catch-all addresses on Microsoft 365, Google Workspace and big email security gateways during the normal check. So if you verified a list a year ago, a fresh check may give you fewer catch-alls today.</p>
+
+<h2 id="what-to-do">What to do with each verifier result</h2>
+<p>This is the table I use when a verification report comes back. It works with any tool once you map the labels above.</p>
+
+<div class="tbl"><table>
+  <tr><th>Result</th><th>What it means</th><th>What I do</th></tr>
+  <tr><td>Valid</td><td>The server confirmed the mailbox</td><td>Send in the main campaign</td></tr>
+  <tr><td>Invalid</td><td>The server said the mailbox doesn't exist</td><td>Delete. Never send.</td></tr>
+  <tr><td>Catch-all / accept-all</td><td>The server accepts everything, so the mailbox is unconfirmed</td><td>Second check, then a separate small batch</td></tr>
+  <tr><td>Unknown</td><td>The server didn't answer in time (often greylisting or a security gateway)</td><td>Re-verify in a day or two. If still unknown, treat as catch-all.</td></tr>
+  <tr><td>Disposable, spam trap, abuse, do not mail</td><td>Temporary inbox or a known risk</td><td>Delete</td></tr>
+</table></div>
+
+<h2 id="safe-sending">How I send to catch-all emails safely</h2>
+<p>None of this needs special software. It's mostly about keeping catch-alls away from your best inboxes until they've earned their place.</p>
+
+<h3>Step 1: Split them out</h3>
+<p>Export catch-all and still-unknown results into their own list. Your main campaign gets valid addresses only. This one step protects most of your bounce rate.</p>
+
+<h3>Step 2: Run a second check</h3>
+<p>Pick whichever of these you have:</p>
+<ul>
+  <li><strong>A deeper catch-all check.</strong> ZeroBounce runs an extra phase on catch-alls when its Verify+ option is on, and the page says it can take up to 12 hours. Some come back valid or invalid, the rest stay catch-all.</li>
+  <li><strong>A confidence score.</strong> Hunter says an accept-all address with a confidence score of 85-100% can be treated as valid, though it's still slightly more likely to bounce.</li>
+  <li><strong>A human check.</strong> Is the person on LinkedIn, at this company, right now? Does the email match the pattern other verified people at that company use? If both are yes, I'm much more comfortable.</li>
+</ul>
+
+<h3>Step 3: Send from inboxes you can afford to stress</h3>
+<p>Put the catch-all batch in its own campaign. If you can, use one or two separate, warmed-up inboxes for it. NeverBounce's own guidance suggests sending catch-alls from another email account in small batches. If your cold email tool supports it, turn on any setting that pauses a campaign when bounces pass a limit.</p>
+
+<h3>Step 4: Start small and watch bounces</h3>
+<p>Send to a small slice first, keep the daily number low, and check bounces after each day. I keep the same per-inbox limits I explain in <a href="how-many-cold-emails-per-day.html">how many cold emails per day</a>. If bounces come back high, stop the batch. If they stay low, open the next slice.</p>
+<p>NeverBounce gives a rule of thumb worth knowing: catch-alls tend to bounce at about half your list's invalid rate. So if a list came back with lots of invalids, expect its catch-alls to be riskier too. A list you built carefully from fresh sources is a safer bet than an old or bought one.</p>
+
+<h3>Step 5: Clean up after the first send</h3>
+<p>Delete every address that bounced, everywhere it appears. Addresses that got a reply or a clear "not interested" are now confirmed real. Move future contacts at that domain into your normal flow only once you've seen it deliver.</p>
+
+<h2 id="numbers">How risky are catch-alls, really?</h2>
+<p>I won't give you a made-up average, because it depends heavily on where your list came from. Two sources are worth reading, with their limits in mind:</p>
+<ul>
+  <li><strong>Hunter's test.</strong> In one test of 100 accept-all and 100 valid addresses, Hunter saw 27% of the accept-all ones bounce against 1% of the valid ones. It suggests keeping accept-all addresses to a small share of a campaign, like 2-5%.</li>
+  <li><strong>NeverBounce's guidance.</strong> It says catch-all emails are often valid, and suggests sending to them selectively rather than cutting them all, if your sending tool or provider needs your bounce rate under 4%.</li>
+</ul>
+<p>Both point the same way. Don't throw catch-alls away, and don't treat them like valid addresses either. Bounces are one of the fastest ways to hurt a domain, which I cover in <a href="cold-email-spam.html">why cold emails land in spam</a>.</p>
+
+<h2 id="mistakes">Common catch-all email mistakes</h2>
+<ul>
+  <li><strong>Sending catch-alls in the main campaign.</strong> One bad slice can push the whole campaign's bounce rate up and drag your best inboxes with it.</li>
+  <li><strong>Deleting every catch-all.</strong> Many are real decision makers at real companies. You lose good prospects for nothing.</li>
+  <li><strong>Trusting a "valid" from a tool that never flags catch-alls.</strong> If a finder marks everything valid, ask how it handles catch-all domains before you send.</li>
+  <li><strong>Re-using an old verification.</strong> People change jobs and tools improve. Re-verify a list that's been sitting for months.</li>
+  <li><strong>Sending a test email to "check" each address.</strong> It burns your reputation one bounce at a time. Hunter also points out the ethical problem with this.</li>
+  <li><strong>Skipping setup basics.</strong> Catch-alls are riskier on a domain with weak authentication. Run through the <a href="cold-email-setup-checklist.html">cold email setup checklist</a> first.</li>
+</ul>
+
+<h2 id="faq">Questions people ask</h2>
+<div class="faq">
+  <h3 class="q">Is a catch-all email valid?</h3>
+  <p>It might be. Catch-all means the company's server accepts mail for any address, so the verifier couldn't confirm the mailbox. The address can be real or made up. Treat it as unconfirmed, not as valid or invalid.</p>
+  <h3 class="q">Should I send cold emails to catch-all addresses?</h3>
+  <p>Yes, but carefully. Put them in a separate small batch, use a second check first, keep daily volume low, and stop if bounces climb. Never mix them into your main campaign.</p>
+  <h3 class="q">What is the difference between catch-all and accept-all?</h3>
+  <p>They mean the same thing. ZeroBounce uses catch-all, while NeverBounce and Hunter say accept-all. One exception: ZeroBounce's "valid" result with the sub-status accept_all is a catch-all domain it has vetted and returns as valid.</p>
+  <h3 class="q">How do I know if a domain is catch-all?</h3>
+  <p>Run any address on it through an email verifier. If the tool returns catch-all or accept-all, the domain is set up that way. ZeroBounce also shows a separate field for whether the domain itself is catch-all.</p>
+</div>
+
+<h2 id="close">Treat catch-alls as maybe, not yes</h2>
+<p>Catch-all emails are a normal part of every B2B list. Split them out, check them twice, send them slowly from inboxes you can afford to stress, and let real bounces and replies tell you who's there. If you're still picking a sending tool to run this from, my <a href="instantly-vs-smartlead.html">Instantly vs Smartlead comparison</a> covers what each one offers.</p>

@@ -45,7 +45,7 @@
     "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM, DMARC, inbox warm-up, list cleaning, plain-text emails and numbers to watch.",
     "keyword": "cold emails going to spam",
     "alt": "Cold emails going to spam cover: domains, SPF, DKIM, DMARC and warm-up fixes",
-    "updated": "2026-12-24"
+    "updated": "2026-12-30"
   },
   {
     "slug": "cold-email-setup-checklist",
@@ -60,7 +60,8 @@
     "dek": "Most cold email problems start with one skipped step on setup day. This is every step we go through before a first send, in order, with the Gmail, Yahoo and Outlook rules side by side.",
     "desc": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.",
     "keyword": "cold email setup checklist",
-    "alt": "Cold email setup checklist for 2027 cover showing SPF, DKIM and DMARC passing for Gmail, Yahoo and Outlook"
+    "alt": "Cold email setup checklist for 2027 cover showing SPF, DKIM and DMARC passing for Gmail, Yahoo and Outlook",
+    "updated": "2026-12-30"
   },
   {
     "slug": "how-many-cold-emails-per-day",
@@ -153,5 +154,20 @@
     "desc": "How many follow up emails to send after no response, how long to wait, 4 short templates incl. a break-up email, and when to stop a cold email sequence.",
     "keyword": "follow up email after no response",
     "alt": "Follow up email after no response cover: a 4-email cold email follow-up sequence with timing for each step"
+  },
+  {
+    "slug": "catch-all-email",
+    "tags": [
+      "Tools",
+      "Deliverability"
+    ],
+    "date": "2026-12-30",
+    "author": "shubham",
+    "img": "catch-all-email",
+    "title": "Catch-all emails explained: how to verify them safely",
+    "dek": "What the catch-all label in your email verifier really means, how each tool names it, and the step-by-step way I send to catch-all addresses without hurting a domain.",
+    "desc": "What a catch-all email result means, why verifiers can't confirm it, what ZeroBounce, NeverBounce and Hunter call it, and how to send to catch-alls safely.",
+    "keyword": "catch all email",
+    "alt": "Catch-all email verification explained: valid, invalid and catch-all results"
   }
 ]

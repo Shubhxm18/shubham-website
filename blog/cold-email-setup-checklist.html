@@ -27,7 +27,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <script async src="../ga.js?v=71eaa94a"></script>
 <script src="../js/track.js?v=d8566d01" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cold email setup checklist for 2027: Gmail, Yahoo, Outlook", "description": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.", "image": "https://shubhamnaliyapara.com/img/blog/cold-email-setup-checklist-light.jpg", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "Jignasa Adhwan", "url": "https://www.linkedin.com/in/jignashaadhwan/"}, "publisher": {"@type": "Person", "name": "Shubham Naliyapara", "url": "https://shubhamnaliyapara.com/"}, "mainEntityOfPage": "https://shubhamnaliyapara.com/blog/cold-email-setup-checklist", "keywords": "cold email setup checklist"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cold email setup checklist for 2027: Gmail, Yahoo, Outlook", "description": "A step-by-step cold email setup checklist: domains, SPF, DKIM, DMARC, alignment, warm-up and testing, plus the Gmail, Yahoo and Outlook sender rules.", "image": "https://shubhamnaliyapara.com/img/blog/cold-email-setup-checklist-light.jpg", "datePublished": "2026-12-23", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Jignasa Adhwan", "url": "https://www.linkedin.com/in/jignashaadhwan/"}, "publisher": {"@type": "Person", "name": "Shubham Naliyapara", "url": "https://shubhamnaliyapara.com/"}, "mainEntityOfPage": "https://shubhamnaliyapara.com/blog/cold-email-setup-checklist", "keywords": "cold email setup checklist"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do the Gmail and Yahoo rules apply if I send fewer than 5,000 emails a day?", "acceptedAnswer": {"@type": "Answer", "text": "The strictest rules are for bulk senders, but every sender must have SPF or DKIM and keep spam complaints under 0.3%. Google also counts all mail from your primary domain together, so it's safest to meet the bulk rules from the start."}}, {"@type": "Question", "name": "How long does cold email setup take?", "acceptedAnswer": {"@type": "Answer", "text": "The DNS records take about an hour, and changes can take up to a day or two to show everywhere. Warm-up takes longer, usually a couple of weeks before the first campaign."}}, {"@type": "Question", "name": "Should I use p=none or p=reject for DMARC?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none. It meets the Gmail, Yahoo and Outlook rules and won't block your own emails while you check the reports. Move to quarantine, then reject, once everything passes."}}, {"@type": "Question", "name": "Do I need one-click unsubscribe for cold email?", "acceptedAnswer": {"@type": "Answer", "text": "Google and Yahoo require one-click unsubscribe for marketing and subscribed messages from bulk senders. For one-to-one cold outreach, a clear opt-out line that you honor within two days is the minimum. Many cold email tools can add an unsubscribe link too."}}]}</script>
 </head>
 <body>
@@ -159,7 +159,7 @@
 
 <h2 id="phase-list">Phase 5: Before the first campaign</h2>
 <h3>Step 12: Verify your list</h3>
-<p>Run every contact through an email verification tool. Bounces are one of the fastest ways to hurt a new domain. Remove invalid addresses, and treat "catch-all" or "unknown" results with care.</p>
+<p>Run every contact through an email verification tool. Bounces are one of the fastest ways to hurt a new domain. Remove invalid addresses, and treat "catch-all" or "unknown" results with care. Shubham explains <a href="catch-all-email.html">how to verify catch-all emails safely</a>.</p>
 <h3>Step 13: Start small</h3>
 <p>Your first week of sending should feel almost too slow. Add volume only after replies come back and your spam rate stays low. When you're ready to write the emails themselves, here's <a href="ai-cold-email.html">how to use AI in cold email</a> without losing the human touch.</p>
 
@@ -222,6 +222,14 @@
   <div class="wrap">
     <h2>More from the Outbound Playbook</h2>
     <div class="bgrid">
+    <article class="bcard" data-tags="tools deliverability">
+      <div class="bcover img"><img src="../img/blog/catch-all-email.webp?v=d74fa442" alt="" width="1200" height="675" loading="lazy"></div>
+      <div class="bbody">
+        <p class="bcat">Tools &middot; Deliverability</p>
+        <h3><a class="blink" href="catch-all-email.html">Catch-all emails explained: how to verify them safely</a></h3>
+        <div class="bby"><span>By Shubham Naliyapara<br>30 December 2026 &middot; 8 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+      </div>
+    </article>
     <article class="bcard" data-tags="deliverability cold-email">
       <div class="bcover img"><img src="../img/blog/how-many-cold-emails-per-day.webp?v=3f7e4ef3" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
@@ -236,14 +244,6 @@
         <p class="bcat">Deliverability &middot; Cold Email</p>
         <h3><a class="blink" href="cold-email-spam.html">Why your cold emails land in spam, and how to fix it</a></h3>
         <div class="bby"><span>By Shubham Naliyapara<br>22 December 2026 &middot; 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
-      </div>
-    </article>
-    <article class="bcard" data-tags="ai cold-email">
-      <div class="bcover img"><img src="../img/blog/ai-cold-email.webp?v=66ac1100" alt="" width="1200" height="675" loading="lazy"></div>
-      <div class="bbody">
-        <p class="bcat">AI &middot; Cold Email</p>
-        <h3><a class="blink" href="ai-cold-email.html">How I use AI in cold email without sounding like a robot</a></h3>
-        <div class="bby"><span>By Shubham Naliyapara<br>20 December 2026 &middot; 8 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
       </div>
     </article>
     </div>
