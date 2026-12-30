@@ -111,6 +111,7 @@ AFF = {
     'expandi.io': ('red', 'multic'),
     'lagrowthmachine.com': ('ref', 'nmjhntg'),
     'try.dripify.com': None,
+    'heyreach.io': ('via', 'shubhamrt'),
 }
 
 
