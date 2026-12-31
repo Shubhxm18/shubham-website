@@ -118,7 +118,7 @@ AFF = {
 
 # Sites whose referral link is a separate URL: home-page links are swapped for it
 SWAP = {
-    'workspace.google.com': 'https://sharegoogleworkspace.advocate.impact.com/mQbaS8Dv',
+    'workspace.google.com': 'https://sharegoogleworkspace.advocate.impact.com/mzbaS8Dv',
 }
 
 
