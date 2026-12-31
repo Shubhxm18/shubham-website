@@ -113,6 +113,12 @@ AFF = {
     'try.dripify.com': None,
     'heyreach.io': ('via', 'shubhamrt'),
     'gohighlevel.com': ('fp_ref', 'shubham-21cb9f'),
+    'sharegoogleworkspace.advocate.impact.com': None,
+}
+
+# Sites whose referral link is a separate URL: home-page links are swapped for it
+SWAP = {
+    'workspace.google.com': 'https://sharegoogleworkspace.advocate.impact.com/mQbaS8Dv',
 }
 
 
@@ -128,6 +134,11 @@ def aff_links(html):
     def fix(m):
         tag, url = m.group(0), m.group(1)
         u = urlsplit(url)
+        sw = SWAP.get((u.hostname or '').lower())
+        if sw and u.path in ('', '/'):
+            tag = tag.replace(url, sw, 1)
+            url = sw
+            u = urlsplit(url)
         k = host_key(u.hostname or '')
         if not k:
             return tag
@@ -137,7 +148,7 @@ def aff_links(html):
             q.insert(0, rule)
             new = urlunsplit((u.scheme, u.netloc, u.path or '/', urlencode(q), u.fragment))
             tag = tag.replace(url, new.replace('&', '&amp;'), 1)
-        elif 'ref' not in u.query and 'pc=' not in u.query and k not in ('refer.cal.com', 'get.reply.io'):
+        elif 'ref' not in u.query and 'pc=' not in u.query and k not in ('refer.cal.com', 'get.reply.io', 'sharegoogleworkspace.advocate.impact.com'):
             return tag  # deep link on a site that only tracks its referral URL: leave it plain
         tag = re.sub(r'\srel="[^"]*"', '', tag)
         return tag[:-1] + ' rel="sponsored nofollow noopener">'
