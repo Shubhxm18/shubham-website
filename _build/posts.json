@@ -29,7 +29,7 @@
     "desc": "A simple 4-touch LinkedIn outreach sequence for B2B: profile fixes, who to target, message examples for each step, when to stop and what to measure.",
     "keyword": "linkedin outreach sequence",
     "alt": "LinkedIn outreach sequence cover: four touches over two weeks",
-    "updated": "2026-12-27"
+    "updated": "2026-12-31"
   },
   {
     "slug": "cold-email-spam",
@@ -45,7 +45,7 @@
     "desc": "Why cold emails go to spam and how to fix it: separate domains, SPF, DKIM, DMARC, inbox warm-up, list cleaning, plain-text emails and numbers to watch.",
     "keyword": "cold emails going to spam",
     "alt": "Cold emails going to spam cover: domains, SPF, DKIM, DMARC and warm-up fixes",
-    "updated": "2026-12-30"
+    "updated": "2026-12-31"
   },
   {
     "slug": "cold-email-setup-checklist",
@@ -138,7 +138,8 @@
     "dek": "AI SDR tools promise thousands of prospects a month. A human SDR costs a salary and months of ramp. Here's what each one is really good at, what they cost, and the setup I'd use.",
     "desc": "AI SDR vs human SDR: what an AI SDR does, real prices, the risk to your domains, and the hybrid setup that books B2B meetings for small teams.",
     "keyword": "ai sdr",
-    "alt": "AI SDR vs human SDR cover: AI handles research and drafts, a human handles replies and meetings"
+    "alt": "AI SDR vs human SDR cover: AI handles research and drafts, a human handles replies and meetings",
+    "updated": "2026-12-31"
   },
   {
     "slug": "follow-up-email-after-no-response",
@@ -169,5 +170,20 @@
     "desc": "What a catch-all email result means, why verifiers can't confirm it, what ZeroBounce, NeverBounce and Hunter call it, and how to send to catch-alls safely.",
     "keyword": "catch all email",
     "alt": "Catch-all email verification explained: valid, invalid and catch-all results"
+  },
+  {
+    "slug": "go-to-market-plan",
+    "tags": [
+      "GTM",
+      "Outreach"
+    ],
+    "date": "2026-12-31",
+    "author": "jignasa",
+    "img": "go-to-market-plan-light",
+    "title": "Go to market plan for 2027: outbound for small B2B teams",
+    "dek": "Big GTM decks fill thirty slides and then sit in a folder. Here's a one-page plan for a team of one to three, with a 90-day outbound calendar you can start in January.",
+    "desc": "A simple go to market plan for small B2B teams: a one-page template, a 90-day outbound calendar, weekly numbers to track and a checklist to copy for 2027.",
+    "keyword": "go to market plan",
+    "alt": "Go to market plan for 2027 cover: a 90-day outbound calendar with setup, send and learn, and scale months"
   }
 ]
