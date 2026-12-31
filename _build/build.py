@@ -112,6 +112,7 @@ AFF = {
     'lagrowthmachine.com': ('ref', 'nmjhntg'),
     'try.dripify.com': None,
     'heyreach.io': ('via', 'shubhamrt'),
+    'gohighlevel.com': ('fp_ref', 'shubham-21cb9f'),
 }
 
 
