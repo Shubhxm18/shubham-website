@@ -1771,3 +1771,64 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .bbody{border:0!important;border-radius:0!important}
 .bcard{border-radius:var(--bx-r)!important;overflow:hidden!important}
 @media (min-width:521px) and (max-width:1100px){#different .diff li:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 8px);justify-self:center;width:100%}}
+
+/* ===== Calm pass (Jan 2027): fewer automatic effects, layouts that fit the content ===== */
+/* loops and entrance effects off; the hero flow card is the one animation that plays by itself */
+.js .hero-kick,.js .hero h1,.js .hero h1 .w,.js .hero h1 .w .t,.js .hero h1 .w::after,.js .hero .hl,.js .hero .sub,.js .hero .btns,.js .hero-frame,.js .hero-tag,.js .roll{animation:none!important;opacity:1!important}
+.geo .f,#industries::after,.fx-cal,.bx-dot::after,.fx-live::after{animation:none!important}
+#industries::after{display:none}
+.hero-kick{transform:none!important;box-shadow:none!important;background:none!important;color:var(--yellow)!important;padding:0!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:600!important}
+.hero-stack .tiles{display:none}
+
+/* hero flow card */
+.flow{position:absolute;left:-36%;right:auto;bottom:4%;z-index:5;width:min(270px,78vw);background:var(--offwhite);color:var(--ink);padding:14px 14px 10px;box-shadow:8px 8px 0 var(--yellow);border-radius:4px;counter-reset:none;font-size:13px;line-height:1.35}
+.flow li{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:8px 6px}
+.flow li + li::before{content:"";position:absolute;left:19px;top:-10px;height:14px;width:2px;background:var(--ink);opacity:.25}
+.fl-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink)}
+.fl-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl-t{display:flex;flex-direction:column;min-width:0}
+.fl-t b{font-weight:700;font-size:13px}
+.flow time{font-size:11px;font-variant-numeric:tabular-nums;opacity:.6;padding-top:2px}
+.flow li:last-child{background:var(--yellow);border-radius:3px}
+.flow li:last-child .fl-ic{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .flow.wait li{opacity:0}
+  .flow.play li{animation:flIn .45s cubic-bezier(.2,.7,.2,1) both}
+  .flow.play li:nth-child(2){animation-delay:.9s}
+  .flow.play li:nth-child(3){animation-delay:2s}
+  .flow.play li:nth-child(4){animation-delay:3s}
+  .flow.play li:last-child{transition:background-color .3s ease 3.4s}
+  .flow.play:not(.done) li:last-child{background:transparent}
+  .flow.done li:last-child{background:var(--yellow)}
+}
+@keyframes flIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:768px){.hero-stack .hero-tag{top:6%!important;bottom:auto!important;left:auto!important;right:-10%!important}}
+@media (min-width:768px) and (max-width:1100px){.flow{left:50%;top:calc(100% + 20px);bottom:auto;transform:translateX(-50%);width:min(300px,42vw)}.hero-fig{padding-bottom:290px!important}}
+@media (max-width:767px){.flow{left:50%;right:auto;top:calc(100% + 22px);bottom:auto;transform:translateX(-50%);width:min(330px,88vw)}.hero-fig{padding-bottom:290px!important}}
+
+/* why: problem / fix table */
+.fixes{margin-top:40px;border-top:1px solid rgba(242,244,241,.25)}
+.fx-head,.fx-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+.fx-head{padding:14px 0;font-size:14px;font-weight:600;color:var(--yellow);border-bottom:1px solid rgba(242,244,241,.25)}
+.fx-item{padding:26px 0;border-bottom:1px solid rgba(242,244,241,.25);align-items:start}
+.fx-item h3{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2;margin-bottom:6px}
+.fx-item h3 s{text-decoration:line-through;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
+.fx-item div p{opacity:.75}
+.fx-item > p{font-size:17px;line-height:1.55}
+@media (max-width:767px){.fx-head{display:none}.fx-item{grid-template-columns:1fr;gap:10px}.fx-item > p::before{content:"Fix: ";font-weight:700;color:var(--yellow)}}
+
+/* services: side heading + list */
+.svc-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.svc-side{position:sticky;top:120px}
+.svc li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;padding:24px 0;border-top:1px solid var(--ink)}
+.svc li:last-child{border-bottom:1px solid var(--ink)}
+.svc h3{font-size:19px;font-weight:700;line-height:1.3}
+.svc p{font-size:15.5px}
+@media (max-width:1100px){.svc-wrap{grid-template-columns:1fr;gap:32px}.svc-side{position:static}}
+@media (max-width:767px){.svc li{grid-template-columns:1fr;gap:6px}}
+
+/* what makes this different: plain text */
+.why-me{margin-top:44px;columns:2;column-gap:72px;max-width:1280px}
+.why-me p{break-inside:avoid;font-size:clamp(19px,1.9vw,27px);line-height:1.45;margin:0 0 30px;opacity:.92}
+.why-me b{color:var(--yellow);font-weight:700}
+@media (max-width:767px){.why-me{columns:1}}
