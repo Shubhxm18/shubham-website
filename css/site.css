@@ -1781,9 +1781,8 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 .hero-stack .tiles{display:none}
 
 /* hero flow card */
-.flow{position:absolute;left:50%;right:auto;top:calc(100% + 24px);bottom:auto;transform:translateX(-50%);z-index:5;width:min(270px,78vw);background:var(--offwhite);color:var(--ink);padding:14px 14px 10px;box-shadow:8px 8px 0 var(--yellow);border-radius:4px;counter-reset:none;font-size:13px;line-height:1.35}
-.flow li{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:8px 6px}
-.flow li + li::before{content:"";position:absolute;left:19px;top:-10px;height:14px;width:2px;background:var(--ink);opacity:.25}
+.flow{position:relative;margin:34px 0 0;max-width:600px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--offwhite);color:var(--ink);padding:10px;box-shadow:8px 8px 0 var(--yellow);border-radius:4px;font-size:13px;line-height:1.35}
+.flow li{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:9px 8px;border-radius:3px}
 .fl-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink)}
 .fl-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fl-t{display:flex;flex-direction:column;min-width:0}
@@ -1803,9 +1802,7 @@ a.fx-r:focus-visible .fx-cal{outline:3px solid var(--yellow);outline-offset:4px}
 }
 @keyframes flIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (min-width:768px){.hero-stack .hero-tag{top:6%!important;bottom:auto!important;left:auto!important;right:-10%!important}}
-@media (min-width:768px){.hero-fig{padding-bottom:300px!important}}
-@media (min-width:1600px){.flow{left:auto;right:calc(100% + 56px);top:auto;bottom:14%;transform:none}.hero-fig{padding-bottom:0!important}}
-@media (max-width:767px){.flow{left:50%;right:auto;top:calc(100% + 22px);bottom:auto;transform:translateX(-50%);width:min(330px,88vw)}.hero-fig{padding-bottom:290px!important}}
+@media (max-width:520px){.flow{grid-template-columns:1fr;max-width:none}}
 
 /* why: problem / fix table */
 .fixes{margin-top:40px;border-top:1px solid rgba(242,244,241,.25)}
