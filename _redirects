@@ -1,4 +1,4 @@
-# Short tracking links: /li /x /ig /fb /th /md /n /em (email signature) open the home page tagged with the platform.
+# Short tracking links: /li /x /ig /fb /th /md /n /em (email signature) /wa (WhatsApp Business profile) open the home page tagged with the platform.
 /li /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
 /li/ /?utm_source=linkedin&utm_medium=social&utm_campaign=bio 302
 /x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
@@ -15,6 +15,8 @@
 /md/ /?utm_source=medium&utm_medium=social&utm_campaign=bio 302
 /n /?utm_source=notion&utm_medium=social&utm_campaign=bio 302
 /n/ /?utm_source=notion&utm_medium=social&utm_campaign=bio 302
+/wa /?utm_source=whatsapp&utm_medium=social&utm_campaign=business-profile 302
+/wa/ /?utm_source=whatsapp&utm_medium=social&utm_campaign=business-profile 302
 # Links inside the Chrome extensions. /chromeext is the general one, then one per extension.
 /chromeext /?utm_source=chrome-extension&utm_medium=referral&utm_campaign=all 302
 /chromeext/ /?utm_source=chrome-extension&utm_medium=referral&utm_campaign=all 302
