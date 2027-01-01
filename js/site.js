@@ -35,7 +35,7 @@
 
 
   /* client logos: slow auto-scroll that can also be dragged with the mouse or swiped */
-  var marquee = document.querySelector('.marquee');
+  var marquee = document.querySelector('.marquee:not(.still)');
   var mTrack = marquee && marquee.querySelector('.track');
   if (mTrack && !calm) {
     var x = 0, speed = 40, half = 0, last = 0, hover = false, drag = null, moved = false;
@@ -278,10 +278,14 @@
     function () { go.classList.remove('press'); ok.classList.remove('hide'); },
     function () {}, function () {}, function () {}
   ];
-  var i = 0, timer = null;
-  function tick() { steps[i % steps.length](); i++; }
+  var i = 0, timer = null, done = false, LAST = 7;
+  function tick() {
+    steps[i](); i++;
+    if (i > LAST) { done = true; clearInterval(timer); timer = null; p.style.opacity = '0'; }
+  }
   new IntersectionObserver(function (es) {
     es.forEach(function (e) {
+      if (done) return;
       if (e.isIntersecting && !timer) { tick(); timer = setInterval(tick, 650); }
       else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     });
