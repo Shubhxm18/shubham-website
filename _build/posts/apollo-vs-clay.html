@@ -1,0 +1,128 @@
+<div class="tldr">
+  <p class="t">The short version</p>
+  <ul>
+    <li>Apollo is a contact database with email sequences and a dialer on top. You search, export and send from one login.</li>
+    <li>Clay is an enrichment workbench. It has no database of its own. It pulls data from 200+ providers and lets you build the rules for each row.</li>
+    <li>Apollo is priced per user. Clay is priced by usage (data credits and actions), with unlimited seats.</li>
+    <li>Pick Apollo if you want a list and a sequence this week. Pick Clay if your list needs research, scoring or better email coverage than one database gives you.</li>
+    <li>Many teams use both: Apollo to find companies and people, Clay to clean and enrich them.</li>
+  </ul>
+</div>
+
+<h2 id="question">"Should I buy Apollo or Clay?"</h2>
+<p>Founders ask me this a lot. Usually it's someone who has 200 target companies in a spreadsheet and no idea how to turn them into real people with real emails.</p>
+<p>The honest answer is that these two tools don't do the same job. Comparing them is a bit like comparing a shop with a kitchen. One sells you the food. The other is where you cook it.</p>
+<p>So here is how I think about Apollo vs Clay when I build B2B lead lists, what each one costs today, and the setup I'd pick for a small team. I read both pricing pages on 1 January 2027. Prices change often, so check again before you pay.</p>
+
+<div class="logos"><span><img src="../img/tools/apollo.png" alt="" width="20" height="20">Apollo</span><span><img src="../img/tools/clay.png" alt="" width="20" height="20">Clay</span></div>
+
+<h2 id="table">Apollo vs Clay at a glance</h2>
+<div class="tbl"><table>
+  <tr><th>What I check</th><th>Apollo</th><th>Clay</th></tr>
+  <tr><td>What it is</td><td>Contact database + sequences + dialer</td><td>Enrichment and workflow tool</td></tr>
+  <tr><td>Where the data comes from</td><td>Its own database (240M+ contacts, 30M+ companies, per Apollo)</td><td>200+ outside data providers, in one place</td></tr>
+  <tr><td>How you pay</td><td>Per user, per month</td><td>By usage: data credits + actions</td></tr>
+  <tr><td>Seats</td><td>Each user is a paid seat</td><td>Unlimited on every plan</td></tr>
+  <tr><td>Entry paid plan</td><td>Basic, $49/user/mo billed yearly</td><td>Launch, $185/mo monthly or $167/mo billed yearly</td></tr>
+  <tr><td>Sends email itself</td><td>Yes, sequences on every plan</td><td>Has its own Sequencer, and also pushes leads to other sending tools</td></tr>
+  <tr><td>Learning curve</td><td>An afternoon</td><td>A week or two to get good at it</td></tr>
+</table></div>
+<p>Sources: <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo pricing</a> and <a href="https://www.clay.com/pricing" target="_blank" rel="noopener">Clay pricing</a>, read on 1 January 2027.</p>
+
+<h2 id="apollo">Apollo: the fast way to a first list</h2>
+<p>Apollo is where most people start, and for good reason. You log in, set filters like job title, company size, industry and country, and you get a list of people with emails in minutes. Then you can drop them straight into a sequence inside Apollo.</p>
+<h3>What's good</h3>
+<ul>
+  <li><strong>Everything in one login.</strong> Search, export, email sequences and calls all sit in the same tool. A founder can go from zero to a running campaign in a day.</li>
+  <li><strong>Simple to learn.</strong> The filters look like a normal search page. New team members get it fast.</li>
+  <li><strong>A $0 plan to start.</strong> Apollo's $0 plan has no time limit, but it only connects Gmail accounts. Paid plans can connect Microsoft and other providers.</li>
+  <li><strong>Check coverage for your market.</strong> Coverage varies by industry and country. Before you pay, search for 20 people you already know are buyers and see how many Apollo has.</li>
+</ul>
+<h3>What to watch</h3>
+<ul>
+  <li><strong>One source of data.</strong> If Apollo doesn't have the person, or has an old email, you're stuck. There's no second opinion built in by default.</li>
+  <li><strong>Emails still need checking.</strong> Any database goes stale as people change jobs. I verify every export before it gets near a sending inbox, and I treat <a href="catch-all-email.html">catch-all emails</a> as their own small batch.</li>
+  <li><strong>Per-seat pricing grows with the team.</strong> Every person who logs in is another seat, and all seats on an account must be on the same plan.</li>
+  <li><strong>Credits reset.</strong> Apollo's credits are pooled across the team and reset each billing cycle. Unused credits don't carry over.</li>
+</ul>
+<p><strong>Pick Apollo if</strong> you need a list and a running sequence this week, your buyers sit in common industries, and one or two people will use it.</p>
+
+<h2 id="clay">Clay: the kitchen, not the shop</h2>
+<p>Clay works like a spreadsheet where every column can do something. One column finds the company's website. The next checks if they're hiring. The next asks an AI agent (Clay calls it Claygent) to read their homepage and say what they sell. The next looks for the person's email across several providers.</p>
+<p>That last part is what people call a waterfall: Clay asks provider A for an email, and if A has nothing, it asks B, then C. Clay says you aren't charged when a lookup comes back empty. I'll cover how I build that in a separate write-up, so I'll keep it short here.</p>
+<h3>What's good</h3>
+<ul>
+  <li><strong>Better coverage.</strong> Asking several providers in a row finds emails one database misses. This matters most for smaller companies and regions outside the US.</li>
+  <li><strong>Research at scale.</strong> You can pull signals like hiring, funding or tech used, then write one line per lead from them. It pairs well with <a href="signal-based-outreach.html">signal-based outreach</a>.</li>
+  <li><strong>Unlimited seats.</strong> Your whole team can work in it without paying per person.</li>
+  <li><strong>Bring your own keys.</strong> If you already pay a data provider, you can plug in your own API key on any plan, even the $0 one.</li>
+</ul>
+<h3>What to watch</h3>
+<ul>
+  <li><strong>It takes time to learn.</strong> The first table you build will be messy. Plan for a week or two before it feels normal.</li>
+  <li><strong>Usage pricing needs watching.</strong> Every enrichment uses data credits or actions. A badly built table can burn a month of credits in an afternoon. Always test on 10 rows first.</li>
+  <li><strong>CRM sync costs more.</strong> On the pricing page, CRM sync, HTTP API and webhooks start on Growth ($495/mo monthly), not Launch.</li>
+  <li><strong>No list of its own.</strong> You still need a starting point: a list of companies, a LinkedIn search export, or a source you connect.</li>
+</ul>
+<p><strong>Pick Clay if</strong> your buyers are hard to find in one database, you want to score and research accounts before you write, or you run lists for more than one client.</p>
+
+<h2 id="pricing">Apollo pricing vs Clay pricing in plain numbers</h2>
+<p>Both pricing pages have a lot going on. Here are the plans most small teams look at.</p>
+<div class="tbl"><table>
+  <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
+  <tr><td>Apollo $0 plan</td><td>$0</td><td>Limited credits, 2 sequences, Gmail only</td></tr>
+  <tr><td>Apollo Basic</td><td>$49/user/mo (yearly)</td><td>Unlimited sequences, CRM integrations</td></tr>
+  <tr><td>Apollo Professional</td><td>$79/user/mo (yearly)</td><td>More credits, dialer, up to 5 mailboxes, AI research</td></tr>
+  <tr><td>Apollo Organization</td><td>$119/user/mo (yearly), 3 users minimum</td><td>More credits, 15 mailboxes, SSO</td></tr>
+  <tr><td>Clay $0 plan</td><td>$0</td><td>100 data credits and 500 actions a month</td></tr>
+  <tr><td>Clay Launch</td><td>$185/mo ($167/mo yearly)</td><td>2,500 data credits and 15,000 actions a month</td></tr>
+  <tr><td>Clay Growth</td><td>$495/mo ($446/mo yearly)</td><td>6,000 data credits, 40,000 actions, CRM sync, HTTP API</td></tr>
+</table></div>
+<p>Apollo's monthly billing costs more per month than the yearly prices above. Clay also lists a smaller Flex plan at $50/mo (monthly only). Clay explains how its credits, actions and rollover work in its <a href="https://university.clay.com/docs/plans-and-billing" target="_blank" rel="noopener">plans and billing docs</a>.</p>
+<p>The quick math: one person on Apollo Basic costs less than Clay Launch. Four people on Apollo Professional cost more than Clay Launch, because Clay doesn't charge per seat. But Clay's real cost depends on how many rows you enrich and how many steps each row runs, so work it out from your own volume.</p>
+
+<h2 id="together">How I use Apollo and Clay together</h2>
+<p>For most lead lists I build, the answer isn't one or the other. Each tool does the part it's good at.</p>
+<ol>
+  <li><strong>Find the companies.</strong> Filter in Apollo (or Sales Navigator) by industry, size and country. Export the company list.</li>
+  <li><strong>Bring them into Clay.</strong> Add columns for the checks that matter to your offer: hiring, recent funding, tech used, or a short AI summary of the website.</li>
+  <li><strong>Score and cut.</strong> Drop companies that don't fit. A smaller list of good fits beats a big list of maybes.</li>
+  <li><strong>Find the people.</strong> Pull the right job titles at the companies that passed.</li>
+  <li><strong>Find and verify emails.</strong> Use a waterfall in Clay, then run everything through a verifier. Anything catch-all goes in its own small batch.</li>
+  <li><strong>Send from your sending tool.</strong> Push the clean list to Apollo sequences or to a dedicated tool. I compare the main ones in <a href="instantly-vs-smartlead.html">Instantly vs Smartlead vs Saleshandy</a>.</li>
+</ol>
+<div class="callout"><div><b>Tip:</b> Build every new Clay table on 10 rows first. Check the output by hand, fix the columns, then run the full list. This one habit saves more credits than any plan change.</div></div>
+
+<h2 id="choose">Which one I'd pick for you</h2>
+<div class="tbl"><table>
+  <tr><th>Your situation</th><th>Where I'd start</th></tr>
+  <tr><td>Solo founder, first outbound campaign</td><td>Apollo $0 plan or Basic</td></tr>
+  <tr><td>Small team, common industry, wants one tool</td><td>Apollo Professional</td></tr>
+  <tr><td>Hard-to-find buyers, small companies, Europe or Australia</td><td>Clay Launch</td></tr>
+  <tr><td>Agency running lists for several clients</td><td>Clay, plus a separate sending tool</td></tr>
+  <tr><td>Team that wants research and easy sending</td><td>Apollo for search, Clay for enrichment</td></tr>
+</table></div>
+
+<h2 id="mistakes">Common Apollo and Clay mistakes</h2>
+<ul>
+  <li><strong>Trusting any export without verifying it.</strong> A database email and a deliverable email are not the same thing. Bounces hurt your domains fast.</li>
+  <li><strong>Buying Clay before you know your ICP.</strong> Clay makes a good targeting idea faster. It can't fix a vague one.</li>
+  <li><strong>Running a full Clay table on day one.</strong> Test on 10 rows. Broken columns on 5,000 rows burn real money.</li>
+  <li><strong>Paying for Apollo seats nobody uses.</strong> Check who actually logs in each month before you renew.</li>
+  <li><strong>Sending from your main domain.</strong> Whichever tool finds the leads, send from separate, warmed-up domains.</li>
+</ul>
+
+<h2 id="faq">Questions people ask</h2>
+<div class="faq">
+  <h3 class="q">Is Clay better than Apollo?</h3>
+  <p>Not for everyone. Clay is better at finding and enriching hard-to-reach contacts because it checks many providers. Apollo is better if you want a database and email sending in one simple tool.</p>
+  <h3 class="q">How much does Clay cost per month?</h3>
+  <p>On 1 January 2027, Clay's Launch plan was $185 a month billed monthly, or $167 a month billed yearly. There is also a $0 plan with 100 data credits and 500 actions a month, and a $50 Flex plan.</p>
+  <h3 class="q">Can I use Apollo data inside Clay?</h3>
+  <p>Yes. You can export lists from Apollo as a CSV and import them into Clay for enrichment. Check both tools' terms for how you may use the data.</p>
+  <h3 class="q">What are good Apollo alternatives for small teams?</h3>
+  <p>It depends on what you need. For emails only, tools like Hunter, Prospeo or Snov.io are simpler. For sending, a dedicated cold email tool plus a verifier often works better than one all-in-one plan.</p>
+</div>
+
+<h2 id="close">Start with the job, not the tool</h2>
+<p>If you need names and emails this week, Apollo gets you there. If your list needs thinking, research and a second source for every email, Clay is worth the learning time. Plenty of teams end up using a bit of both, and that's fine. The list matters more than the logo on the tool that built it.</p>
