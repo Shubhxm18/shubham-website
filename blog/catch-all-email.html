@@ -6,6 +6,9 @@
 <title>Catch-all emails explained: how to verify them safely</title>
 <meta name="description" content="What a catch-all email result means, why verifiers can&#x27;t confirm it, what ZeroBounce, NeverBounce and Hunter call it, and how to send to catch-alls safely.">
 <meta name="theme-color" content="#0B0C10">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://shubhamnaliyapara.com/blog/catch-all-email">
 <meta property="og:type" content="article">
@@ -22,8 +25,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../css/site.min.css?v=4a4a463f">
-<link rel="stylesheet" href="../css/blog.min.css?v=c0c7c240">
+<link rel="stylesheet" href="../css/site.min.css?v=ade621e0">
+<link rel="stylesheet" href="../css/blog.min.css?v=d2649e21">
 <script>document.documentElement.classList.add('js');</script>
 <script async src="../ga.js?v=71eaa94a"></script>
 <script src="../js/track.js?v=d8566d01" defer></script>
@@ -31,10 +34,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a catch-all email valid?", "acceptedAnswer": {"@type": "Answer", "text": "It might be. Catch-all means the company's server accepts mail for any address, so the verifier couldn't confirm the mailbox. The address can be real or made up. Treat it as unconfirmed, not as valid or invalid."}}, {"@type": "Question", "name": "Should I send cold emails to catch-all addresses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but carefully. Put them in a separate small batch, use a second check first, keep daily volume low, and stop if bounces climb. Never mix them into your main campaign."}}, {"@type": "Question", "name": "What is the difference between catch-all and accept-all?", "acceptedAnswer": {"@type": "Answer", "text": "They mean the same thing. ZeroBounce uses catch-all, while NeverBounce and Hunter say accept-all. One exception: ZeroBounce's \"valid\" result with the sub-status accept_all is a catch-all domain it has vetted and returns as valid."}}, {"@type": "Question", "name": "How do I know if a domain is catch-all?", "acceptedAnswer": {"@type": "Answer", "text": "Run any address on it through an email verifier. If the tool returns catch-all or accept-all, the domain is set up that way. ZeroBounce also shows a separate field for whether the domain itself is catch-all."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bhd">
-  <div class="bar">
-    <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
-    <nav aria-label="Main"><a class="hide-s" href="../index.html">Home</a><a href="index.html" aria-current="page">Blog</a><a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Get in touch</a></nav>
+  <div class="hd-in">
+    <a class="wm" href="../index.html" translate="no">Shubham Naliyapara</a>
+    <nav class="bnav" aria-label="Main"><a class="hide-s" href="../index.html">Home</a><a href="index.html" aria-current="page">Blog</a><a class="btn btn-y btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a call</a></nav>
   </div>
   <span class="bprog" aria-hidden="true"></span>
 </header>
@@ -42,13 +46,12 @@
 <section class="zone dark phero">
   <div class="wrap">
     
-    <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>Tools &middot; Deliverability</p>
-    <p class="kicker">Tools &middot; Deliverability</p>
+    <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>Tools, Deliverability</p>
     <h1>Catch-all emails explained: how to verify them safely</h1>
     <p class="dek">What the catch-all label in your email verifier really means, how each tool names it, and the step-by-step way I send to catch-all addresses without hurting a domain.</p>
     <div class="pmeta">
       <div class="pauth"><img class="av" src="../img/shubham-author-v3.webp" alt="Shubham Naliyapara" width="48" height="48"><div><b>Shubham Naliyapara</b><small>Founder, MULTICHNL</small></div><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
-      <div class="dot"><span><time datetime="2026-12-30">30 December 2026</time></span><span>8 min read</span></div>
+      <div class="pdate"><span><time datetime="2026-12-30">30 December 2026</time></span><span>8 min read</span></div>
     </div>
     <figure class="pcover"><img src="../img/blog/catch-all-email.webp?v=d74fa442" alt="Catch-all email verification explained: valid, invalid and catch-all results" width="1200" height="675" fetchpriority="high"></figure>
   </div>
@@ -196,43 +199,43 @@
       <div class="ptopics end"><p>Topics</p><div class="tchips"><a class="tchip" href="index.html?topic=tools">Tools</a><a class="tchip" href="index.html?topic=deliverability">Deliverability</a></div></div>
       <div class="abox">
         <img class="av" src="../img/shubham-author-v3.webp" alt="Shubham Naliyapara" width="72" height="72">
-        <div><p class="k hand">written by</p><b>Shubham Naliyapara</b><p class="bio">Shubham is a B2B lead generation specialist and the founder of MULTICHNL. He plans and runs cold email and LinkedIn outreach for B2B companies, end to end, so they get qualified sales meetings without hiring an SDR team.</p><a class="lnk" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg> Connect on LinkedIn</a></div>
+        <div><p class="k">Written by</p><b>Shubham Naliyapara</b><p class="bio">Shubham is a B2B lead generation specialist and the founder of MULTICHNL. He plans and runs cold email and LinkedIn outreach for B2B companies, end to end, so they get qualified sales meetings without hiring an SDR team.</p><a class="lnk" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg> Connect on LinkedIn</a></div>
       </div>
       <div class="pcta">
         
-        <h2>Want this set up for <em>your business</em>?</h2>
+        <h2>Want this set up for your business?</h2>
         <p>Book a 15-minute call. Tell me who you want to reach, and I will tell you how I would do it.</p>
-        <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-y" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call</a>
       </div>
     </article>
   </div>
 </section>
-<section class="zone dark rel">
+<section class="zone light rel">
   <div class="wrap">
     <h2>More from the Outbound Playbook</h2>
     <div class="bgrid">
     <article class="bcard" data-tags="deliverability cold-email">
       <div class="bcover img"><img src="../img/blog/how-many-cold-emails-per-day.webp?v=3f7e4ef3" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
-        <p class="bcat">Deliverability &middot; Cold Email</p>
+        <p class="bcat">Deliverability, Cold Email</p>
         <h3><a class="blink" href="how-many-cold-emails-per-day.html">How many cold emails per day? Limits and warm-up for 2027</a></h3>
-        <div class="bby"><span>By Shubham Naliyapara<br>24 December 2026 &middot; 8 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+        <div class="bby"><span>By Shubham Naliyapara<br>24 December 2026, 8 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
       </div>
     </article>
     <article class="bcard lt" data-tags="email-setup deliverability">
       <div class="bcover img"><img src="../img/blog/cold-email-setup-checklist-light.webp?v=b92d156f" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
-        <p class="bcat">Email Setup &middot; Deliverability</p>
+        <p class="bcat">Email Setup, Deliverability</p>
         <h3><a class="blink" href="cold-email-setup-checklist.html">Cold email setup checklist for 2027: Gmail, Yahoo, Outlook</a></h3>
-        <div class="bby"><span>By Jignasa Adhwan<br>23 December 2026 &middot; 8 min read</span><a class="bli" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener" aria-label="Jignasa Adhwan on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+        <div class="bby"><span>By Jignasa Adhwan<br>23 December 2026, 8 min read</span><a class="bli" href="https://www.linkedin.com/in/jignashaadhwan/" target="_blank" rel="noopener" aria-label="Jignasa Adhwan on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
       </div>
     </article>
     <article class="bcard" data-tags="deliverability cold-email">
       <div class="bcover img"><img src="../img/blog/cold-email-spam.webp?v=b45433cd" alt="" width="1200" height="675" loading="lazy"></div>
       <div class="bbody">
-        <p class="bcat">Deliverability &middot; Cold Email</p>
+        <p class="bcat">Deliverability, Cold Email</p>
         <h3><a class="blink" href="cold-email-spam.html">Why your cold emails land in spam, and how to fix it</a></h3>
-        <div class="bby"><span>By Shubham Naliyapara<br>22 December 2026 &middot; 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
+        <div class="bby"><span>By Shubham Naliyapara<br>22 December 2026, 7 min read</span><a class="bli" href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener" aria-label="Shubham Naliyapara on LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></div>
       </div>
     </article>
     </div>
@@ -242,25 +245,25 @@
 <footer class="ft">
 <!-- Social icons: Font Awesome Free 6.7.2, CC BY 4.0, https://fontawesome.com/license/free -->
   <div class="wrap ft-in">
-    <div>
-      <a class="name" href="../index.html"><span class="first">SHUBHAM</span> NALIYAPARA</a>
-      <p class="ft-tag">Cold email and LinkedIn outreach that books B2B meetings.</p>
+    <div class="ft-brand">
+      <a class="wm" href="../index.html" translate="no">Shubham Naliyapara</a>
+      <p class="ft-tag">B2B lead generation with cold email and LinkedIn outreach.</p>
       <p><!--email_off--><a class="ft-mail" href="mailto:hello@shubhamnaliyapara.com"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>hello@shubhamnaliyapara.com</span></a><!--/email_off--></p>
       <p><a class="ft-mail ft-tel" href="tel:+917434851045"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+91 74348 51045</span></a></p>
-      <a class="ft-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-y btn-sm ft-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ZFOSbJpglC_l58c5BTpJ5E0XWCygmHyaOzBjWex39mZfLIEXKM-SeGkiO871WAOEJ7wrqfloN" target="_blank" rel="noopener">Book a 15-min call</a>
     </div>
-    <div class="ft-right">
-    <div class="ft-col"><p class="ft-h">Sitemap</p>
+    <div class="ft-col"><p class="ft-h">Pages</p>
     <nav class="ft-links" aria-label="Footer">
       <a href="../index.html#services">Services</a>
-      <a href="../index.html#cases">Case Studies</a>
-      <a href="../index.html#results">Testimonials</a>
+      <a href="../index.html#cases">Results</a>
+      <a href="../index.html#process">How it works</a>
       <a href="../index.html#about">About</a>
       <a href="index.html">Blog</a>
+      <a href="../index.html#faq">FAQ</a>
       <a href="../index.html#hire">Hire</a>
     </nav>
     </div>
-    <div class="ft-col"><p class="ft-h">Socials</p>
+    <div class="ft-col"><p class="ft-h">Follow</p>
     <nav class="social" aria-label="Social">
       <a href="https://www.linkedin.com/in/shubhamnaliyapara/" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg><span>LinkedIn</span></a>
       <a href="https://x.com/shubham_ai_gtm" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg><span>X</span></a>
@@ -271,10 +274,9 @@
       <a href="https://www.youtube.com/@shubhamhnaliyapara" target="_blank" rel="noopener"><svg class="si" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg><span>YouTube</span></a>
     </nav>
     </div>
-    </div>
   </div>
-  <p class="copy wrap">© 2026 Shubham Naliyapara · <a href="../privacy.html">Privacy Policy</a></p>
+  <p class="copy wrap">&copy; <span data-year>2027</span> Shubham Naliyapara. <a href="../privacy.html">Privacy policy</a></p>
 </footer>
-<script src="../js/blog.js?v=a907d771" defer></script>
+<script src="../js/blog.js?v=69179ad9" defer></script>
 </body>
 </html>

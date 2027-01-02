@@ -192,7 +192,7 @@ def main():
     # footer from the home page, links rewritten for /blog/
     ft = idx[idx.index('<footer class="ft">'):idx.index('</footer>') + 9]
     ft = ft.replace('href="#top"', 'href="../index.html"')
-    for a in ['services', 'cases', 'results', 'about', 'hire']:
+    for a in ['services', 'cases', 'results', 'process', 'about', 'faq', 'hire']:
         ft = ft.replace(f'href="#{a}"', f'href="../index.html#{a}"')
     ft = ft.replace('href="blog/index.html"', 'href="index.html"').replace('href="/blog"', 'href="index.html"').replace('href="privacy.html"', 'href="../privacy.html"')
 
@@ -211,7 +211,7 @@ def main():
         return HEAD.format(bk=BK, **k)
 
     def cat(p):
-        return ' &middot; '.join(esc(t) for t in p['tags'])
+        return ', '.join(esc(t) for t in p['tags'])
 
     def dh(p):
         d = datetime.date.fromisoformat(p['date'])
@@ -224,7 +224,7 @@ def main():
       <div class="bbody">
         <p class="bcat">{cat(p)}</p>
         <h3><a class="blink" href="{p['slug']}.html">{esc(p['title'])}</a></h3>
-        <div class="bby"><span>By {A['name']}<br>{dh(p)} &middot; {p['read']} min read</span><a class="bli" href="{A['li']}" target="_blank" rel="noopener" aria-label="{A['name']} on LinkedIn">{LI_SVG}</a></div>
+        <div class="bby"><span>By {A['name']}<br>{dh(p)}, {p['read']} min read</span><a class="bli" href="{A['li']}" target="_blank" rel="noopener" aria-label="{A['name']} on LinkedIn">{LI_SVG}</a></div>
       </div>
     </article>'''
 
@@ -279,7 +279,7 @@ def main():
                    cur=' aria-current="page"', prog='<span class="bprog" aria-hidden="true"></span>')
         rel = ''
         if others:
-            rel = f'''<section class="zone dark rel">
+            rel = f'''<section class="zone light rel">
   <div class="wrap">
     <h2>More from the Outbound Playbook</h2>
     <div class="bgrid{' two' if len(others) == 2 else ''}">
@@ -292,12 +292,11 @@ def main():
   <div class="wrap">
     
     <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span>{cat(p)}</p>
-    <p class="kicker">{cat(p)}</p>
     <h1>{esc(p['title'])}</h1>
     <p class="dek">{esc(p['dek'])}</p>
     <div class="pmeta">
       <div class="pauth">{av.replace('width="72" height="72"', 'width="48" height="48"')}<div><b>{A['name']}</b><small>{A['role']}</small></div><a class="bli" href="{A['li']}" target="_blank" rel="noopener" aria-label="{A['name']} on LinkedIn">{LI_SVG}</a></div>
-      <div class="dot"><span><time datetime="{p['date']}">{dh(p)}</time></span><span>{p['read']} min read</span></div>
+      <div class="pdate"><span><time datetime="{p['date']}">{dh(p)}</time></span><span>{p['read']} min read</span></div>
     </div>
     <figure class="pcover"><img src="../img/blog/{cv(p['img'])}" alt="{esc(p.get('alt', p['title']))}" width="1200" height="675" fetchpriority="high"></figure>
   </div>
@@ -322,13 +321,13 @@ def main():
       <div class="ptopics end"><p>Topics</p><div class="tchips">{chips_for(p['tags'])}</div></div>
       <div class="abox">
         {av}
-        <div><p class="k hand">written by</p><b>{A['name']}</b><p class="bio">{A['bio']}</p><a class="lnk" href="{A['li']}" target="_blank" rel="noopener">{LI_SVG} Connect on LinkedIn</a></div>
+        <div><p class="k">Written by</p><b>{A['name']}</b><p class="bio">{A['bio']}</p><a class="lnk" href="{A['li']}" target="_blank" rel="noopener">{LI_SVG} Connect on LinkedIn</a></div>
       </div>
       <div class="pcta">
         
-        <h2>Want this set up for <em>your business</em>?</h2>
+        <h2>Want this set up for your business?</h2>
         <p>Book a 15-minute call. Tell me who you want to reach, and I will tell you how I would do it.</p>
-        <a class="cta" href="{BK}" target="_blank" rel="noopener">Book a 15-min call <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-y" href="{BK}" target="_blank" rel="noopener">Book a 15-min call</a>
       </div>
     </article>
   </div>
@@ -361,10 +360,8 @@ def main():
 <section class="zone dark blist-hero">
   <div class="wrap">
     <p class="crumbs"><a href="../index.html">Home</a><span>/</span>Blog</p>
-    <p class="kicker">Blog</p>
-    <h1>The Outbound <span class="mk">Playbook</span></h1>
-    <p>Practical lessons on AI, GTM and B2B lead generation to help your business book more meetings.</p>
-    <p class="hand side-note" aria-hidden="true">a new post every day<svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c18 2 34 10 44 28M48 34l-12-2M48 34l2-12"/></svg></p>
+    <h1>The Outbound Playbook</h1>
+    <p class="lead">What I learn running cold email and LinkedIn outreach every day, written up so your team can use it. A new post every day.</p>
     
   </div>
 </section>
@@ -410,6 +407,7 @@ def minify_css():
     parts_re = re.compile(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')')
     for name in ('site', 'blog'):
         src = open(os.path.join(ROOT, 'css', name + '.css')).read()
+        stamp = re.match(r'\s*(/\* Hallmark[^*]*\*/)', src)
         src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
         out = []
         for i, chunk in enumerate(parts_re.split(src)):
@@ -421,6 +419,8 @@ def minify_css():
             c = c.replace(';}', '}')
             out.append(c)
         css = ''.join(out).strip()
+        if stamp:
+            css = stamp.group(1) + '\n' + css
         open(os.path.join(ROOT, 'css', name + '.min.css'), 'w').write(css + '\n')
 
 
