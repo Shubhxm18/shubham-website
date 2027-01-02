@@ -369,6 +369,7 @@ def main():
   <div class="wrap">
     <nav class="topics" aria-label="Topics"><p>Topics</p><div class="tchips">{chips}</div></nav>
     <p class="tempty" hidden>No posts on this topic yet. New posts go up every day.</p>
+    <h2 class="vh">All posts</h2>
     <div class="bgrid">
 {chr(10).join(card(q) for q in posts)}
     </div>

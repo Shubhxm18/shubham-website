@@ -23,20 +23,68 @@
     window.matchMedia('(min-width: 1181px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
-  /* scroll-spy for the header links */
+  /* section links: smooth scroll to the section, address bar stays clean (no #) */
+  var hd = $('#hd');
+  var clean = function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
+  var goTo = function (id, smooth) {
+    var el = id === 'top' ? null : d.getElementById(id);
+    if (id !== 'top' && !el) return false;
+    var off = hd ? hd.offsetHeight : 0;
+    var y = el ? el.getBoundingClientRect().top + window.pageYOffset - off : 0;
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth && !still ? 'smooth' : 'instant' });
+    if (smooth && !still) {
+      /* images or fonts can shift the page while it glides; land exactly on the section at the end */
+      clearTimeout(goTo.t);
+      var fix = function () {
+        var y2 = el ? el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) : 0;
+        if (Math.abs(window.pageYOffset - Math.max(0, y2)) > 2) window.scrollTo({ top: Math.max(0, y2), behavior: 'instant' });
+      };
+      var done = function () { window.removeEventListener('scrollend', done); clearTimeout(goTo.t); fix(); };
+      if ('onscrollend' in window) window.addEventListener('scrollend', done);
+      goTo.t = setTimeout(done, 1500);
+    }
+    if (el && id === 'main') { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+    return true;
+  };
+  d.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    if (goTo(id, true)) { e.preventDefault(); clean(); }
+  });
+  if (location.hash.length > 1) {
+    var first = decodeURIComponent(location.hash.slice(1));
+    clean();
+    var moved = false, land = function () { if (!moved) goTo(first, false); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    land();
+    if (d.readyState === 'complete') setTimeout(land, 400);
+    else window.addEventListener('load', function () { land(); setTimeout(land, 400); });
+  }
+
+  /* header links: the one for the section in view is underlined */
   var links = $$('.hd-nav a[data-go]');
-  if (links.length && 'IntersectionObserver' in window) {
-    var byId = {};
-    links.forEach(function (a) { byId[a.dataset.go] = a; });
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.removeAttribute('aria-current'); });
-        var a = byId[e.target.id];
-        if (a) a.setAttribute('aria-current', 'true');
+  if (links.length) {
+    var groups = { services: ['services'], cases: ['cases'], process: ['process', 'tools'], about: ['about'], blog: ['blog'], faq: ['faq'] };
+    var spyTick = false;
+    var spy = function () {
+      spyTick = false;
+      var mid = window.innerHeight * 0.35, cur = null;
+      Object.keys(groups).forEach(function (k) {
+        groups[k].forEach(function (id) {
+          var el = d.getElementById(id); if (!el) return;
+          var r = el.getBoundingClientRect();
+          if (r.top <= mid && r.bottom > mid) cur = k;
+        });
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(function (id) { var s = d.getElementById(id); if (s) spy.observe(s); });
+      links.forEach(function (a) { if (a.dataset.go === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    var onScroll = function () { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    spy();
   }
 
   /* tools: tabs */
